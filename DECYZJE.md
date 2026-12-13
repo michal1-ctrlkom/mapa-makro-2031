@@ -2,6 +2,13 @@
 
 Najnowsze na górze.
 
+## 2026-12-13 — Wdrożenie wersji 2.0 po dwutorowym audycie R&D (30 węzłów, 51 relacji, 6 scenariuszy, 5 pętli)
+- **Powód:** Połączony audyt (nasze 2 rundy + niezależny raport `audyt_2026-12-13.md`) wykazał silny *doom-bias* (16/23 węzłów wpadało w `dodruk_usd`), brak scenariuszy środka (*płaska dekada*) i *twardej recesji*, fałszywą przyczynowość `gate_tajwan (NIE) → spowolnienie`, brak ogniwa *private credit*/SPV i zbrojeń UE, paradoks podatkowy pracy (PIT ~80%) oraz 3 zawyżenia ilościowe (`boom_gpu`, IEA ~50% zamiast 75%, miary CBO vs Treasury i wycena rynkowa TIC Japonii).
+- **Rozwiązanie:**
+  - Zweryfikowano i poprawiono wszystkie metryki (`boom_gpu` 1,4–2,2% PKB, IEA ~945 TWh / ~50% AI, CBO vs Treasury, TIC, Draghi IX 2024, Shenzhen EUV / BIS H200, Meta–Blue Owl >120 mld SPV, Niemcy 500 mld EUR + NATO 5% + UE SAFE 150 mld EUR).
+  - Dodano 2 brakujące scenariusze (`plaska_dekada`, `recesja_oczyszczenie`), bramkę `gate_fed`, ogniwa `kredyt_prywatny`, `erozja_podatkow_pracy`, `nadwyzka_chin`, `zbrojenia_ue` (`┤` na deindustrializację UE) oraz 4 nowe pętle zwrotne (łącznie 5).
+  - Zwalidowano `node 03_skrypty/validate.js` (7/7 niezmienników OK).
+
 ## 2026-12-13 — Migracja na Znakowany Warunkowy Graf Przyczynowy + walidator 7 niezmienników (`validate.js`)
 - **Powód (audyt 3 ekspertów: Dziennikarz śledczy, InfoViz, Ekspert logiki warunkowej + test 24-węzłowy):** węzły-worki (`presja_hal`, `opor_i_lek`) i bezznakowe krawędzie powodowały absurdy logiczne (np. protesty NIMBY podświetlane jako przyczyna tego, że *AI spłaca dług USA*).
 - **Rozwiązanie:**
