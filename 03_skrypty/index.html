@@ -1045,11 +1045,11 @@
           selectOutcome(state.selectedOutcome === d.id ? null : d.id);
         });
 
-      // Render soft radial gradient halos around media-hype nodes (min r=74, larger & deeper for top-media topics)
+      // Render soft radial gradient halos around media-hype nodes + callout anchored to the #1 top news node
       const mediaNodes = nodes.filter((n) => hlMediaIds.has(n.id));
       const mediaRegion = overlayLayer.append("g").attr("class", "hl-region hl-media");
       if (mediaNodes.length) {
-        let sumW = 0, sumWX = 0, sumWY = 0;
+        let topNode = mediaNodes[0], topW = -1;
         mediaNodes.forEach((n) => {
           const w = mediaWeights.get(n.id) || 0.5;
           const r = 74 + Math.pow(w, 1.4) * 54; // minimum 74px, clearly larger for top headlines
@@ -1060,25 +1060,18 @@
             .attr("r", r)
             .attr("fill", "url(#media-glow)")
             .attr("opacity", op);
-          sumW += w;
-          sumWX += n.x * w;
-          sumWY += n.y * w;
+          if (w > topW) { topW = w; topNode = n; }
         });
-        const cx = sumWX / sumW;
-        const cy = sumWY / sumW;
         const calloutY = minY - (topLoops ? 36 + topLoops * 20 + 20 : 48);
         mediaRegion.append("line")
           .attr("class", "hl-media-leader")
-          .attr("x1", cx).attr("y1", calloutY + 6)
-          .attr("x2", cx).attr("y2", cy);
-        mediaRegion.append("circle")
-          .attr("class", "hl-media-centroid")
-          .attr("cx", cx).attr("cy", cy).attr("r", 2);
+          .attr("x1", topNode.x).attr("y1", calloutY + 6)
+          .attr("x2", topNode.x).attr("y2", topNode.y - nodeR(topNode) - 3);
         mediaRegion.append("text")
           .attr("class", "hl-region-tag is-media")
-          .attr("x", cx)
+          .attr("x", topNode.x)
           .attr("y", calloutY)
-          .text((hlCfg.media && hlCfg.media.tag) || "TEMAT MEDIÓW");
+          .text((hlCfg.media && hlCfg.media.tag) || "TRENDING NEWS");
       }
       /* 4. STYLE UPDATE ONLY (3-tier contrast + optional media overlay, zero movement) */
       function updateStyles() {
