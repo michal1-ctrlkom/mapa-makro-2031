@@ -1,0 +1,18 @@
+# Git sledzi pliki .md i .canvas w katalogu glownym, .gitignore i 03_skrypty
+# (00_wejscie, 01_referencje, 02_robocze, 04_wyniki oraz .obsidian/ zostaja poza gitem)
+/*
+!/*.md
+!/*.canvas
+!/.gitignore
+!/03_skrypty/
+
+# w 03_skrypty nadal pomijane: srodowiska, cache, sekrety, ciezkie binaria i media
+.venv/
+venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+*.key
+*.pem

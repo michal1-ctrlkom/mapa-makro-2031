@@ -1,0 +1,211 @@
+{
+  "nodes": [
+    {
+      "id": "n_demografia",
+      "type": "file",
+      "file": "01_demografia.md",
+      "x": -620,
+      "y": -320,
+      "width": 320,
+      "height": 180,
+      "color": "5"
+    },
+    {
+      "id": "n_geopolityka",
+      "type": "file",
+      "file": "05_geopolityka_i_handel.md",
+      "x": -620,
+      "y": 40,
+      "width": 320,
+      "height": 180,
+      "color": "1"
+    },
+    {
+      "id": "n_klimat",
+      "type": "file",
+      "file": "06_klimat_i_lancuchy_dostaw.md",
+      "x": -620,
+      "y": 400,
+      "width": 320,
+      "height": 180,
+      "color": "2"
+    },
+    {
+      "id": "n_dlug",
+      "type": "file",
+      "file": "02_dlug_i_waluty.md",
+      "x": -120,
+      "y": -320,
+      "width": 320,
+      "height": 180,
+      "color": "3"
+    },
+    {
+      "id": "n_technologia",
+      "type": "file",
+      "file": "04_technologia_i_ai.md",
+      "x": -120,
+      "y": 40,
+      "width": 320,
+      "height": 180,
+      "color": "4"
+    },
+    {
+      "id": "n_energia",
+      "type": "file",
+      "file": "03_energia_i_surowce.md",
+      "x": -120,
+      "y": 400,
+      "width": 320,
+      "height": 180,
+      "color": "6"
+    },
+    {
+      "id": "n_scenariusze",
+      "type": "file",
+      "file": "00_drzewo_scenariuszy.md",
+      "x": 420,
+      "y": -140,
+      "width": 380,
+      "height": 220
+    },
+    {
+      "id": "n_s1",
+      "type": "text",
+      "text": "### Scenariusz 1\n**Technologiczna ucieczka do przodu**\n(AI dowozi + energia nadąża + tarcie kontrolowane)",
+      "x": 420,
+      "y": 140,
+      "width": 380,
+      "height": 110,
+      "color": "4"
+    },
+    {
+      "id": "n_s2",
+      "type": "text",
+      "text": "### Scenariusz 2\n**Zimna fragmentacja i stagflacja**\n(cła + dług + powolna monetyzacja AI)",
+      "x": 420,
+      "y": 270,
+      "width": 380,
+      "height": 110,
+      "color": "3"
+    },
+    {
+      "id": "n_s3",
+      "type": "text",
+      "text": "### Scenariusz 3\n**Wąskie gardło fizyczne**\n(AI działa, ale brak energii i sieci dzieli świat)",
+      "x": 420,
+      "y": 400,
+      "width": 380,
+      "height": 110,
+      "color": "2"
+    },
+    {
+      "id": "n_s4",
+      "type": "text",
+      "text": "### Scenariusz 4\n**Ostry szok i reset reguł**\n(kryzys długu lub eskalacja Tajwan / Europa)",
+      "x": 420,
+      "y": 530,
+      "width": 380,
+      "height": 110,
+      "color": "1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "n_demografia",
+      "fromSide": "right",
+      "toNode": "n_dlug",
+      "toSide": "left",
+      "label": "wydatki socjalne (+)"
+    },
+    {
+      "id": "e2",
+      "fromNode": "n_demografia",
+      "fromSide": "right",
+      "toNode": "n_technologia",
+      "toSide": "left",
+      "label": "presja automatyzacji (+)"
+    },
+    {
+      "id": "e3",
+      "fromNode": "n_geopolityka",
+      "fromSide": "right",
+      "toNode": "n_dlug",
+      "toSide": "left",
+      "label": "zbrojenia i cła (+)"
+    },
+    {
+      "id": "e4",
+      "fromNode": "n_geopolityka",
+      "fromSide": "right",
+      "toNode": "n_technologia",
+      "toSide": "left",
+      "label": "kontrola chipów"
+    },
+    {
+      "id": "e5",
+      "fromNode": "n_geopolityka",
+      "fromSide": "right",
+      "toNode": "n_energia",
+      "toSide": "left",
+      "label": "surowce i sankcje"
+    },
+    {
+      "id": "e6",
+      "fromNode": "n_technologia",
+      "fromSide": "top",
+      "toNode": "n_dlug",
+      "toSide": "bottom",
+      "label": "produktywność (- dług)"
+    },
+    {
+      "id": "e7",
+      "fromNode": "n_technologia",
+      "fromSide": "bottom",
+      "toNode": "n_energia",
+      "toSide": "top",
+      "label": "popyt na moc (+)"
+    },
+    {
+      "id": "e8",
+      "fromNode": "n_klimat",
+      "fromSide": "right",
+      "toNode": "n_energia",
+      "toSide": "left",
+      "label": "koszt transformacji"
+    },
+    {
+      "id": "e9",
+      "fromNode": "n_klimat",
+      "fromSide": "top",
+      "toNode": "n_geopolityka",
+      "toSide": "bottom",
+      "label": "polaryzacja / populizm"
+    },
+    {
+      "id": "e10",
+      "fromNode": "n_dlug",
+      "fromSide": "right",
+      "toNode": "n_scenariusze",
+      "toSide": "left",
+      "label": "Oś A"
+    },
+    {
+      "id": "e11",
+      "fromNode": "n_technologia",
+      "fromSide": "right",
+      "toNode": "n_scenariusze",
+      "toSide": "left",
+      "label": "Oś A / B"
+    },
+    {
+      "id": "e12",
+      "fromNode": "n_energia",
+      "fromSide": "right",
+      "toNode": "n_scenariusze",
+      "toSide": "left",
+      "label": "Oś C"
+    }
+  ]
+}
