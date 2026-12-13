@@ -356,9 +356,19 @@
       stroke-width: 0.7;
       transition: stroke 0.2s, stroke-width 0.15s;
     }
+    .card-title {
+      fill: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .card-divider {
+      stroke: rgba(22, 22, 21, 0.18);
+      stroke-width: 0.6;
+    }
     .card-bullet {
       fill: var(--ink);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 450;
       transition: fill 0.2s;
     }
@@ -821,7 +831,9 @@
       const occupiedBoxes = nodes.map((n) => (
         n.role === "fact"
           ? { x1: n.x - 145, y1: n.y - 16, x2: n.x + 12, y2: n.y + 18 }
-          : { x1: n.x - 62, y1: n.y - 14, x2: n.x + 62, y2: n.y + 42 }
+          : n.role === "outcome"
+            ? { x1: n.x - 18, y1: n.y - 18, x2: n.x + 18, y2: n.y + 18 }
+            : { x1: n.x - 62, y1: n.y - 14, x2: n.x + 62, y2: n.y + 42 }
       ));
 
       function boxOverlap(a, b) {
@@ -968,8 +980,9 @@
           lines.forEach((line, idx) => {
             txt.append("tspan").attr("x", -12).attr("dy", idx === 0 ? "0em" : "1.18em").text(line);
           });
-        } else {
-          const txt = gEl.append("text").attr("class", "node-label").attr("y", d.role === "outcome" ? 21 : d.role === "mechanism" ? 15 : 18);
+        } else if (d.role !== "outcome") {
+          // Outcomes display their title inside the connected consequence card (zero overlap with card border)
+          const txt = gEl.append("text").attr("class", "node-label").attr("y", d.role === "mechanism" ? 15 : 18);
           lines.forEach((line, idx) => {
             txt.append("tspan").attr("x", 0).attr("dy", idx === 0 ? "0em" : "1.18em").text(line);
           });
@@ -990,8 +1003,8 @@
           }
         });
 
-      // Render rounded consequence cards ONCE to the right of outcomes (stronger monochrome scale = probability)
-      const CARD_GAP = 46, CARD_W = 225, CARD_H = 70;
+      // Render rounded consequence cards ONCE to the right of outcomes (title header + divider + 3 bullets, shade = probability)
+      const CARD_GAP = 20, CARD_W = 264, CARD_H = 82;
       const probFillScale = d3.interpolateRgb("#f4f3ee", "#9a988e");
       const probFill = (p) => probFillScale(Math.max(0, Math.min(1, typeof p === "number" ? p : 0.25)));
       const cardNodes = outcomes.filter((o) => Array.isArray(o.consequences) && o.consequences.length);
@@ -1009,12 +1022,16 @@
           .attr("x", cx).attr("y", cy).attr("width", CARD_W).attr("height", CARD_H)
           .attr("rx", 6).attr("ry", 6)
           .attr("fill", probFill(d.prob));
+        gEl.append("text").attr("class", "card-title").attr("x", cx + 11).attr("y", cy + 17.5).text(d.label);
         if (d.horizon) {
-          gEl.append("text").attr("class", "card-horizon").attr("x", cx + CARD_W - 9).attr("y", cy + 12.5).text(d.horizon);
+          gEl.append("text").attr("class", "card-horizon").attr("x", cx + CARD_W - 10).attr("y", cy + 17).text(d.horizon);
         }
-        const lineH = 15;
-        const offsetTop = d.horizon ? 7 : 0;
-        const startY = d.y - ((d.consequences.length - 1) * lineH) / 2 + 3.5 + offsetTop / 2;
+        gEl.append("line")
+          .attr("class", "card-divider")
+          .attr("x1", cx + 11).attr("y1", cy + 25)
+          .attr("x2", cx + CARD_W - 10).attr("y2", cy + 25);
+        const lineH = 14.5;
+        const startY = cy + 40;
         d.consequences.forEach((line, idx) => {
           gEl.append("text").attr("class", "card-bullet").attr("x", cx + 11).attr("y", startY + idx * lineH).text(`· ${line}`);
         });
