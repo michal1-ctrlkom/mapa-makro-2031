@@ -249,9 +249,10 @@
       stroke-width: 0.7;
       stroke-dasharray: none;
     }
-    .edge-group.is-loop.is-support .edge-path {
+    .edge-group.is-loop.is-support .edge-path,
+    .edge-group.is-in-loop .edge-path {
       stroke: var(--ink);
-      stroke-width: 0.7;
+      stroke-width: 1.15;
       stroke-dasharray: none;
     }
     /* Dashed line is RESERVED EXCLUSIVELY for active inhibitors (HAMUJE ┤) */
@@ -635,28 +636,66 @@
             }
           }
         }
-        const loopEdgeIds = new Set(
-          fbEdges.filter((e) => supportNodes.has(e.source) && supportNodes.has(e.target)).map((e) => e.id)
-        );
-        return { supportNodes, supportEdgeIds, inhibitorEdgeIds, inhibitorNodeIds, loopEdgeIds };
+        const activeLoops = fbEdges.filter((e) => supportNodes.has(e.source) && supportNodes.has(e.target));
+        const loopEdgeIds = new Set(activeLoops.map((e) => e.id));
+        const inLoopEdgeIds = new Set(loopEdgeIds);
+
+        // Mark every forward support edge that closes an active feedback cycle (loop)
+        activeLoops.forEach((fb) => {
+          const fwd = new Set([fb.target]);
+          const qf = [fb.target];
+          while (qf.length) {
+            const c = qf.shift();
+            for (const e of dagOut.get(c) || []) {
+              if (!supportEdgeIds.has(e.id) || fwd.has(e.target)) continue;
+              fwd.add(e.target);
+              qf.push(e.target);
+            }
+          }
+          const bwd = new Set([fb.source]);
+          const qb = [fb.source];
+          while (qb.length) {
+            const c = qb.shift();
+            for (const e of dagIn.get(c) || []) {
+              if (!supportEdgeIds.has(e.id) || bwd.has(e.source)) continue;
+              bwd.add(e.source);
+              qb.push(e.source);
+            }
+          }
+          edges.forEach((e) => {
+            if (supportEdgeIds.has(e.id) && fwd.has(e.source) && bwd.has(e.target)) {
+              inLoopEdgeIds.add(e.id);
+            }
+          });
+        });
+
+        return { supportNodes, supportEdgeIds, inhibitorEdgeIds, inhibitorNodeIds, loopEdgeIds, inLoopEdgeIds };
       }
 
       /* 2. STATE */
       const state = { selectedOutcome: null, drawer: null, hlMedia: false };
       const hlCfg = (data.meta && data.meta.highlights) || {};
-      const hlMediaIds = new Set(((hlCfg.media && hlCfg.media.nodeIds) || []).filter((id) => nodeById.has(id)));
+      const mediaWeights = new Map();
+      if (hlCfg.media && hlCfg.media.weights) {
+        Object.entries(hlCfg.media.weights).forEach(([id, w]) => {
+          if (nodeById.has(id) && typeof w === "number" && w > 0) mediaWeights.set(id, Math.max(0.1, Math.min(1, w)));
+        });
+      } else if (hlCfg.media && Array.isArray(hlCfg.media.nodeIds)) {
+        hlCfg.media.nodeIds.forEach((id) => { if (nodeById.has(id)) mediaWeights.set(id, 0.7); });
+      }
+      const hlMediaIds = new Set(mediaWeights.keys());
       if (hlCfg.media && hlCfg.media.label) document.getElementById("tab-media-lbl").textContent = hlCfg.media.label;
 
       /* 3. STATIC SVG RENDER (drawn ONCE, never recreated, never jumping) */
       const svg = d3.select("#stage");
       const defs = svg.append("defs");
 
-      // Soft radial gradient around individual media-hype nodes (no artificial polygon borders)
+      // Soft radial gradient around individual media-hype nodes (scaled in radius & intensity by media weight)
       const mediaGrad = defs.append("radialGradient")
         .attr("id", "media-glow")
         .attr("cx", "50%").attr("cy", "50%").attr("r", "50%");
-      mediaGrad.append("stop").attr("offset", "0%").attr("stop-color", "#9e5a44").attr("stop-opacity", 0.16);
-      mediaGrad.append("stop").attr("offset", "45%").attr("stop-color", "#9e5a44").attr("stop-opacity", 0.07);
+      mediaGrad.append("stop").attr("offset", "0%").attr("stop-color", "#9e5a44").attr("stop-opacity", 0.24);
+      mediaGrad.append("stop").attr("offset", "45%").attr("stop-color", "#9e5a44").attr("stop-opacity", 0.10);
       mediaGrad.append("stop").attr("offset", "100%").attr("stop-color", "#9e5a44").attr("stop-opacity", 0);
 
       // Open arrowheads (drives / branch / feedback)
@@ -986,19 +1025,27 @@
           selectOutcome(state.selectedOutcome === d.id ? null : d.id);
         });
 
-      // Render soft radial gradient halos around media-hype nodes + callout above graph centered on centroid
+      // Render soft radial gradient halos around media-hype nodes (min r=74, larger & deeper for top-media topics)
       const mediaNodes = nodes.filter((n) => hlMediaIds.has(n.id));
       const mediaRegion = overlayLayer.append("g").attr("class", "hl-region hl-media");
       if (mediaNodes.length) {
+        let sumW = 0, sumWX = 0, sumWY = 0;
         mediaNodes.forEach((n) => {
+          const w = mediaWeights.get(n.id) || 0.5;
+          const r = 74 + w * 54; // minimum 74px, up to 128px for the loudest media topics
+          const op = 0.35 + w * 0.65; // lighter for minor topics, deeper for major media headlines
           mediaRegion.append("circle")
             .attr("cx", n.x)
             .attr("cy", n.y)
-            .attr("r", 74)
-            .attr("fill", "url(#media-glow)");
+            .attr("r", r)
+            .attr("fill", "url(#media-glow)")
+            .attr("opacity", op);
+          sumW += w;
+          sumWX += n.x * w;
+          sumWY += n.y * w;
         });
-        const cx = mediaNodes.reduce((s, n) => s + n.x, 0) / mediaNodes.length;
-        const cy = mediaNodes.reduce((s, n) => s + n.y, 0) / mediaNodes.length;
+        const cx = sumWX / sumW;
+        const cy = sumWY / sumW;
         const calloutY = minY - (topLoops ? 36 + topLoops * 20 + 20 : 48);
         mediaRegion.append("line")
           .attr("class", "hl-media-leader")
@@ -1052,10 +1099,12 @@
 
         edgeSel.each(function (e) {
           const isSup = hasSel && (view.supportEdgeIds.has(e.id) || view.loopEdgeIds.has(e.id));
+          const isInLoop = hasSel && view.inLoopEdgeIds.has(e.id);
           const isInh = hasSel && view.inhibitorEdgeIds.has(e.id);
           const isFoc = state.drawer && state.drawer.kind === "edge" && state.drawer.id === e.id;
           const gEl = d3.select(this);
           gEl.classed("is-support", isSup)
+            .classed("is-in-loop", isInLoop)
             .classed("is-inhibitor", isInh)
             .classed("is-focused", Boolean(isFoc));
 

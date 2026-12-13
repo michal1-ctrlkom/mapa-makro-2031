@@ -15,7 +15,18 @@ window.MAP_DATA = {
       media: {
         label: "Temat mediów",
         tag: "SZUM MEDIALNY · CAPEX AI, PRĄD, LĘK AGI",
-        nodeIds: ["boom_gpu", "bariera_energii", "gate_roi", "lobbing_agi", "protesty_nimby", "luka_roi", "skok_produktywnosci", "krach_capex"]
+        weights: {
+          boom_gpu: 1.0,
+          lobbing_agi: 0.9,
+          krach_capex: 0.85,
+          gate_roi: 0.75,
+          bariera_energii: 0.7,
+          skok_produktywnosci: 0.55,
+          luka_roi: 0.5,
+          monopol_tsmc: 0.4,
+          blokada_asml: 0.35,
+          protesty_nimby: 0.3
+        }
       }
     }
   },
