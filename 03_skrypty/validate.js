@@ -140,12 +140,14 @@ for (const o of outcomes) {
   }
 }
 
-// Gate bypass: an outcome decided by a gate (has 'branch' input) should not also get direct 'drives' (raport spojnosci 3a)
+// Gate double counting (audyt 2026-12-14, A1): a pressure either TRIGGERS a gate (edge into the gate) or TILTS one of
+// its outcomes (direct drives / blocks) — never both. Directional tilts outside the gate are allowed.
 for (const o of outcomes) {
   const ins = dagIn.get(o.id);
-  if (ins.some((e) => e.kind === "branch")) {
-    for (const e of ins.filter((x) => x.kind === "drives")) {
-      warnings.push(`Omija bramke: '${e.source}' napedza '${o.id}' bezposrednio, a ten wynik rozstrzyga bramka — podepnij presje do bramki.`);
+  for (const g of ins.filter((x) => x.kind === "branch").map((x) => x.source)) {
+    const triggers = new Set(dagIn.get(g).map((x) => x.source));
+    for (const e of ins.filter((x) => x.kind === "drives" && triggers.has(x.source))) {
+      warnings.push(`Podwojne liczenie: '${e.source}' wchodzi do bramki '${g}' i jednoczesnie napedza jej wynik '${o.id}' — wybierz jedno.`);
     }
   }
 }

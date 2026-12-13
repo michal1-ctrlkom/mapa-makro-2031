@@ -2,6 +2,12 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Audyt A1–A6 wdrożony: wyzwalacze vs przechyły w bramkach
+- **Powód:** niezależny audyt (Gemini 4 Neon) i weryfikacja Claude’a wykazały, że presje kierunkowe w `gate_fed` wspierały obie odpowiedzi bramki — scenariusze kryzysowe nie miały żadnego hamulca.
+- **Rozwiązanie:** dług → dodruk (`drives`), demografia ┤ recesja, nowy fakt `lepka_inflacja` (→ recesja, ┤ dodruk); w bramce Fed zostały wyzwalacze (krach, szok chipowy). Usunięta pętla recesja → dług (wątpliwy znak w obu wersjach). Tajwan hamuje płaską dekadę zamiast podwójnie AI-scenariusz; poprawiona arytmetyka długu; jedna miara PKB (r/r) w sygnałach (skrypt pomiaru + `data.js`: AI stabilizuje dług 1/3 → 0,5/3); etykieta „Monopol TSMC na Tajwanie”.
+- **Reguła w `AGENTS.md` zmieniona:** „bramki zbierają presje” → „wyzwalacz albo przechył, nigdy oba”. Walidator: ostrzeżenie „Podwójne liczenie” zamiast „Omija bramkę” (test negatywny przechodzi).
+- **Stan:** 31 węzłów, 52 relacje, 4 pętle; 7/7 niezmienników.
+
 ## 2026-12-14 — Niezależny audyt połączeń zamiast pętli poprawek
 - **Powód:** chcemy sprawdzić rzetelność połączeń oczami, które nie znają naszych założeń; walidator łapie tylko błędy formalne.
 - **Rozwiązanie:** jedna runda recenzji innego dostawcy (Gemini 4 Neon XHigh w Antigravity, tylko do odczytu; Codex GPT-6 Astra był niedostępny na koncie), z limitem +3 węzłów netto. Claude zweryfikował tezy i podzielił je na błędy potwierdzone (A), decyzje dyskusyjne (B) i przesady recenzenta (C). Wynik: `audyt_polaczen_2026-12-14.md`.

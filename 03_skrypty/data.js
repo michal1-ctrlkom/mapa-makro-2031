@@ -9,7 +9,7 @@ window.MAP_DATA = {
   meta: {
     title: "Mapa Makro 2026–2031",
     subtitle: "Znakowany graf przyczynowo-skutkowy (v2.0)",
-    updated: "2026-12-13",
+    updated: "2026-12-14",
     activeNodeId: "gate_fed",
     highlights: {
       media: {
@@ -300,6 +300,25 @@ window.MAP_DATA = {
       ]
     },
     {
+      id: "lepka_inflacja",
+      label: "Lepka inflacja i jastrzębi Fed",
+      domain: "dlug",
+      role: "fact",
+      hover: "Inflacja CPI w USA wynosi 3,7% r/r (bazowa 2,9%), a Fed w ciągu roku podniósł górną granicę stóp o 0,5 pkt do 4,25%.",
+      metrics: [
+        "FRED CPIAUCSL / CPILFESL (XI 2026): CPI 3,7% r/r, inflacja bazowa 2,9% r/r (pomiar 2026-12-13)",
+        "FRED DFEDTARU: górna granica stóp Fed 4,25%, +0,50 pkt w 12 mies. (pomiar 2026-12-13)",
+        "FRED T10YIE: 10-letnie oczekiwania inflacyjne rynku 2,09%, −0,27 pkt w 3 mies. (pomiar 2026-12-13)"
+      ],
+      details: "Inflacja powyżej celu działa jak kotwica: dopóki Fed broni wiarygodności, skup obligacji i tolerowanie wyższej inflacji są kosztowne politycznie i rynkowo. To przechyla decyzję Fed ku obronie dolara, nawet kosztem recesji.",
+      counterargument: "Rynkowe oczekiwania inflacyjne spadają (2,09%), a inflacja bazowa 2,9% jest bliżej celu niż CPI — jeśli inflacja szybko opadnie, kotwica przestanie wiązać Fed.",
+      sources: [
+        { label: "FRED – CPI (CPIAUCSL)", url: "https://fred.stlouisfed.org/series/CPIAUCSL" },
+        { label: "FRED – górna granica stóp Fed (DFEDTARU)", url: "https://fred.stlouisfed.org/series/DFEDTARU" },
+        { label: "FRED – 10-letnie oczekiwania inflacyjne (T10YIE)", url: "https://fred.stlouisfed.org/series/T10YIE" }
+      ]
+    },
+    {
       id: "drogi_prad_ue",
       label: "Drogi prąd i przeregulowanie UE",
       domain: "energia",
@@ -319,7 +338,7 @@ window.MAP_DATA = {
     },
     {
       id: "monopol_tsmc",
-      label: "Monopol TSMC i wojny celne",
+      label: "Monopol TSMC na Tajwanie",
       domain: "geopolityka",
       role: "fact",
       hover: "Tajwańskie TSMC produkuje ~90% najbardziej zaawansowanych chipów AI i pakowania CoWoS; fabryki w Arizonie pokryją do 2030 r. tylko ułamek popytu.",
@@ -600,11 +619,11 @@ window.MAP_DATA = {
       label: "Recesja czy ratunek Fed?",
       domain: "dlug",
       role: "gate",
-      hover: "Pod presją krachu, kosztu długu, sztywnego budżetu lub szoku podażowego: czy Fed wybierze obronę dolara (twarda recesja jak w 2000 r.), czy ratunek rynku i państwa (QE / YCC i inflacja)?",
+      hover: "Gdy uderzy krach CapEx albo szok podażowy: czy Fed wybierze obronę dolara (twarda recesja jak w 2000 r.), czy ratunek rynku i państwa (QE / YCC i inflacja)?",
       metrics: [
         "Dylemat mandatu Fed: wysoka inflacja i niezależność banku centralnego vs presja polityczna i ryzyko kryzysu długu"
       ],
-      details: "Ani krach, ani wysoki dług nie wymuszają automatycznie dodruku (w 2000 r. Fed pozwolił na oczyszczenie). Wszystkie presje — krach CapEx, koszt obsługi długu, sztywne wydatki emerytalne i ewentualny szok tajwański — trafiają do tej samej decyzji, a jej wynik zależy od inflacji, niezależności Fed i tego, czy rynek obligacji skarbowych traci płynność.",
+      details: "Decyzję wymuszają nagłe szoki: krach CapEx i ewentualna blokada Tajwanu. Kierunek przechylają presje spoza bramki: koszt długu pcha ku dodrukowi (dominacja fiskalna), sztywny budżet emerytalny utrudnia przeczekanie recesji, a lepka inflacja zmusza Fed do obrony dolara. W 2000 r. Fed pozwolił na oczyszczenie — ani krach, ani wysoki dług nie wymuszają dodruku automatycznie.",
       counterargument: "W praktyce często występuje sekwencja: najpierw krótki szok deflacyjny (silny USD), a po kilku miesiącach zwrot Fed w stronę łagodzenia.",
       sources: [
         { label: "Bank for International Settlements (BIS)", url: "https://www.bis.org/" }
@@ -643,7 +662,7 @@ window.MAP_DATA = {
       horizon: "~2031",
       family: "usa_ai",
       signals: {
-        "lit": 1.0,
+        "lit": 0.5,
         "of": 3,
         "date": "2026-12-13",
         "items": [
@@ -655,9 +674,9 @@ window.MAP_DATA = {
           },
           {
             "name": "Szybki wzrost bez inflacji",
-            "value": "PKB kw/kw 4,3% ann.; CPI bazowa 2,9%",
-            "threshold": "PKB > 3% i bazowa < 2,5% (pełny) / sam PKB > 3% (częściowy)",
-            "state": 0.5
+            "value": "PKB r/r 2,3%; CPI bazowa 2,9%",
+            "threshold": "PKB r/r > 3% i bazowa < 2,5% (pełny) / sam PKB r/r > 3% (częściowy)",
+            "state": 0
           },
           {
             "name": "Rentowności spadają",
@@ -674,10 +693,10 @@ window.MAP_DATA = {
       ],
       hover: "Realny skok produktywności (wsparty ciągłością dostaw chipów i tanim open-weight) pozwala USA ustabilizować trajektorię długu.",
       metrics: [
-        "Realna skala do 2031: nawet +0,5 pp produktywności/rok nie spłaci >40 bln USD, ale może zatrzymać wzrost relacji dług/PKB"
+        "Rachunek długu (szacunek): przy deficycie ~6,2% PKB i długu ~100% PKB relację dług/PKB stabilizuje dopiero nominalny wzrost PKB ≥ ~6%/rok; +0,5 pp produktywności/rok pomaga, ale bez konsolidacji fiskalnej albo wyższej inflacji nie wystarczy"
       ],
       details: "Optymistyczny scenariusz: szeroka adopcja AI w firmach i administracji podnosi realny wzrost PKB wystarczająco szybko, by ustabilizować finanse publiczne USA bez kryzysu zadłużenia.",
-      counterargument: "Na drodze stoi 5 hamulców: korek w sieciach, odsetki 1,05–1,10 bln USD, demografia, ryzyko Tajwanu oraz kurczenie bazy podatku od płac przy zwolnieniach biurowych.",
+      counterargument: "Na drodze stoją 4 hamulce: korek w sieciach, odsetki 1,05–1,10 bln USD, demografia oraz kurczenie bazy podatku od płac przy zwolnieniach biurowych; do tego warunek, że nie dojdzie do blokady Tajwanu.",
       sources: [
         { label: "IMF – Artificial Intelligence & Growth", url: "https://www.imf.org/en/Topics/Artificial-Intelligence" },
         { label: "Congressional Budget Office (CBO)", url: "https://www.cbo.gov/" }
@@ -1015,17 +1034,17 @@ window.MAP_DATA = {
     },
     {
       source: "pulapka_dlugu",
-      target: "gate_fed",
+      target: "dodruk_usd",
       kind: "drives",
-      label: "presja kosztu długu",
-      logic: "Przy odsetkach ~1,05–1,10 bln USD i słabnącym popycie zagranicznym rośnie presja na Fed, by ratować rynek obligacji skupem zamiast dopuścić do recesji."
+      label: "dominacja fiskalna",
+      logic: "Przyjmując, że odsetki sięgają ~1,05–1,10 bln USD, a popyt zagraniczny na obligacje słabnie → Fed jest pchany do skupu obligacji, zamiast pozwolić na recesję."
     },
     {
-      source: "demografia_klincz",
-      target: "gate_fed",
+      source: "lepka_inflacja",
+      target: "recesja_oczyszczenie",
       kind: "drives",
-      label: "sztywny budżet",
-      logic: "Brak przestrzeni do cięć w budżecie USA i klincz wyborczy zwiększają polityczną presję na Fed, by wybrał cichy podatek inflacyjny zamiast recesji."
+      label: "obrona dolara",
+      logic: "Przyjmując, że inflacja trzyma się powyżej celu → Fed zacieśnia politykę, aż pęknie rynek kredytu i pracy."
     },
     {
       source: "blokada_asml",
@@ -1224,10 +1243,24 @@ window.MAP_DATA = {
     },
     {
       source: "szok_chipow",
-      target: "ai_splaca_dlug",
+      target: "plaska_dekada",
       kind: "blocks",
       label: "brak chipów TSMC",
-      logic: "Odcięcie dostaw z Tajwanu uniemożliwia skalowanie AI i przekreśla scenariusz stabilizacji długu."
+      logic: "Przyjmując, że blokada Tajwanu odetnie ~90% zaawansowanych chipów → dekada bez krachu przestaje być możliwa."
+    },
+    {
+      source: "demografia_klincz",
+      target: "recesja_oczyszczenie",
+      kind: "blocks",
+      label: "sztywny budżet",
+      logic: "Przyjmując, że wydatki emerytalne i odsetki zjadają ~75–80% budżetu, a OASI kończy się w 2032 r. → politycznie nie da się przeczekać długiej recesji."
+    },
+    {
+      source: "lepka_inflacja",
+      target: "dodruk_usd",
+      kind: "blocks",
+      label: "kotwica wiarygodności",
+      logic: "Przyjmując, że CPI wynosi 3,7% → skup obligacji grozi utratą wiarygodności Fed, co hamuje dodruk."
     },
     {
       source: "wojna_open_weight",
@@ -1276,14 +1309,6 @@ window.MAP_DATA = {
       polarity: -1,
       label: "zwolnienie kolejek sieci",
       logic: "Anulowanie części projektów hal AI oczyszcza kolejki przyłączeniowe z „fantomowych” zgłoszeń, rozładowując korek sieciowy."
-    },
-    {
-      source: "recesja_oczyszczenie",
-      target: "pulapka_dlugu",
-      kind: "feedback",
-      polarity: 1,
-      label: "spadek wpływów",
-      logic: "Twarda recesja obniża wpływy podatkowe i uruchamia zasiłki, ponownie powiększając deficyt budżetowy USA."
     }
   ]
 };
