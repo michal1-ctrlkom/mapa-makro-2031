@@ -22,17 +22,17 @@ Stan wyjściowy z pomiaru `02_robocze/pomiar_tygodnia/2026-12-13/` (FRED, Kalshi
 
 | # | Pytanie (TAK/NIE) | Rozstrzygnięcie: kiedy i skąd | Stan dziś | Wspiera scenariusz | Rynek | Claude | Ty |
 |---|---|---|---|---|---|---|---|
-| 1 | Czy stopa bezrobocia w USA za którykolwiek miesiąc od XII 2026 do VI 2027 wyniesie **≥ 4,5%**? | 2027-07-15 · BLS, FRED `UNRATE` | 4,0% (XI 2026), −0,3 pkt w 6 mies. | `recesja_oczyszczenie` | — | 15% | __ |
-| 2 | Czy spread obligacji śmieciowych USA zamknie dowolny dzień **powyżej 5,0%** przed 2027-12-31? | 2028-01-05 · FRED `BAMLH0A0HYM2` | 3,76% (+1,06 pkt w 3 mies.) | `recesja_oczyszczenie` (kredyt) | — | 25% | __ |
-| 3 | Czy górna granica stóp Fed po posiedzeniu w czerwcu 2027 będzie **wyższa niż 4,25%**? | 2027-06-30 · FRED `DFEDTARU` | 4,25% (+0,50 pkt w 12 mies.) | `recesja_oczyszczenie` (Fed broni dolara) | ~76% (Kalshi KXFED-27JUN, mało płynny: bid 65 / ask 88) | 65% | __ |
-| 4 | Czy bilans Fed w ostatnim odczycie 2027 r. będzie **wyższy niż 7 080 mld USD** (+5% wobec 6 743 mld z 2026-12-09)? | 2028-01-05 · FRED `WALCL` | 6 743 mld USD (+3,2% r/r) | `dodruk_usd` | — | 20% | __ |
-| 5 | Czy 10-letnie oczekiwania inflacyjne rynku przekroczą **2,6%** w dowolnym dniu przed 2027-12-31? | 2028-01-05 · FRED `T10YIE` | 2,09% (−0,27 pkt w 3 mies.) | `dodruk_usd` | — | 10% | __ |
-| 6 | Czy indeks S&P 500 zamknie dowolny dzień 2027 r. **co najmniej 20% poniżej** swojego najwyższego zamknięcia? | 2028-01-05 · dowolne notowania dzienne S&P 500 | VIX 26,2 | `krach_capex` → `gate_fed` | — | 25% | __ |
-| 7 | Czy łączny CapEx na 2027 zapowiedziany przez Amazon, Microsoft, Alphabet i Meta (po wynikach za Q4 2026) będzie **wyższy niż na 2026** (~700–725 mld USD)? | 2027-02-28 · raporty kwartalne spółek / zestawienia FT lub Bloomberg | ~700–725 mld USD w 2026 | `boom_gpu` trwa (przeciw `krach_capex`) | — | 85% | __ |
-| 8 | Czy wzrost produktywności pracy w USA r/r w danych za **Q3 2027** przekroczy **2,5%**? | 2027-12-15 · BLS, FRED `OPHNFB` (r/r) | 2,4% (Q3 2026) | `ai_splaca_dlug` | — | 30% | __ |
-| 9 | Czy produkcja przemysłowa Niemiec za **VI 2027** będzie **niższa r/r** (spadek)? | 2027-09-15 · Eurostat, produkcja przemysłowa DE | −2,6% r/r (X 2026) | `deindustrializacja_ue` (przeciw: `zbrojenia_ue`) | — | 55% | __ |
-| 10 | Czy Chiny **przywrócą** zaostrzenia eksportu metali ziem rzadkich z X 2025 (bez kolejnego zawieszenia) przed 2027-03-31? | 2027-03-31 · komunikaty MOFCOM, Reuters | zawieszone do 2027-01-10 (komunikat 58/2026) | `surowce_krytyczne` → `deindustrializacja_ue` | — | 20% | __ |
-| 11 | Czy Chiny ogłoszą **blokadę lub kwarantannę** Tajwanu (oficjalne zatrzymywanie statków handlowych) przed 2027-12-31? | 2028-01-05 · Reuters, AP | brak; szara strefa | `gate_tajwan` TAK → `szok_chipow` | — | 3% | __ |
+| 1 | Czy stopa bezrobocia w USA za którykolwiek miesiąc od XII 2026 do VI 2027 wyniesie **≥ 4,5%**? | 2027-07-15 · BLS, FRED `UNRATE` | 4,0% (XI 2026), −0,3 pkt w 6 mies. | `recesja_oczyszczenie` | — | 15% | 15% |
+| 2 | Czy spread obligacji śmieciowych USA zamknie dowolny dzień **powyżej 5,0%** przed 2027-12-31? | 2028-01-05 · FRED `BAMLH0A0HYM2` | 3,76% (+1,06 pkt w 3 mies.) | `recesja_oczyszczenie` (kredyt) | — | 25% | 40% |
+| 3 | Czy górna granica stóp Fed po posiedzeniu w czerwcu 2027 będzie **wyższa niż 4,25%**? | 2027-06-30 · FRED `DFEDTARU` | 4,25% (+0,50 pkt w 12 mies.) | `recesja_oczyszczenie` (Fed broni dolara) | ~76% (Kalshi KXFED-27JUN, mało płynny: bid 65 / ask 88) | 65% | 70% |
+| 4 | Czy bilans Fed w ostatnim odczycie 2027 r. będzie **wyższy niż 7 080 mld USD** (+5% wobec 6 743 mld z 2026-12-09)? | 2028-01-05 · FRED `WALCL` | 6 743 mld USD (+3,2% r/r) | `dodruk_usd` | — | 20% | 15% |
+| 5 | Czy 10-letnie oczekiwania inflacyjne rynku przekroczą **2,6%** w dowolnym dniu przed 2027-12-31? | 2028-01-05 · FRED `T10YIE` | 2,09% (−0,27 pkt w 3 mies.) | `dodruk_usd` | — | 10% | 5% |
+| 6 | Czy indeks S&P 500 zamknie dowolny dzień 2027 r. **co najmniej 20% poniżej** swojego najwyższego zamknięcia? | 2028-01-05 · dowolne notowania dzienne S&P 500 | VIX 26,2 | `krach_capex` → `gate_fed` | — | 25% | 35% |
+| 7 | Czy łączny CapEx na 2027 zapowiedziany przez Amazon, Microsoft, Alphabet i Meta (po wynikach za Q4 2026) będzie **wyższy niż na 2026** (~700–725 mld USD)? | 2027-02-28 · raporty kwartalne spółek / zestawienia FT lub Bloomberg | ~700–725 mld USD w 2026 | `boom_gpu` trwa (przeciw `krach_capex`) | — | 85% | 50% |
+| 8 | Czy wzrost produktywności pracy w USA r/r w danych za **Q3 2027** przekroczy **2,5%**? | 2027-12-15 · BLS, FRED `OPHNFB` (r/r) | 2,4% (Q3 2026) | `ai_splaca_dlug` | — | 30% | 15% |
+| 9 | Czy produkcja przemysłowa Niemiec za **VI 2027** będzie **niższa r/r** (spadek)? | 2027-09-15 · Eurostat, produkcja przemysłowa DE | −2,6% r/r (X 2026) | `deindustrializacja_ue` (przeciw: `zbrojenia_ue`) | — | 55% | 70% |
+| 10 | Czy Chiny **przywrócą** zaostrzenia eksportu metali ziem rzadkich z X 2025 (bez kolejnego zawieszenia) przed 2027-03-31? | 2027-03-31 · komunikaty MOFCOM, Reuters | zawieszone do 2027-01-10 (komunikat 58/2026) | `surowce_krytyczne` → `deindustrializacja_ue` | — | 20% | 20% |
+| 11 | Czy Chiny ogłoszą **blokadę lub kwarantannę** Tajwanu (oficjalne zatrzymywanie statków handlowych) przed 2027-12-31? | 2028-01-05 · Reuters, AP | brak; szara strefa | `gate_tajwan` TAK → `szok_chipow` | — | 3% | 1% |
 
 **Jak wypełnić kolumnę „Ty”:** wpisz swoje prawdopodobieństwo **zanim** przeczytasz uzasadnienie Claude’a poniżej. Wpisz je jeszcze dziś, żeby pytania miały tę samą datę startu.
 
@@ -52,6 +52,8 @@ Szacunki z oceny, nie z modelu. Kotwice: stan danych dziś i częstość podobny
 
 ## Aktualizacje
 *(nowe wiersze: data · nr pytania · nowe prawdopodobieństwo · kto · dlaczego)*
+
+- 2026-12-14 · kolumna „Ty” wypełniona (P1–P11) · Ty · wpis pierwotny, po dwóch neutralnych podpowiedziach („jak często” + „kierunek danych”), przed przeczytaniem uzasadnienia Claude’a. Uwaga do podpowiedzi: przy P3 rynek Kalshi dotyczy stóp po czerwcu 2027 (nie podwyżki w styczniu), a przy P9 ostatni odczyt to −2,6% r/r (podpowiedź „lekkie odbicie” była nieprecyzyjna). Liczb nie poprawiamy — to część uczciwego zapisu.
 
 ## Rozliczenia
 *(po dacie rozstrzygnięcia: nr · wynik TAK/NIE · źródło · Brier Ty · Brier Claude · Brier rynek)*
