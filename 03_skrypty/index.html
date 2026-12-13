@@ -97,15 +97,26 @@
       border: 0.7px solid var(--border);
       display: inline-block;
     }
-    .prob-sw.s1 { background: #f0efe9; }
-    .prob-sw.s2 { background: #c7c5bc; }
-    .prob-sw.s3 { background: #9c9a90; }
+    .prob-sw.s1 { background: #faf9f4; }
+    .prob-sw.s2 { background: #b4b2a8; }
+    .prob-sw.s3 { background: #68665e; }
     .hdr-actions { display: flex; align-items: center; gap: 8px; justify-self: end; }
     .hdr-updated {
       font-size: 10.5px;
       color: var(--half);
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.01em;
+    }
+
+    /* Bottom-right utility bar (Last update + Reload) */
+    #bottom-meta {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     button.btn {
@@ -380,6 +391,10 @@
       text-anchor: end;
       transition: fill 0.2s;
     }
+    .outcome-card.is-dark .card-title,
+    .outcome-card.is-dark .card-bullet { fill: #f6f5f0; }
+    .outcome-card.is-dark .card-horizon { fill: #dcdad1; }
+    .outcome-card.is-dark .card-divider { stroke: rgba(246, 245, 240, 0.28); }
     .outcome-card.is-active .card-tick,
     .outcome-card:hover .card-tick { stroke: var(--ink); stroke-dasharray: none; }
     .outcome-card.is-active .card-box,
@@ -403,6 +418,7 @@
     }
     #tooltip.visible { opacity: 1; }
     #tooltip .tt-tag { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--half); margin-bottom: 2px; }
+    #tooltip .tt-media { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--media); margin-bottom: 3px; display: none; }
     #tooltip .tt-title { font-weight: 600; margin-bottom: 2px; }
 
     /* Editorial Drawer */
@@ -458,15 +474,13 @@
   <header>
     <div class="hdr-left">
       <h1 id="map-title">Mapa Makro 2026–2031</h1>
-      <span class="prob-legend" title="Im ciemniejsze monochromatyczne tło kafelka, tym wyższe szacowane prawdopodobieństwo scenariusza"><span class="prob-swatches"><span class="prob-sw s1"></span><span class="prob-sw s2"></span><span class="prob-sw s3"></span></span>Ciemniejszy kafelek = wyższe prawd.</span>
+      <button class="btn" id="btn-details" style="display:none;">Szczegóły efektu</button>
     </div>
     <div class="hdr-center">
       <button class="legend-tab tab-media" id="tab-media" title="Podświetl obszary największego szumu w wielkich mediach"><span class="swatch"></span><span id="tab-media-lbl">Trending News</span></button>
     </div>
     <div class="hdr-actions">
-      <button class="btn" id="btn-details" style="display:none;">Szczegóły efektu</button>
-      <button class="btn" id="btn-reload" title="Przeładuj dane (R)">↻ Odśwież</button>
-      <span class="hdr-updated" id="meta-updated"></span>
+      <span class="prob-legend" title="Im ciemniejsze monochromatyczne tło kafelka, tym wyższe szacowane prawdopodobieństwo scenariusza"><span class="prob-swatches"><span class="prob-sw s1"></span><span class="prob-sw s2"></span><span class="prob-sw s3"></span></span>Ciemniejszy kafelek = wyższe prawd.</span>
     </div>
   </header>
 
@@ -478,10 +492,15 @@
       <button id="btn-zin" title="Przybliż (+)">+</button>
       <button id="btn-zfit" title="Pokaż całą mapę (0)">Całość</button>
     </div>
+    <div id="bottom-meta">
+      <span class="hdr-updated" id="meta-updated"></span>
+      <button class="btn" id="btn-reload" title="Przeładuj dane (R)">↻ Odśwież</button>
+    </div>
     <div id="fallback">Brak połączenia z CDN (D3.js / Dagre). Sprawdź sieć i odśwież stronę.</div>
 
     <div id="tooltip">
       <div class="tt-tag" id="tt-tag"></div>
+      <div class="tt-media" id="tt-media"></div>
       <div class="tt-title" id="tt-title"></div>
       <div id="tt-body"></div>
     </div>
@@ -515,7 +534,7 @@
 
       document.getElementById("map-title").textContent = data.meta.title;
       if (data.meta && data.meta.updated) {
-        document.getElementById("meta-updated").textContent = `Updated: ${data.meta.updated}`;
+        document.getElementById("meta-updated").textContent = `Last update: ${data.meta.updated}`;
       }
 
       const ROLE_LABELS = {
@@ -677,6 +696,10 @@
         hlCfg.media.nodeIds.forEach((id) => { if (nodeById.has(id)) mediaWeights.set(id, 0.7); });
       }
       const hlMediaIds = new Set(mediaWeights.keys());
+      const mediaRank = new Map();
+      [...mediaWeights.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([id], idx) => mediaRank.set(id, idx + 1));
       if (hlCfg.media && hlCfg.media.label) document.getElementById("tab-media-lbl").textContent = hlCfg.media.label;
 
       /* 3. STATIC SVG RENDER (drawn ONCE, never recreated, never jumping) */
@@ -735,8 +758,10 @@
       const cardLayer = viewport.append("g");
       const nodeLayer = viewport.append("g");
       let currentTransform = d3.zoomIdentity;
+      let userMovedCamera = false;
       const zoomPctEl = document.getElementById("zoom-pct");
       const zoom = d3.zoom().scaleExtent([0.4, 2.5]).on("zoom", (ev) => {
+        if (ev.sourceEvent) userMovedCamera = true;
         currentTransform = ev.transform;
         viewport.attr("transform", ev.transform);
         svg.classed("zoom-overview", ev.transform.k < 0.78);
@@ -1003,15 +1028,19 @@
           }
         });
 
-      // Render rounded consequence cards ONCE to the right of outcomes (title header + divider + 3 bullets, shade = probability)
+      // Render rounded consequence cards ONCE to the right of outcomes (title header + divider + 3 bullets, wide monochrome scale = probability)
       const CARD_GAP = 20, CARD_W = 264, CARD_H = 82;
-      const probFillScale = d3.interpolateRgb("#f4f3ee", "#9a988e");
-      const probFill = (p) => probFillScale(Math.max(0, Math.min(1, typeof p === "number" ? p : 0.25)));
+      const probFillScale = d3.interpolateRgb("#fcfbf7", "#64625a");
+      const probFill = (p) => {
+        const raw = typeof p === "number" ? p : 0.25;
+        const norm = Math.max(0, Math.min(1, (raw - 0.12) / 0.76));
+        return probFillScale(norm);
+      };
       const cardNodes = outcomes.filter((o) => Array.isArray(o.consequences) && o.consequences.length);
       const cardSel = cardLayer.selectAll("g.outcome-card")
         .data(cardNodes, (d) => d.id)
         .join("g")
-        .attr("class", "outcome-card");
+        .attr("class", (d) => `outcome-card${typeof d.prob === "number" && d.prob >= 0.80 ? " is-dark" : ""}`);
 
       cardSel.each(function (d) {
         const gEl = d3.select(this);
@@ -1045,11 +1074,11 @@
           selectOutcome(state.selectedOutcome === d.id ? null : d.id);
         });
 
-      // Render soft radial gradient halos around media-hype nodes + callout anchored to the #1 top news node
+      // Render soft radial gradient halos around media-hype nodes + callout anchored to the highest-positioned highlighted node
       const mediaNodes = nodes.filter((n) => hlMediaIds.has(n.id));
       const mediaRegion = overlayLayer.append("g").attr("class", "hl-region hl-media");
       if (mediaNodes.length) {
-        let topNode = mediaNodes[0], topW = -1;
+        let highestNode = mediaNodes[0];
         mediaNodes.forEach((n) => {
           const w = mediaWeights.get(n.id) || 0.5;
           const r = 74 + Math.pow(w, 1.4) * 54; // minimum 74px, clearly larger for top headlines
@@ -1060,16 +1089,16 @@
             .attr("r", r)
             .attr("fill", "url(#media-glow)")
             .attr("opacity", op);
-          if (w > topW) { topW = w; topNode = n; }
+          if (n.y < highestNode.y) highestNode = n;
         });
         const calloutY = minY - (topLoops ? 36 + topLoops * 20 + 20 : 48);
         mediaRegion.append("line")
           .attr("class", "hl-media-leader")
-          .attr("x1", topNode.x).attr("y1", calloutY + 6)
-          .attr("x2", topNode.x).attr("y2", topNode.y - nodeR(topNode) - 3);
+          .attr("x1", highestNode.x).attr("y1", calloutY + 6)
+          .attr("x2", highestNode.x).attr("y2", highestNode.y - nodeR(highestNode) - 3);
         mediaRegion.append("text")
           .attr("class", "hl-region-tag is-media")
-          .attr("x", topNode.x)
+          .attr("x", highestNode.x)
           .attr("y", calloutY)
           .text((hlCfg.media && hlCfg.media.tag) || "TRENDING NEWS");
       }
@@ -1150,6 +1179,13 @@
       function showTip(kind, id, tag, title, body) {
         if (state.drawer && state.drawer.kind === kind && state.drawer.id === id) return;
         document.getElementById("tt-tag").textContent = tag || "";
+        const mEl = document.getElementById("tt-media");
+        if (state.hlMedia && kind === "node" && mediaRank.has(id)) {
+          mEl.textContent = `TOP ${mediaRank.get(id)} · TRENDING NEWS`;
+          mEl.style.display = "block";
+        } else {
+          mEl.style.display = "none";
+        }
         const tEl = document.getElementById("tt-title");
         tEl.textContent = title || ""; tEl.style.display = title ? "block" : "none";
         document.getElementById("tt-body").textContent = body || "";
@@ -1265,6 +1301,7 @@
         const gw = Math.max(1, maxXb - minXb), gh = Math.max(1, maxYb - minYb);
         const sc = Math.min(1.25, Math.max(0.45, Math.min(availW / gw, h / gh) * 0.94));
         const t = d3.zoomIdentity.translate((availW - gw * sc) / 2 - minXb * sc, (h - gh * sc) / 2 - minYb * sc).scale(sc);
+        userMovedCamera = false;
         animate ? svg.transition().duration(320).ease(d3.easeCubicOut).call(zoom.transform, t) : svg.call(zoom.transform, t);
       }
 
@@ -1330,15 +1367,17 @@
         state.selectedOutcome = outcomeId;
         if (!state.selectedOutcome && state.drawer && outcomeIds.has(state.drawer.id)) state.drawer = null;
         updateStyles();
-        if (state.selectedOutcome) focusOutcome(state.selectedOutcome, true);
-        else fitView(true);
+        // Keep camera completely still on selection; only reset to center on deselect if the user moved/zoomed it
+        if (!state.selectedOutcome && userMovedCamera) fitView(true);
       }
 
       function zoomBy(factor) {
+        userMovedCamera = true;
         svg.transition().duration(200).ease(d3.easeCubicOut).call(zoom.scaleBy, factor);
       }
 
       function panBy(dx, dy) {
+        userMovedCamera = true;
         const t = d3.zoomIdentity.translate(currentTransform.x + dx, currentTransform.y + dy).scale(currentTransform.k);
         svg.transition().duration(220).ease(d3.easeCubicOut).call(zoom.transform, t);
       }
@@ -1393,10 +1432,7 @@
           window.location.reload();
         }
       });
-      window.addEventListener("resize", () => {
-        if (state.selectedOutcome) focusOutcome(state.selectedOutcome, false);
-        else fitView(false);
-      });
+      window.addEventListener("resize", () => fitView(false));
 
       updateStyles();
       fitView(false);
