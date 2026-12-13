@@ -121,9 +121,9 @@
       border: 0.7px solid var(--border);
       display: inline-block;
     }
-    .prob-sw.s1 { background: #e5e4de; }
-    .prob-sw.s2 { background: #d2d0c8; }
-    .prob-sw.s3 { background: #bdbbb1; }
+    .prob-sw.s1 { background: #f0efe9; }
+    .prob-sw.s2 { background: #c7c5bc; }
+    .prob-sw.s3 { background: #9c9a90; }
     .hdr-actions { display: flex; align-items: center; gap: 8px; }
     .hdr-updated {
       font-size: 10.5px;
@@ -270,6 +270,24 @@
     .edge-group:hover:not(.is-inhibitor) .edge-path { stroke-dasharray: none; }
 
     .edge-hit { fill: none; stroke: transparent; stroke-width: 16; }
+
+    /* Mid-path directional chevrons along closed feedback loops */
+    .loop-mid-arrow {
+      fill: none;
+      stroke: var(--gray-line);
+      stroke-width: 0.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+      transition: stroke 0.2s, opacity 0.2s;
+    }
+    #stage.has-selection .edge-group:not(.is-support):not(.is-focused) .loop-mid-arrow { opacity: 0.45; }
+    .edge-group.is-support .loop-mid-arrow,
+    .edge-group.is-focused .loop-mid-arrow,
+    .edge-group:hover .loop-mid-arrow {
+      stroke: var(--ink);
+      stroke-width: 0.9;
+    }
 
     /* Edge labels: show branch conditions + loops + direct blocks (┤) when active; full label on hover/focus */
     .edge-label-wrap { pointer-events: none; opacity: 0; transition: opacity 0.18s; }
@@ -774,21 +792,21 @@
           if (useTop) {
             topLoops += 1;
             const yRail = minY - 36 - (topLoops - 1) * 20;
-            const sy = s.y - sR - 2, ty = t.y - tR - 3;
+            const sy = s.y - sR, ty = t.y - tR;
             const startSeg = blockedS
-              ? `M ${s.x - sR - 2},${s.y} L ${sxRail + 8},${s.y} Q ${sxRail},${s.y} ${sxRail},${s.y - 8}`
+              ? `M ${s.x - sR},${s.y} L ${sxRail + 8},${s.y} Q ${sxRail},${s.y} ${sxRail},${s.y - 8}`
               : `M ${s.x},${sy}`;
             const d = `${startSeg} L ${sxRail},${yRail + r} Q ${sxRail},${yRail} ${sxRail + dir * r},${yRail} L ${t.x - dir * r},${yRail} Q ${t.x},${yRail} ${t.x},${yRail + r} L ${t.x},${ty}`;
-            return { d, lx: (sxRail + t.x) / 2, ly: yRail };
+            return { d, lx: (sxRail + t.x) / 2, ly: yRail, loopRail: { x1: sxRail, x2: t.x, y: yRail, dir } };
           } else {
             botLoops += 1;
             const yRail = maxY + 42 + (botLoops - 1) * 20;
-            const sy = s.y + sR + 2, ty = t.y + tR + 3;
+            const sy = s.y + sR, ty = t.y + tR;
             const startSeg = blockedS
-              ? `M ${s.x - sR - 2},${s.y} L ${sxRail + 8},${s.y} Q ${sxRail},${s.y} ${sxRail},${s.y + 8}`
+              ? `M ${s.x - sR},${s.y} L ${sxRail + 8},${s.y} Q ${sxRail},${s.y} ${sxRail},${s.y + 8}`
               : `M ${s.x},${sy}`;
             const d = `${startSeg} L ${sxRail},${yRail - r} Q ${sxRail},${yRail} ${sxRail + dir * r},${yRail} L ${t.x - dir * r},${yRail} Q ${t.x},${yRail} ${t.x},${yRail - r} L ${t.x},${ty}`;
-            return { d, lx: (sxRail + t.x) / 2, ly: yRail };
+            return { d, lx: (sxRail + t.x) / 2, ly: yRail, loopRail: { x1: sxRail, x2: t.x, y: yRail, dir } };
           }
         }
 
@@ -906,6 +924,24 @@
         const label = edgeDisplayLabel(e);
         const w = label.length * 5.4 + 14;
         const pos = placeEdgeLabel(gm, w, 15);
+        if (gm.loopRail) {
+          // Place subtle directional chevrons along the horizontal rail of closed loops (instead of an end arrow)
+          const { x1, x2, y, dir } = gm.loopRail;
+          const leftEnd = Math.min(x1, x2) + 22;
+          const rightEnd = Math.max(x1, x2) - 22;
+          const lblL = pos.x - w / 2 - 14;
+          const lblR = pos.x + w / 2 + 14;
+          const rot = dir < 0 ? 180 : 0;
+          const arrowXs = [];
+          if (lblL - leftEnd > 24) arrowXs.push((leftEnd + lblL) / 2);
+          if (rightEnd - lblR > 24) arrowXs.push((lblR + rightEnd) / 2);
+          arrowXs.forEach((ax) => {
+            gEl.append("path")
+              .attr("class", "loop-mid-arrow")
+              .attr("d", "M -3,-2.2 L 2.2,0 L -3,2.2")
+              .attr("transform", `translate(${ax}, ${y}) rotate(${rot})`);
+          });
+        }
         const lw = gEl.append("g").attr("class", "edge-label-wrap").attr("transform", `translate(${pos.x}, ${pos.y})`);
         lw.append("rect").attr("class", "edge-label-bg").attr("rx", e.kind === "feedback" ? 8 : 2).attr("x", -w / 2).attr("y", -7.5).attr("width", w).attr("height", 15);
         lw.append("text").attr("class", "edge-label-text").text(label);
@@ -975,8 +1011,10 @@
         }
       });
 
+      const probTag = (d) => (d.role === "outcome" && typeof d.prob === "number" ? ` · ~${Math.round(d.prob * 100)}% prawd.` : "");
+
       nodeSel
-        .on("mouseenter", (ev, d) => showTip("node", d.id, `${ROLE_LABELS[d.role] || d.role} · ${d.domainLabel}`, d.label, d.hover))
+        .on("mouseenter", (ev, d) => showTip("node", d.id, `${ROLE_LABELS[d.role] || d.role} · ${d.domainLabel}${probTag(d)}`, d.label, d.hover))
         .on("mouseleave", hideTip)
         .on("click", (ev, d) => {
           ev.stopPropagation();
@@ -987,9 +1025,9 @@
           }
         });
 
-      // Render rounded consequence cards ONCE to the right of outcomes (monochrome fill = probability)
+      // Render rounded consequence cards ONCE to the right of outcomes (stronger monochrome scale = probability)
       const CARD_GAP = 46, CARD_W = 225, CARD_H = 70;
-      const probFillScale = d3.interpolateRgb("#eae9e4", "#b8b6ac");
+      const probFillScale = d3.interpolateRgb("#f4f3ee", "#9a988e");
       const probFill = (p) => probFillScale(Math.max(0, Math.min(1, typeof p === "number" ? p : 0.25)));
       const cardNodes = outcomes.filter((o) => Array.isArray(o.consequences) && o.consequences.length);
       const cardSel = cardLayer.selectAll("g.outcome-card")
@@ -1018,7 +1056,7 @@
       });
 
       cardSel
-        .on("mouseenter", (ev, d) => showTip("node", d.id, `${ROLE_LABELS.outcome} · ${d.domainLabel}`, d.label, d.hover))
+        .on("mouseenter", (ev, d) => showTip("node", d.id, `${ROLE_LABELS.outcome} · ${d.domainLabel}${probTag(d)}`, d.label, d.hover))
         .on("mouseleave", hideTip)
         .on("click", (ev, d) => {
           ev.stopPropagation();
@@ -1111,7 +1149,7 @@
           // Raise active edges so crossings paint cleanly above background lines
           if (isSup || isInh || isFoc) this.parentNode.appendChild(this);
 
-          const isWinner = e.kind === "feedback" || markerWinner.get(`${e.target}|${e.kind === "blocks" ? "blk" : "fwd"}`) === e;
+          const isWinner = e.kind !== "feedback" && markerWinner.get(`${e.target}|${e.kind === "blocks" ? "blk" : "fwd"}`) === e;
           let marker = null;
           if (isWinner) {
             if (e.kind === "blocks") {
@@ -1166,7 +1204,7 @@
         if (state.drawer.kind === "node") {
           const n = nodeById.get(state.drawer.id);
           if (!n) return;
-          document.getElementById("d-badge").textContent = `${ROLE_LABELS[n.role] || n.role} · ${n.domainLabel}`;
+          document.getElementById("d-badge").textContent = `${ROLE_LABELS[n.role] || n.role} · ${n.domainLabel}${probTag(n)}`;
           document.getElementById("d-title").textContent = n.label;
           document.getElementById("d-lead").textContent = n.hover;
           showEl("d-jump-wrap", false);
@@ -1350,7 +1388,15 @@
         svg.transition().duration(220).ease(d3.easeCubicOut).call(zoom.transform, t);
       };
 
-      svg.on("click", () => { if (state.drawer) { state.drawer = null; updateStyles(); } });
+      svg.on("click", (ev) => {
+        if (ev.defaultPrevented) return;
+        const hadSel = Boolean(state.selectedOutcome);
+        const hadDrawer = Boolean(state.drawer);
+        if (!hadSel && !hadDrawer) return;
+        state.drawer = null;
+        if (hadSel) selectOutcome(null);
+        else updateStyles();
+      });
       svg.on("dblclick", () => fitView(true));
       window.addEventListener("keydown", (ev) => {
         if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
