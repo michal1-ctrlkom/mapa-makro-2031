@@ -3,7 +3,7 @@
 Najnowsze na górze.
 
 ## 2026-12-14 — Ostre granice pasów i okno prognoz „najpierw Claude”
-- **Pasy tła:** granice są ostre i biegną dokładnie przez środki kropek faktów i kropek scenariuszy; te kropki mają przezroczyste wnętrze, więc podział widać w ich środku (decyzja użytkownika).
+- **Pasy tła:** granice są ostre i biegną dokładnie przez środki kropek faktów i kropek scenariuszy; te kropki mają przezroczyste wnętrze, więc podział widać w ich środku (decyzja użytkownika) Przy ostrych krawędziach wystarczy mniejszy kontrast: `--zone-1..3` = #dedcd7 → #d9d8d1 → #d3d2ca.
 - **Okno prognoz:** otwiera się na liczbach Claude’a i rynku z uzasadnieniem; na górze przełącznik „Kalibruj”, w którym własne odpowiedzi zapisują się automatycznie i można je zmieniać do terminu rozstrzygnięcia (wcześniej: ukryte liczby Claude’a i odpowiedź bez zmian). Ryzyko: kotwiczenie na liczbie Claude’a — w podpowiedziach jest prośba, by najpierw oszacować samemu. Prywatny `DZIENNIK_PROGNOZ.md` dalej działa bez poprawek.
 
 ## 2026-12-14 — Okno „Twoje prognozy” na stronie
