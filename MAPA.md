@@ -4,10 +4,8 @@
 > **Jedyne źródło danych grafu:** `03_skrypty/data.js`
 
 ## Gdzie jesteśmy teraz
-- **Przerobione (na grafie — Znakowany Warunkowy Graf Przyczynowy):** 8 faktów (`Boom CapEx GPU`, `Bariera sieci`, `Pułapka odsetek USA i Japonia`, `Blokada EUV (ASML)`, `Starzenie i klincz emerytalny USA`, `Drogi prąd i przeregulowanie UE`, `Monopol TSMC i wojny celne`, `Deficyt miedzi i monopol Chin (REE)`), 8 jednokierunkowych mechanizmów, 3 bramki warunkowe, 4 scenariusze z kartami skutków i horyzontem (`~2029`–`~2031`) oraz pętla `↺+` → **23 węzły, 36 relacji** w `03_skrypty/data.js`, zwalidowane `03_skrypty/validate.js` (7/7 niezmienników OK).
-- **📍 Następne punkty (domknięcie wersji 1.0):**
-  1. **Uzupełnienie brakujących źródeł** w węzłach z pustym `sources: []` i przegląd jakości publikacyjnej
-  2. **Commit + push** wersji 1.0 do Gita (i opcjonalna publikacja na GitHub Pages / Netlify)
+- **Wersja 2.0 (gałąź `audyt/model-2026-12-13`):** 10 faktów, 10 jednokierunkowych mechanizmów, 4 bramki warunkowe (`gate_roi`, `gate_chiny`, `gate_tajwan`, `gate_fed`), 6 zbalansowanych scenariuszy (`spowolnienie`, `ai_splaca_dlug`, `plaska_dekada`, `recesja_oczyszczenie`, `dodruk_usd`, `deindustrializacja_ue`) oraz 5 pętli zwrotnych (`↺+` / `↺−`) → **30 węzłów, 51 relacji** w `03_skrypty/data.js`, zwalidowane `03_skrypty/validate.js` (7/7 niezmienników OK).
+- **📍 Następny krok:** przegląd wizualny v2.0 w przeglądarce → po Twojej akceptacji merge do `main` i automatyczna aktualizacja GitHub Pages.
 
 ## Kolejka pozostałych tematów (otwieramy dopiero, gdy wynikną z grafu)
 - **Polityka wewnętrzna** *(granice możliwych reform w USA i UE)*
