@@ -17,9 +17,9 @@
       --gray: #9a9992;
       --gray-line: #cac9c2;
       --gray-text: #8a8983;
-      --media: #b55233;
-      --media-fill: rgba(181, 82, 51, 0.11);
-      --media-stroke: rgba(181, 82, 51, 0.5);
+      --media: #9e5a44;
+      --media-fill: rgba(158, 90, 68, 0.09);
+      --media-stroke: rgba(158, 90, 68, 0.38);
       --prob: #245875;
       --prob-fill: rgba(36, 88, 117, 0.10);
       --prob-stroke: rgba(36, 88, 117, 0.55);
@@ -130,41 +130,30 @@
     .hl-region {
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.25s;
+      transition: opacity 0.28s;
     }
     .hl-region.is-on { opacity: 1; }
-    .hl-media-blob {
-      fill: var(--media-fill);
-      stroke: var(--media-fill);
-      stroke-width: 54px;
-      stroke-linejoin: round;
-      stroke-linecap: round;
-    }
-    .hl-media-outline {
-      fill: none;
+    .hl-media-leader {
       stroke: var(--media-stroke);
-      stroke-width: 1px;
-      stroke-dasharray: 4 3;
+      stroke-width: 0.65px;
+      fill: none;
     }
-    .hl-prob-blob {
-      fill: var(--prob-fill);
-      stroke: var(--prob-fill);
-      stroke-width: 48px;
-      stroke-linejoin: round;
-      stroke-linecap: round;
+    .hl-media-centroid {
+      fill: var(--media);
+      opacity: 0.55;
     }
     .hl-region-tag {
       font-size: 9.5px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       pointer-events: none;
     }
-    .hl-region-tag.is-media { fill: var(--media); }
+    .hl-region-tag.is-media { fill: var(--media); text-anchor: middle; }
     .hl-region-tag.is-prob { fill: var(--prob); }
 
     .node-group.is-hl-media .dot-ring,
-    .node-group.is-hl-media .gate-diamond { stroke: var(--media); stroke-width: 0.95; }
+    .node-group.is-hl-media .gate-diamond { stroke: var(--media); stroke-width: 0.85; }
     .node-group.is-hl-media .dot-core { fill: var(--media); }
     .node-group.is-hl-media .node-label { fill: var(--media); }
 
@@ -657,6 +646,14 @@
       const svg = d3.select("#stage");
       const defs = svg.append("defs");
 
+      // Soft radial gradient around individual media-hype nodes (no artificial polygon borders)
+      const mediaGrad = defs.append("radialGradient")
+        .attr("id", "media-glow")
+        .attr("cx", "50%").attr("cy", "50%").attr("r", "50%");
+      mediaGrad.append("stop").attr("offset", "0%").attr("stop-color", "#9e5a44").attr("stop-opacity", 0.16);
+      mediaGrad.append("stop").attr("offset", "45%").attr("stop-color", "#9e5a44").attr("stop-opacity", 0.07);
+      mediaGrad.append("stop").attr("offset", "100%").attr("stop-color", "#9e5a44").attr("stop-opacity", 0);
+
       // Open arrowheads (drives / branch / feedback)
       [["arr-gray", "--gray-line"], ["arr-half", "--half"], ["arr-ink", "--ink"]].forEach(([id, col]) => {
         defs.append("marker")
@@ -978,43 +975,33 @@
           selectOutcome(state.selectedOutcome === d.id ? null : d.id);
         });
 
-      // Render soft highlight regions (media hype cluster & most probable scenario) underneath edges
-      const hullLine = d3.line().curve(d3.curveCatmullRomClosed.alpha(0.5));
-      function buildHullRegion(className, blobClass, outlineClass, tagClass, tagText, targetNodes) {
-        const gReg = overlayLayer.append("g").attr("class", `hl-region ${className}`);
-        if (!targetNodes.length) return gReg;
-        const pts = [];
-        targetNodes.forEach((n) => {
-          pts.push([n.x, n.y]);
-          if (n.role === "fact") pts.push([n.x - 40, n.y]);
-          if (n.role === "outcome") pts.push([n.x + CARD_GAP + CARD_W * 0.85, n.y]);
+      // Render soft radial gradient halos around media-hype nodes + callout above graph centered on centroid
+      const mediaNodes = nodes.filter((n) => hlMediaIds.has(n.id));
+      const mediaRegion = overlayLayer.append("g").attr("class", "hl-region hl-media");
+      if (mediaNodes.length) {
+        mediaNodes.forEach((n) => {
+          mediaRegion.append("circle")
+            .attr("cx", n.x)
+            .attr("cy", n.y)
+            .attr("r", 74)
+            .attr("fill", "url(#media-glow)");
         });
-        const hull = pts.length >= 3 ? d3.polygonHull(pts) : null;
-        if (hull) {
-          const dStr = hullLine(hull);
-          gReg.append("path").attr("class", blobClass).attr("d", dStr);
-          if (outlineClass) gReg.append("path").attr("class", outlineClass).attr("d", dStr);
-        }
-        const minRx = Math.min(...targetNodes.map((n) => n.x));
-        const minRy = Math.min(...targetNodes.map((n) => n.y));
-        if (tagText) {
-          gReg.append("text")
-            .attr("class", `hl-region-tag ${tagClass}`)
-            .attr("x", minRx - 18)
-            .attr("y", minRy - 34)
-            .text(tagText);
-        }
-        return gReg;
+        const cx = mediaNodes.reduce((s, n) => s + n.x, 0) / mediaNodes.length;
+        const cy = mediaNodes.reduce((s, n) => s + n.y, 0) / mediaNodes.length;
+        const calloutY = minY - (topLoops ? 36 + topLoops * 20 + 20 : 48);
+        mediaRegion.append("line")
+          .attr("class", "hl-media-leader")
+          .attr("x1", cx).attr("y1", calloutY + 6)
+          .attr("x2", cx).attr("y2", cy);
+        mediaRegion.append("circle")
+          .attr("class", "hl-media-centroid")
+          .attr("cx", cx).attr("cy", cy).attr("r", 2);
+        mediaRegion.append("text")
+          .attr("class", "hl-region-tag is-media")
+          .attr("x", cx)
+          .attr("y", calloutY)
+          .text((hlCfg.media && hlCfg.media.tag) || "TEMAT MEDIÓW");
       }
-
-      const mediaRegion = buildHullRegion(
-        "hl-media",
-        "hl-media-blob",
-        "hl-media-outline",
-        "is-media",
-        (hlCfg.media && hlCfg.media.tag) || "TEMAT MEDIÓW",
-        nodes.filter((n) => hlMediaIds.has(n.id))
-      );
       const probOutcomeNode = hlProbOutcomeId ? nodeById.get(hlProbOutcomeId) : null;
       const probRegion = overlayLayer.append("g").attr("class", "hl-region hl-prob");
       if (probOutcomeNode) {
@@ -1227,7 +1214,7 @@
         const xs = nodes.map((n) => n.x), ys = nodes.map((n) => n.y);
         const minXb = Math.min(...xs) - 150;
         const maxXb = Math.max(...xs) + (cardNodes.length ? CARD_GAP + CARD_W + 24 : 90);
-        const topPad = topLoops ? 36 + topLoops * 20 + 22 : 48;
+        const topPad = (topLoops ? 36 + topLoops * 20 + 24 : 52) + 18;
         const botPad = botLoops ? 42 + botLoops * 20 + 24 : 58;
         const minYb = Math.min(...ys) - topPad, maxYb = Math.max(...ys) + botPad;
         const gw = Math.max(1, maxXb - minXb), gh = Math.max(1, maxYb - minYb);
