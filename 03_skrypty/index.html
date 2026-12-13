@@ -1182,8 +1182,7 @@
         document.getElementById("tt-tag").textContent = tag || "";
         const mEl = document.getElementById("tt-media");
         if (state.hlMedia && kind === "node" && mediaRank.has(id)) {
-          const stat = mediaStats[id];
-          mEl.textContent = `TOP ${mediaRank.get(id)} · TRENDING NEWS${stat ? ` (${stat})` : ""}`;
+          mEl.textContent = `TOP ${mediaRank.get(id)} · TRENDING NEWS`;
           mEl.style.display = "block";
         } else {
           mEl.style.display = "none";

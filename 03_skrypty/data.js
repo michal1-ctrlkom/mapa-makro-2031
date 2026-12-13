@@ -14,7 +14,7 @@ window.MAP_DATA = {
     highlights: {
       media: {
         label: "Trending News",
-        tag: "TRENDING NEWS (WIKI 7D VS 4 TYG.) · TOP 1: FED / WARSH (3,0×)",
+        tag: "TRENDING NEWS · TOP 1: FED / WARSH",
         weights: {
           gate_fed: 1.0,
           nadwyzka_chin: 0.62,
