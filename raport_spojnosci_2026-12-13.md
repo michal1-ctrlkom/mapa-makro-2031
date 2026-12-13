@@ -3,7 +3,7 @@
 > **Zakres:** cały projekt — `03_skrypty/data.js` (30 węzłów, 52 relacje, 5 pętli), `validate.js`, `index.html` (warstwa „prawdopodobieństwa” i Trending News), pomiar `02_robocze/pomiar_tygodnia/2026-12-13/`, dokumenty `.md`.
 > **Metoda:** (1) kontrola wewnętrzna skryptem (arytmetyka, powtarzające się liczby, reguły z `AGENTS.md`), (2) weryfikacja kluczowych liczb w źródłach (wyszukiwanie 2026-12-13), (3) przegląd logiki krawędzi i sygnałów, (4) `node validate.js` → 7/7 OK, 4 ostrzeżenia o gęstości.
 > **Granice:** nie sprawdzałem wszystkich ~60 metryk; poniżej wyraźnie rozdzielam: ✅ potwierdzone źródłem, ❌ błąd, ⚠️ niezweryfikowane / do sprawdzenia.
-> **Status (2026-12-13):** Etap 0 i 1 opublikowane na `main`; Etap 2 wdrożony na gałęzi `naprawy/etap-2`. Etapy 3–5 czekają.
+> **Status (2026-12-13):** Etapy 0, 1 i 2 opublikowane na `main`; Etap 4 założony (`DZIENNIK_PROGNOZ.md`, 11 pytań, pierwsze rozliczenie 2027-03-31). Czekają Etap 3 (ostrzeżenia o źródłach i etykietach) i 5 (porządki).
 
 ---
 
@@ -149,8 +149,8 @@ Mierzy uwagę (wyświetlenia Wikipedii), nie wagę przyczynową — to uczciwe, 
 - [ ] 3.4 (później) audyt P2-1: niezmiennik 6 dopuszczający wynik odporny na bramkę.
 
 ### Etap 4 — Dziennik prognoz (droga C; najpierw prototyp w `.md`, bez kodu)
-- [ ] 4.1 `DZIENNIK_PROGNOZ.md`: 8–10 pytań TAK/NIE z datą rozstrzygnięcia i źródłem rozstrzygnięcia, Twoje prawdopodobieństwo i data wpisu. Przykłady: „Czy Chiny przywrócą zaostrzenia REE z X 2025 przed 2027-03-31?”, „Czy spread HY przekroczy 5% przed 2027-12-31?”, „Czy NBER ogłosi recesję zaczynającą się w 2027?”, „Czy bilans Fed wzrośnie o >5% r/r przed 2028?”.
-- [ ] 4.2 Każde pytanie przypisane do scenariusza (który wynik wspiera).
+- [x] 4.1 `DZIENNIK_PROGNOZ.md`: 8–10 pytań TAK/NIE z datą rozstrzygnięcia i źródłem rozstrzygnięcia, Twoje prawdopodobieństwo i data wpisu. Przykłady: „Czy Chiny przywrócą zaostrzenia REE z X 2025 przed 2027-03-31?”, „Czy spread HY przekroczy 5% przed 2027-12-31?”, „Czy NBER ogłosi recesję zaczynającą się w 2027?”, „Czy bilans Fed wzrośnie o >5% r/r przed 2028?”.
+- [x] 4.2 Każde pytanie przypisane do scenariusza (który wynik wspiera).
 - [ ] 4.3 Rozliczanie co kwartał wynikiem Briera. Skrypt dopiero po 2–3 rozliczeniach ręcznych (twarda bramka prototypu z globalnego `AGENTS.md`).
 
 ### Etap 5 — Porządki dokumentów

@@ -2,6 +2,10 @@
 
 Najnowsze na górze.
 
+## 2026-12-13 — Etap 4: dziennik prognoz rozliczany wynikiem Briera
+- **Powód:** mapa nie daje sposobu sprawdzenia, czy cokolwiek przewiduje (raport spójności, wniosek 6).
+- **Rozwiązanie:** `DZIENNIK_PROGNOZ.md` — 11 pytań TAK/NIE (bezrobocie, spread HY, stopy Fed, bilans Fed, breakeven, bessa S&P 500, CapEx 2027, produktywność, produkcja Niemiec, REE, Tajwan), każde z datą i źródłem rozstrzygnięcia oraz scenariuszem mapy, który wspiera. Trzech prognozujących: użytkownik, Claude, rynek (Kalshi, gdzie istnieje). Prognoz nie poprawiamy — zmiana zdania to nowy wpis. Rozliczenie co kwartał (pierwsze 2027-03-31); skrypt dopiero po 2–3 rozliczeniach ręcznych.
+
 ## 2026-12-13 — Etap 2 planu napraw: bramka Fed zbiera wszystkie presje
 - **Powód:** `dodruk_usd` miał 3 bezpośrednie napędy (`pulapka_dlugu`, `demografia_klincz`, `szok_chipow`) omijające `gate_fed`, więc bramka nie rozstrzygała, a graf przesądzał dodruk (raport spójności, 3a).
 - **Rozwiązanie:** 3 napędy przepięte na `→ gate_fed` (presja na decyzję, nie jej wynik); opis bramki obejmuje wszystkie presje. Usunięta zdublowana krawędź `protesty_nimby ┤ skok_produktywnosci`. Doprecyzowane `gate_chiny` (kolejna generacja 2027–2029) i rozwidlenie w `bariera_energii`. `polarity` = znak całej pętli (opis w `AGENTS.md`, w panelu „pętla wzmacniająca / równoważąca”). `validate.js` ostrzega, gdy napęd omija bramkę wyniku. Efekt: recesja i dodruk mają po 18 węzłów w stożku przyczyn i oba zależą od tej samej decyzji Fed.
