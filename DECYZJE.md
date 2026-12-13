@@ -2,6 +2,10 @@
 
 Najnowsze na górze.
 
+## 2026-12-13 — Raport spójności i kierunek: uczciwy pomiar (A) + dziennik prognoz (C)
+- **Powód:** Analiza całego projektu (`raport_spojnosci_2026-12-13.md`) wykazała, że warstwa `prob` pokazuje zgodność bieżących sygnałów jako prawdopodobieństwo (wykluczające się scenariusze USA sumują się do 193%, recesja 70% przy Kalshi 28%), `dodruk_usd` omija bramkę `gate_fed` 3 bezpośrednimi napędami, a 27/45 źródeł to strony główne. Do tego ~10 błędów faktów (m.in. CapEx/PKB, paradoks Solowa, PIT ≠ podatek od pracy).
+- **Decyzja:** Rama grafu zostaje bez zmian. Wdrażamy etapami: 0 fakty i źródła → 1 `prob` → `signals` + pole `family` → 2 przepięcia do `gate_fed` → 3 ostrzeżenia walidatora → 4 `DZIENNIK_PROGNOZ.md` (rozliczany wynikiem Briera) → 5 porządki dokumentów. Mapa to narzędzie scenariuszowe, nie prognoza; sprawdzalność daje dopiero dziennik prognoz.
+
 ## 2026-12-13 — Wdrożenie wersji 2.0 po dwutorowym audycie R&D (30 węzłów, 51 relacji, 6 scenariuszy, 5 pętli)
 - **Powód:** Połączony audyt (nasze 2 rundy + niezależny raport `audyt_2026-12-13.md`) wykazał silny *doom-bias* (16/23 węzłów wpadało w `dodruk_usd`), brak scenariuszy środka (*płaska dekada*) i *twardej recesji*, fałszywą przyczynowość `gate_tajwan (NIE) → spowolnienie`, brak ogniwa *private credit*/SPV i zbrojeń UE, paradoks podatkowy pracy (PIT ~80%) oraz 3 zawyżenia ilościowe (`boom_gpu`, IEA ~50% zamiast 75%, miary CBO vs Treasury i wycena rynkowa TIC Japonii).
 - **Rozwiązanie:**
