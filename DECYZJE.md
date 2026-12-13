@@ -2,6 +2,13 @@
 
 Najnowsze na górze.
 
+## 2026-12-13 — Publikacja v2.0 na GitHub Pages: kompaktowy układ 16:9, kafelki z sygnałami dziś i `Trending News`
+- **Powód:** Po rozrośnięciu mapy do 30 węzłów stary układ Dagre (`~2487×1550 px`) kurczył tekst do ~5 px („mgła”), a tytuły scenariuszy wchodziły na ramki kafelków. Ponadto ręczne szacunki w `data.js` zastąpiono pierwszym twardym pomiarem z 2026-12-13 (FRED, Kalshi, Eurostat, Wikipedia).
+- **Rozwiązanie:**
+  - **Geometria 16:9 i czytelność:** skompresowany statyczny układ Dagre (`nodesep: 30`, `ranksep: 82`), etykiety faktów po lewej od kropki, tytuły scenariuszy przeniesione do nagłówków kafelków (`264×82 px`), pocienione linie (`0.7 px`), zamknięte pętle zwrotne ze strzałkami kierunkowymi wzdłuż korytarza, spokojna kamera (bez skakania przy wyborze) i odznaczanie pojedynczym klikiem w puste tło.
+  - **Warstwy danych (`data.js`):** wpięto pomiar z `02_robocze/pomiar_tygodnia/2026-12-13/` — monochromatyczne cieniowanie kafelków pokazuje zgodność bieżących sygnałów dziś (FRED/Kalshi/Eurostat), a zakładka `Trending News` podświetla radialnym gradientem TOP 10 tematów z Wikipedii (TOP 1: `gate_fed` / Kevin Warsh). Dodano hamulec `pulapka_dlugu ┤ plaska_dekada` (łącznie 30 węzłów, 52 relacje, 5 pętli; `validate.js` 7/7 OK).
+  - **Publikacja:** zmergowano do `main` → live pod `https://michal1-ctrlkom.github.io/mapa-makro-2031/03_skrypty/`.
+
 ## 2026-12-13 — Raport spójności i kierunek: uczciwy pomiar (A) + dziennik prognoz (C)
 - **Powód:** Analiza całego projektu (`raport_spojnosci_2026-12-13.md`) wykazała, że warstwa `prob` pokazuje zgodność bieżących sygnałów jako prawdopodobieństwo (wykluczające się scenariusze USA sumują się do 193%, recesja 70% przy Kalshi 28%), `dodruk_usd` omija bramkę `gate_fed` 3 bezpośrednimi napędami, a 27/45 źródeł to strony główne. Do tego ~10 błędów faktów (m.in. CapEx/PKB, paradoks Solowa, PIT ≠ podatek od pracy).
 - **Decyzja:** Rama grafu zostaje bez zmian. Wdrażamy etapami: 0 fakty i źródła → 1 `prob` → `signals` + pole `family` → 2 przepięcia do `gate_fed` → 3 ostrzeżenia walidatora → 4 `DZIENNIK_PROGNOZ.md` (rozliczany wynikiem Briera) → 5 porządki dokumentów. Mapa to narzędzie scenariuszowe, nie prognoza; sprawdzalność daje dopiero dziennik prognoz.

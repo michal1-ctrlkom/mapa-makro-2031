@@ -1,15 +1,27 @@
 # mapa-makro-2031
 
-Interaktywna mapa przyczynowo-skutkowa makroekonomii i geopolityki (2026–2031). Typ: kod.
+Interaktywna mapa przyczynowo-skutkowa makroekonomii i geopolityki (2026–2031) w estetyce minimalistycznego e-ink. Typ: kod.
+
+- **Wersja live (GitHub Pages, z `main`):** https://michal1-ctrlkom.github.io/mapa-makro-2031/03_skrypty/
+- **Stan na 2026-12-13 (v2.0):** 30 węzłów (10 faktów, 10 mechanizmów, 4 bramki `◇`, 6 scenariuszy), 52 relacje, 5 zamkniętych pętli zwrotnych (`validate.js` 7/7 OK).
 
 ## Uruchomienie, testy i publikacja
-- **Lokalnie:** otwórz dwuklikiem `03_skrypty\index.html` w dowolnej przeglądarce (działa z dysku `file://`, bez serwera; przycisk `↻ Odśwież` / klawisz `R` przeładowuje dane).
-- **Walidacja logiki grafu (obowiązkowa po edycji `data.js`):**
+- **Lokalnie:** otwórz dwuklikiem `03_skrypty\index.html` w przeglądarce (działa z `file://`, bez serwera; przycisk `↻ Odśwież` lub klawisz `R` przeładowuje dane).
+- **Walidacja logiki grafu (obowiązkowa po każdej edycji `data.js`):**
   ```powershell
   node 03_skrypty\validate.js
   ```
-- **Publikacja (GitHub Pages / Netlify):** wrzuć folder `03_skrypty` (albo włącz GitHub Pages z pliku `index.html` w repozytorium).
-- **Jak czytać:** kliknij dowolny scenariusz (lub jego kafelek po prawej), aby zobaczyć pełną ścieżkę napędzającą (`──→`), hamulce (`- -┤`) i pętle zwrotne (`↺+`/`↺−`); kliknij dowolny aktywny węzeł lub linię po szczegóły i źródła.
+- **Publikacja:** wypchnięcie na gałąź `main` automatycznie aktualizuje GitHub Pages (`/03_skrypty/`). Większe zmiany robić na gałęzi i mergować do `main` po przeglądzie wizualnym.
+- **Jak czytać i nawigować:**
+  - Kliknij dowolny scenariusz (kropkę `◎` lub kafelek po prawej) — podświetla się ścieżka napędzająca (`──→`), hamulce (`- -┤`) i zamknięte pętle zwrotne (`↺+`/`↺−`). Klik w puste tło lub `Esc` odznacza wszystko.
+  - Ciemniejszy monochromatyczny kafelek = wyższa zgodność bieżących wskaźników (`FRED / Kalshi / Eurostat`, pomiar `2026-12-13`) ze scenariuszem — nie prognoza na 2031.
+  - Przycisk **`Trending News`** u góry podświetla radialnym gradientem TOP 10 tematów tygodnia wg wyświetleń Wikipedii (7 dni vs 4 tygodnie).
+  - Kliknięcie aktywnego węzła, linii lub `Szczegóły efektu` otwiera prawą szufladę z opisem, metrykami, kontrargumentem i źródłami. Skróty: `1`–`6` (scenariusze), `0` (całość), `+`/`-` (zoom), `←`/`→` (przesuw), `Esc`, `R`.
+
+## Przekazanie projektu (dla osoby przejmującej)
+1. **Zacznij od przeczytania:** `MAPA.md` (bieżący status i kolejka), `DECYZJE.md` (historia decyzji, najnowsze na górze) oraz `raport_spojnosci_2026-12-13.md` (plan poprawek w etapach 0–5: korekty faktów/źródeł, rozdzielenie `signals` i `family`, przepięcia do `gate_fed`, dziennik prognoz `DZIENNIK_PROGNOZ.md`).
+2. **Jedyne źródło prawdy grafu:** `03_skrypty/data.js` (zero ręcznych współrzędnych `x/y`; układ liczy Dagre w `03_skrypty/index.html`).
+3. **Prototyp cotygodniowego pomiaru (lokalnie, poza gitem):** `02_robocze/pomiar_tygodnia/2026-12-13/` zawiera skrypty Pythona (`fred_wskazniki.py`, `scenariusze_sygnaly.py`, `wiki_pomiar.py`, `gdelt_pomiar.py`) i surowe JSON-y — gotowy punkt wyjścia do spięcia w jeden cykliczny skrypt w `03_skrypty/` (GDELT ma ostre limity API, stabilnie działają FRED + Kalshi + Eurostat + Wikipedia).
 
 ## Foldery
 
@@ -17,6 +29,6 @@ Interaktywna mapa przyczynowo-skutkowa makroekonomii i geopolityki (2026–2031)
 |---|---|
 | `00_wejscie` | pobrane raporty zewnętrzne; nie edytować |
 | `01_referencje` | wykresy, artykuły, zrzuty ekranu |
-| `02_robocze` | robocze szkice |
-| `03_skrypty` | `index.html` (widok grafu) i `data.js` (jedyne źródło danych) — śledzone przez git |
+| `02_robocze` | robocze szkice i prototyp pomiaru tygodnia (`pomiar_tygodnia/`) — w `.gitignore` |
+| `03_skrypty` | `index.html` (widok grafu), `data.js` (jedyne źródło danych), `validate.js` (walidator 7 niezmienników) — śledzone przez git |
 | `04_wyniki` | wyeksportowane paczki publikacyjne: `rrrr-mm-dd_odbiorca_co\` |
