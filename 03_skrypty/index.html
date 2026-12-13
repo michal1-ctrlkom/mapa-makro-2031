@@ -164,17 +164,16 @@
     .hl-region-tag.is-prob { fill: var(--prob); }
 
     .node-group.is-hl-media .dot-ring,
-    .node-group.is-hl-media .gate-diamond { stroke: var(--media); stroke-width: 1.05; }
+    .node-group.is-hl-media .gate-diamond { stroke: var(--media); stroke-width: 0.95; }
     .node-group.is-hl-media .dot-core { fill: var(--media); }
     .node-group.is-hl-media .node-label { fill: var(--media); }
 
-    .edge-group.is-hl-prob .edge-path { stroke: var(--prob); stroke-width: 1.15; opacity: 1; }
+    /* Most-probable highlight: ONLY the outcome node + consequence card (never edges) */
     .node-group.is-hl-prob .dot-ring,
-    .node-group.is-hl-prob .gate-diamond,
-    .node-group.is-hl-prob .outcome-shield { stroke: var(--prob); stroke-width: 1.05; opacity: 1; }
+    .node-group.is-hl-prob .outcome-shield { stroke: var(--prob); stroke-width: 0.95; opacity: 1; }
     .node-group.is-hl-prob .dot-core { fill: var(--prob); }
-    .node-group.is-hl-prob .node-label { fill: var(--prob); font-weight: 550; }
-    .outcome-card.is-hl-prob .card-box { stroke: var(--prob); stroke-width: 1.1; fill: var(--card); }
+    .node-group.is-hl-prob .node-label { fill: var(--prob); font-weight: 600; }
+    .outcome-card.is-hl-prob .card-box { stroke: var(--prob); stroke-width: 1.0; fill: var(--card); }
     .outcome-card.is-hl-prob .card-tick { stroke: var(--prob); stroke-dasharray: none; }
     .outcome-card.is-hl-prob .card-bullet { fill: var(--prob); }
     .outcome-card.is-hl-prob .card-horizon { fill: var(--prob); }
@@ -231,7 +230,7 @@
     .edge-path {
       fill: none;
       stroke: var(--gray-line);
-      stroke-width: 0.6;
+      stroke-width: 0.4;
       stroke-dasharray: none;
       transition: stroke 0.2s, stroke-width 0.15s, opacity 0.2s;
     }
@@ -251,24 +250,24 @@
 
     .edge-group.is-support .edge-path {
       stroke: var(--ink);
-      stroke-width: 1.05;
+      stroke-width: 0.7;
       stroke-dasharray: none;
     }
     .edge-group.is-loop.is-support .edge-path {
       stroke: var(--ink);
-      stroke-width: 1.05;
+      stroke-width: 0.7;
       stroke-dasharray: none;
     }
     /* Dashed line is RESERVED EXCLUSIVELY for active inhibitors (HAMUJE ┤) */
     .edge-group.is-inhibitor .edge-path {
       stroke: #2a2927;
-      stroke-width: 0.9;
+      stroke-width: 0.6;
       stroke-dasharray: 4 3;
     }
     .edge-group.is-focused .edge-path,
     .edge-group:hover .edge-path {
       stroke: var(--ink);
-      stroke-width: 1.25;
+      stroke-width: 0.85;
     }
     .edge-group.is-focused:not(.is-inhibitor) .edge-path,
     .edge-group:hover:not(.is-inhibitor) .edge-path { stroke-dasharray: none; }
@@ -362,7 +361,7 @@
     .outcome-card { cursor: pointer; }
     .card-tick {
       stroke: var(--gray-line);
-      stroke-width: 0.7;
+      stroke-width: 0.48;
       stroke-dasharray: 2.5 2.5;
       transition: stroke 0.2s;
     }
@@ -659,20 +658,20 @@
       const defs = svg.append("defs");
 
       // Open arrowheads (drives / branch / feedback)
-      [["arr-gray", "--gray-line"], ["arr-half", "--half"], ["arr-ink", "--ink"], ["arr-prob", "--prob"]].forEach(([id, col]) => {
+      [["arr-gray", "--gray-line"], ["arr-half", "--half"], ["arr-ink", "--ink"]].forEach(([id, col]) => {
         defs.append("marker")
           .attr("id", id)
           .attr("viewBox", "0 -3 6 6")
           .attr("refX", 5.2)
           .attr("refY", 0)
-          .attr("markerWidth", 5.5)
-          .attr("markerHeight", 5.5)
+          .attr("markerWidth", 4.8)
+          .attr("markerHeight", 4.8)
           .attr("orient", "auto")
           .append("path")
           .attr("d", "M0.6,-2.2 L5.2,0 L0.6,2.2")
           .attr("fill", "none")
           .attr("stroke", `var(${col})`)
-          .attr("stroke-width", 0.9)
+          .attr("stroke-width", 0.65)
           .attr("stroke-linecap", "round")
           .attr("stroke-linejoin", "round");
       });
@@ -684,14 +683,14 @@
           .attr("viewBox", "0 -4 4 8")
           .attr("refX", 2.5)
           .attr("refY", 0)
-          .attr("markerWidth", 5)
-          .attr("markerHeight", 8)
+          .attr("markerWidth", 4.5)
+          .attr("markerHeight", 7)
           .attr("orient", "auto")
           .append("line")
           .attr("x1", 2.5).attr("y1", -3.4)
           .attr("x2", 2.5).attr("y2", 3.4)
           .attr("stroke", `var(${col})`)
-          .attr("stroke-width", 1.2)
+          .attr("stroke-width", 0.85)
           .attr("stroke-linecap", "round");
       });
 
@@ -1059,11 +1058,11 @@
           .classed("is-selected-outcome", (d) => d.id === state.selectedOutcome)
           .classed("is-focused", (d) => state.drawer && state.drawer.kind === "node" && state.drawer.id === d.id)
           .classed("is-hl-media", (d) => showMedia && hlMediaIds.has(d.id) && !hasSel)
-          .classed("is-hl-prob", (d) => showProb && hlProbView.supportNodes.has(d.id) && !hasSel);
+          .classed("is-hl-prob", (d) => showProb && d.id === hlProbOutcomeId);
 
         cardSel
           .classed("is-active", (d) => !hasSel || d.id === state.selectedOutcome)
-          .classed("is-hl-prob", (d) => showProb && d.id === hlProbOutcomeId && !hasSel);
+          .classed("is-hl-prob", (d) => showProb && d.id === hlProbOutcomeId);
 
         // Pick ONE winning edge per (target, family) to draw the single crisp arrowhead / T-bar
         const markerWinner = new Map();
@@ -1071,8 +1070,7 @@
           const isFoc = state.drawer && state.drawer.kind === "edge" && state.drawer.id === e.id;
           const isSup = hasSel && (view.supportEdgeIds.has(e.id) || view.loopEdgeIds.has(e.id));
           const isInh = hasSel && view.inhibitorEdgeIds.has(e.id);
-          const isProb = showProb && !hasSel && (hlProbView.supportEdgeIds.has(e.id) || hlProbView.loopEdgeIds.has(e.id));
-          return isFoc ? 4 : isSup ? 3 : isInh ? 2 : isProb ? 1 : 0;
+          return isFoc ? 3 : isSup ? 2 : isInh ? 1 : 0;
         };
         edges.forEach((e) => {
           if (e.kind === "feedback") { markerWinner.set(e.id, e.id); return; }
@@ -1085,15 +1083,13 @@
           const isSup = hasSel && (view.supportEdgeIds.has(e.id) || view.loopEdgeIds.has(e.id));
           const isInh = hasSel && view.inhibitorEdgeIds.has(e.id);
           const isFoc = state.drawer && state.drawer.kind === "edge" && state.drawer.id === e.id;
-          const isProb = showProb && !hasSel && (hlProbView.supportEdgeIds.has(e.id) || hlProbView.loopEdgeIds.has(e.id));
           const gEl = d3.select(this);
           gEl.classed("is-support", isSup)
             .classed("is-inhibitor", isInh)
-            .classed("is-focused", Boolean(isFoc))
-            .classed("is-hl-prob", isProb);
+            .classed("is-focused", Boolean(isFoc));
 
           // Raise active edges so crossings paint cleanly above background lines
-          if (isSup || isInh || isFoc || isProb) this.parentNode.appendChild(this);
+          if (isSup || isInh || isFoc) this.parentNode.appendChild(this);
 
           const isWinner = e.kind === "feedback" || markerWinner.get(`${e.target}|${e.kind === "blocks" ? "blk" : "fwd"}`) === e;
           let marker = null;
@@ -1101,7 +1097,7 @@
             if (e.kind === "blocks") {
               marker = isFoc ? "url(#tbar-ink)" : (isInh ? "url(#tbar-half)" : "url(#tbar-gray)");
             } else {
-              marker = (isSup || isFoc) ? "url(#arr-ink)" : isInh ? "url(#arr-half)" : isProb ? "url(#arr-prob)" : "url(#arr-gray)";
+              marker = (isSup || isFoc) ? "url(#arr-ink)" : isInh ? "url(#arr-half)" : "url(#arr-gray)";
             }
           }
           gEl.select(".edge-path").attr("marker-end", marker);
@@ -1317,12 +1313,10 @@
 
       document.getElementById("tab-media").onclick = () => {
         state.hlMedia = !state.hlMedia;
-        if (state.hlMedia && state.selectedOutcome) state.selectedOutcome = null;
         updateStyles();
       };
       document.getElementById("tab-prob").onclick = () => {
         state.hlProbable = !state.hlProbable;
-        if (state.hlProbable && state.selectedOutcome) state.selectedOutcome = null;
         updateStyles();
       };
       document.getElementById("btn-details").onclick = () => { if (state.selectedOutcome) toggleDrawer("node", state.selectedOutcome); };
