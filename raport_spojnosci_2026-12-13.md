@@ -3,7 +3,7 @@
 > **Zakres:** cały projekt — `03_skrypty/data.js` (30 węzłów, 52 relacje, 5 pętli), `validate.js`, `index.html` (warstwa „prawdopodobieństwa” i Trending News), pomiar `02_robocze/pomiar_tygodnia/2026-12-13/`, dokumenty `.md`.
 > **Metoda:** (1) kontrola wewnętrzna skryptem (arytmetyka, powtarzające się liczby, reguły z `AGENTS.md`), (2) weryfikacja kluczowych liczb w źródłach (wyszukiwanie 2026-12-13), (3) przegląd logiki krawędzi i sygnałów, (4) `node validate.js` → 7/7 OK, 4 ostrzeżenia o gęstości.
 > **Granice:** nie sprawdzałem wszystkich ~60 metryk; poniżej wyraźnie rozdzielam: ✅ potwierdzone źródłem, ❌ błąd, ⚠️ niezweryfikowane / do sprawdzenia.
-> **Status:** kierunek przyjęty przez użytkownika (droga A + C). Nic z planu nie jest jeszcze wdrożone.
+> **Status (2026-12-13):** Etap 0 i 1 wdrożone na gałęzi `naprawy/etap-0-1` (0.3 i 0.4 częściowo — patrz uwagi przy punktach). Etapy 2–5 czekają.
 
 ---
 
@@ -125,16 +125,16 @@ Mierzy uwagę (wyświetlenia Wikipedii), nie wagę przyczynową — to uczciwe, 
 ## 6. Plan napraw (od najtańszego; każdy etap kończy się `node 03_skrypty/validate.js` i podglądem w przeglądarce)
 
 ### Etap 0 — Fakty i teksty (tylko `data.js`, zero zmian struktury)
-- [ ] 0.1 Poprawki z tabeli 2a (10 pozycji).
-- [ ] 0.2 Aktualizacje z 2b (REE do 10 I 2027, baza 76%, transformatory jako szacunek).
-- [ ] 0.3 Głębokie linki z 2c w miejsce stron głównych; brak linku → dopisek „(szacunek)” w metryce.
-- [ ] 0.4 Etykiety: 4 węzły bez nawiasów i ≤5 słów; skrócić najdłuższe etykiety krawędzi do 2–3 słów (pełna treść zostaje w `logic`).
+- [x] 0.1 Poprawki z tabeli 2a (10 pozycji).
+- [x] 0.2 Aktualizacje z 2b (REE do 10 I 2027, baza 76%, transformatory jako szacunek).
+- [~] 0.3 Głębokie linki z 2c w miejsce stron głównych; brak linku → dopisek „(szacunek)” w metryce. *Zrobione dla zweryfikowanych liczb (8 węzłów); pozostałe strony główne wypisze ostrzeżenie walidatora z Etapu 3.*
+- [x] 0.4 Etykiety: 4 węzły bez nawiasów i ≤5 słów; skrócić najdłuższe etykiety krawędzi do 2–3 słów (pełna treść zostaje w `logic`). *Etykiety gałęzi bramek (`condition`) bez zmian; `spowolnienie` → „Kontrolowane spowolnienie AI” (miejsce na znacznik rodziny na kafelku).*
 
 ### Etap 1 — Uczciwy pomiar (droga A; `data.js` + `index.html` + skrypt sygnałów)
-- [ ] 1.1 Pole `prob` → `signals: { score, of, date }`. Strona pokazuje „sygnały dziś: 4/5 (2026-12-13)”, bez procentów i bez słowa „prawdopodobieństwo”. Legenda: „ciemniejszy = więcej zapalonych sygnałów dziś”. Wygląd kafelków bez zmian.
-- [ ] 1.2 Pole `family` przy wynikach: `usa_ai` (wykluczające się), `ue` (regionalny), `tempo` (`spowolnienie`). Na kartach mała etykieta rodziny.
-- [ ] 1.3 Naprawić sygnały z 4b: nazwa = test, dodać NFCI, dolar tylko raz, sygnały-zaprzeczenia zastąpić warunkami dodatnimi (np. „wzrost 1–2,5% **przez 4 kwartały**”), `signalNote` generowany ze skryptu zamiast ręcznie.
-- [ ] 1.4 Kalshi „recesja 2027” jako osobna kotwica rynkowa na karcie recesji („rynek: 28%”), nie jako 1/5 punktów.
+- [x] 1.1 Pole `prob` → `signals: { score, of, date }`. Strona pokazuje „sygnały dziś: 4/5 (2026-12-13)”, bez procentów i bez słowa „prawdopodobieństwo”. Legenda: „ciemniejszy = więcej zapalonych sygnałów dziś”. Wygląd kafelków bez zmian.
+- [x] 1.2 Pole `family` przy wynikach: `usa_ai` (wykluczające się), `ue` (regionalny), `tempo` (`spowolnienie`). Na kartach mała etykieta rodziny.
+- [x] 1.3 Naprawić sygnały z 4b: nazwa = test, dodać NFCI, dolar tylko raz, sygnały-zaprzeczenia zastąpić warunkami dodatnimi (np. „wzrost 1–2,5% **przez 4 kwartały**”), `signalNote` generowany ze skryptu zamiast ręcznie.
+- [x] 1.4 Kalshi „recesja 2027” jako osobna kotwica rynkowa na karcie recesji („rynek: 28%”), nie jako 1/5 punktów.
 
 ### Etap 2 — Logika grafu (małe przepięcia, ta sama rama)
 - [ ] 2.1 Przepiąć `pulapka_dlugu`, `demografia_klincz`, `szok_chipow` z `→ dodruk_usd` na `→ gate_fed` (3a).

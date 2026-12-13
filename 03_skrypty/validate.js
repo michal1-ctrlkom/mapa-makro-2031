@@ -128,6 +128,18 @@ for (const n of graph.nodes) {
   }
 }
 
+// Outcome contract (raport spojnosci 2026-12-13): family (which outcomes exclude each other) + signals (not probability)
+const families = graph.families || {};
+for (const o of outcomes) {
+  if (!o.family || !families[o.family]) errors.push(`Kontrakt wyniku: '${o.id}' musi miec pole family z listy MAP_DATA.families (${Object.keys(families).join(", ")}).`);
+  if ("prob" in o) errors.push(`Kontrakt wyniku: '${o.id}' ma pole 'prob' — uzyj 'signals' (zgodnosc sygnalow dzis, nie prawdopodobienstwo).`);
+  const sg = o.signals;
+  if (sg !== null && sg !== undefined) {
+    const ok = typeof sg.lit === "number" && Number.isInteger(sg.of) && sg.of > 0 && sg.lit >= 0 && sg.lit <= sg.of && Array.isArray(sg.items) && sg.items.length === sg.of && /^\d{4}-\d{2}-\d{2}$/.test(sg.date || "");
+    if (!ok) errors.push(`Kontrakt wyniku: '${o.id}' ma niepoprawne pole signals (wymagane: lit <= of, items.length === of, date rrrr-mm-dd).`);
+  }
+}
+
 // Outcome view (support cone + 1-hop inhibitors + active feedback loops)
 const supportKinds = new Set(["drives", "branch"]);
 function getOutcomeView(outcomeId) {

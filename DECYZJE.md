@@ -2,6 +2,13 @@
 
 Najnowsze na górze.
 
+## 2026-12-13 — Etap 0 i 1 planu napraw: poprawione fakty, `signals` zamiast `prob`, rodziny scenariuszy
+- **Powód:** `raport_spojnosci_2026-12-13.md` — fałszywe „prawdopodobieństwo” (suma 193% dla wykluczających się scenariuszy USA), ~10 błędów faktów, sygnały skrzywione ku status quo.
+- **Rozwiązanie:**
+  - **Fakty (Etap 0):** CapEx ~700–725 mld USD ≈ 2,2% PKB (było 1,4–2,2% przy 730–900 mld), paradoks Solowa: dekady (było 8–12 lat), PIT ≠ podatek od pracy, usunięte niepotwierdzone 34% private credit, REE: zawieszenie do 10 I 2027, OASI IV kw. 2032 (SSA 2026), miedź ~27 t/MW, prąd ~2× USA, `lobbing_agi` oznaczony jako hipoteza; 22 etykiety krawędzi skrócone do 2–3 słów, 3 etykiety węzłów bez nawiasów; głębokie linki do źródeł zweryfikowanych liczb.
+  - **Pomiar (Etap 1):** `prob` → `signals { lit, of, date, items, market }`, nowe pole `family` (`usa_ai` wyklucza się, `ue`, `tempo` równoległe) i `MAP_DATA.families`. Sygnały: nazwa = test, bez zaprzeczeń, dolar liczony raz, dodany NFCI, Kalshi „recesja 2027” jako osobna kotwica. Wyniki: recesja 2/4 (było 3,5/5), płaska dekada 3/5 (było 4/5), dodruk 0,5/5, AI 1/3, UE 3/3.
+  - **Strona:** kafelek pokazuje rodzinę i horyzont („USA · ~2031”), panel boczny listę sygnałów z progami i notą „to nie jest prawdopodobieństwo”; `validate.js` sprawdza kontrakt `family`/`signals` i zabrania pola `prob`.
+
 ## 2026-12-13 — Publikacja v2.0 na GitHub Pages: kompaktowy układ 16:9, kafelki z sygnałami dziś i `Trending News`
 - **Powód:** Po rozrośnięciu mapy do 30 węzłów stary układ Dagre (`~2487×1550 px`) kurczył tekst do ~5 px („mgła”), a tytuły scenariuszy wchodziły na ramki kafelków. Ponadto ręczne szacunki w `data.js` zastąpiono pierwszym twardym pomiarem z 2026-12-13 (FRED, Kalshi, Eurostat, Wikipedia).
 - **Rozwiązanie:**

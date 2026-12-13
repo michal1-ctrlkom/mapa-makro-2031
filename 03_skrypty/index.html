@@ -353,7 +353,7 @@
     .node-group.is-selected-outcome .node-label,
     .node-group.is-focused .node-label { font-weight: 600; }
 
-    /* Minimalist rounded outcome consequence cards (monochrome shade = probability) */
+    /* Minimalist rounded outcome consequence cards (monochrome shade = share of signposts lit today, NOT probability) */
     .outcome-card { cursor: pointer; transition: opacity 0.2s; }
     #stage.has-selection .outcome-card:not(.is-active) { opacity: 0.52; }
     .card-tick {
@@ -451,6 +451,11 @@
     .body { font-size: 12.5px; line-height: 1.58; }
     ul.metrics { list-style: none; display: flex; flex-direction: column; gap: 5px; }
     ul.metrics li { font-size: 12px; line-height: 1.4; padding: 6px 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 3px; }
+    .sig-note { font-size: 11.5px; line-height: 1.45; color: var(--half); margin-bottom: 6px; }
+    ul.metrics li .sig-glyph { display: inline-block; width: 1.1em; }
+    ul.metrics li .sig-sub { display: block; font-size: 10.5px; color: var(--half); margin-top: 2px; padding-left: 1.1em; }
+    ul.metrics li.sig-off { color: var(--half); }
+    ul.metrics li.sig-market { border-style: dashed; }
     .counter { font-size: 12px; line-height: 1.48; padding: 8px 10px; background: var(--bg); border: 1px dashed var(--half); border-radius: 3px; }
     .sources, .jump-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .sources a, .jump-chip {
@@ -480,7 +485,7 @@
     </div>
     <div class="hdr-actions">
       <button class="btn" id="btn-details" style="display:none;">Szczegóły efektu</button>
-      <span class="prob-legend" title="Im ciemniejsze tło kafelka, tym większa zgodność bieżących danych (FRED / Kalshi / Eurostat) ze scenariuszem — nie prognoza na 2031"><span class="prob-swatches"><span class="prob-sw s1"></span><span class="prob-sw s2"></span><span class="prob-sw s3"></span></span>Ciemniejszy kafelek = sygnały dziś</span>
+      <span class="prob-legend" title="Im ciemniejsze tło kafelka, tym więcej sygnałów scenariusza zapala się w bieżących danych (FRED / Kalshi / Eurostat). To nie jest prawdopodobieństwo ani prognoza na 2031. Scenariusze USA wykluczają się nawzajem, UE i Tempo to osobne osie."><span class="prob-swatches"><span class="prob-sw s1"></span><span class="prob-sw s2"></span><span class="prob-sw s3"></span></span>Ciemniejszy kafelek = sygnały dziś</span>
     </div>
   </header>
 
@@ -515,6 +520,7 @@
       </div>
       <div class="lead" id="d-lead"></div>
       <div id="d-jump-wrap"><div class="sec">Połączone węzły</div><div class="jump-row" id="d-jump"></div></div>
+      <div id="d-signals-wrap"><div class="sec" id="d-signals-title">Sygnały dziś</div><div class="sig-note" id="d-signals-note"></div><ul class="metrics" id="d-signals"></ul></div>
       <div id="d-metrics-wrap"><div class="sec">Twarde punkty</div><ul class="metrics" id="d-metrics"></ul></div>
       <div id="d-details-wrap"><div class="sec">Mechanizm</div><p class="body" id="d-details"></p></div>
       <div id="d-edges-wrap"><div class="sec">Relacje</div><div class="edges-list" id="d-edges"></div></div>
@@ -1015,9 +1021,13 @@
         }
       });
 
+      // Signals = how many measurable signposts are lit TODAY (not a probability; families tell which outcomes exclude each other)
+      const families = data.families || {};
+      const fmtLit = (x) => String(x).replace(".", ",");
+      const sigRatio = (d) => (d.signals && d.signals.of ? d.signals.lit / d.signals.of : null);
       const probTag = (d) => (
         d.role === "outcome"
-          ? (typeof d.prob === "number" ? ` · ${Math.round(d.prob * 100)}% sygnałów dziś` : " · brak danych FRED")
+          ? (d.signals ? ` · sygnały dziś ${fmtLit(d.signals.lit)}/${d.signals.of}` : " · brak sygnałów makro")
           : ""
       );
 
@@ -1033,7 +1043,7 @@
           }
         });
 
-      // Render rounded consequence cards ONCE to the right of outcomes (title header + divider + 3 bullets, wide monochrome scale = probability)
+      // Render rounded consequence cards ONCE to the right of outcomes (title header + divider + 3 bullets, wide monochrome scale = share of signals lit today)
       const CARD_GAP = 20, CARD_W = 264, CARD_H = 82;
       const probFillScale = d3.interpolateRgb("#fcfbf7", "#64625a");
       const probFill = (p) => (typeof p === "number" ? probFillScale(Math.max(0, Math.min(1, p))) : "#f4f3ee");
@@ -1041,7 +1051,7 @@
       const cardSel = cardLayer.selectAll("g.outcome-card")
         .data(cardNodes, (d) => d.id)
         .join("g")
-        .attr("class", (d) => `outcome-card${typeof d.prob === "number" && d.prob >= 0.78 ? " is-dark" : ""}`);
+        .attr("class", (d) => `outcome-card${sigRatio(d) !== null && sigRatio(d) >= 0.78 ? " is-dark" : ""}`);
 
       cardSel.each(function (d) {
         const gEl = d3.select(this);
@@ -1051,10 +1061,12 @@
           .attr("class", "card-box")
           .attr("x", cx).attr("y", cy).attr("width", CARD_W).attr("height", CARD_H)
           .attr("rx", 6).attr("ry", 6)
-          .attr("fill", probFill(d.prob));
+          .attr("fill", probFill(sigRatio(d)));
         gEl.append("text").attr("class", "card-title").attr("x", cx + 11).attr("y", cy + 17.5).text(d.label);
-        if (d.horizon) {
-          gEl.append("text").attr("class", "card-horizon").attr("x", cx + CARD_W - 10).attr("y", cy + 17).text(d.horizon);
+        const fam = families[d.family];
+        const cornerTxt = [fam && fam.short, d.horizon].filter(Boolean).join(" · ");
+        if (cornerTxt) {
+          gEl.append("text").attr("class", "card-horizon").attr("x", cx + CARD_W - 10).attr("y", cy + 17).text(cornerTxt);
         }
         gEl.append("line")
           .attr("class", "card-divider")
@@ -1220,6 +1232,33 @@
           document.getElementById("d-lead").textContent = n.hover;
           showEl("d-jump-wrap", false);
 
+          const sList = document.getElementById("d-signals");
+          sList.replaceChildren();
+          const isOutcome = n.role === "outcome";
+          showEl("d-signals-wrap", isOutcome);
+          if (isOutcome) {
+            const fam = families[n.family];
+            const sg = n.signals;
+            document.getElementById("d-signals-title").textContent = sg
+              ? `Sygnały dziś: ${fmtLit(sg.lit)}/${sg.of} (${sg.date})`
+              : "Sygnały dziś: brak";
+            document.getElementById("d-signals-note").textContent =
+              `${fam ? fam.label + ". " + fam.note + " " : ""}Liczba zapalonych sygnałów mówi, czy bieżące dane pasują do scenariusza — to nie jest prawdopodobieństwo.`;
+            const GLYPH = { 1: "●", 0.5: "◐", 0: "○" };
+            (sg ? sg.items : []).forEach((it) => {
+              const li = document.createElement("li");
+              if (!it.state) li.className = "sig-off";
+              const g = document.createElement("span"); g.className = "sig-glyph"; g.textContent = GLYPH[it.state] || "○";
+              const sub = document.createElement("span"); sub.className = "sig-sub"; sub.textContent = `${it.value} · próg: ${it.threshold}`;
+              li.append(g, document.createTextNode(it.name), sub);
+              sList.appendChild(li);
+            });
+            if (sg && sg.market) {
+              const li = document.createElement("li"); li.className = "sig-market"; li.textContent = sg.market;
+              sList.appendChild(li);
+            }
+          }
+
           const mList = document.getElementById("d-metrics");
           mList.replaceChildren();
           showEl("d-metrics-wrap", n.metrics && n.metrics.length);
@@ -1277,7 +1316,7 @@
             jWrap.appendChild(b);
           });
           showEl("d-jump-wrap", true);
-          ["d-metrics-wrap", "d-details-wrap", "d-edges-wrap", "d-counter-wrap", "d-sources-wrap"].forEach((id) => showEl(id, false));
+          ["d-signals-wrap", "d-metrics-wrap", "d-details-wrap", "d-edges-wrap", "d-counter-wrap", "d-sources-wrap"].forEach((id) => showEl(id, false));
         }
 
         drawerEl.classList.add("open");

@@ -9,7 +9,7 @@ Interaktywna, publikowalna mapa przyczynowo-skutkowa makroekonomii i geopolityki
 
 ## Map
 - `03_skrypty/index.html` — interaktywny widok grafu (SVG: D3.js + `dagre`, estetyka e-ink, Znakowany Warunkowy Graf Przyczynowy z 4 glifami, końcówkami T-bar `┤`, 3 planami kontrastu i kartami skutków).
-- `03_skrypty/data.js` — **jedyne źródło prawdy** dla mapy (`role`: `fact | mechanism | gate | outcome`; `kind`: `drives | blocks | branch | feedback`).
+- `03_skrypty/data.js` — **jedyne źródło prawdy** dla mapy (`role`: `fact | mechanism | gate | outcome`; `kind`: `drives | blocks | branch | feedback`). Każdy wynik (`outcome`) ma `family` (`usa_ai` = scenariusze wykluczające się, `ue`, `tempo` = osie równoległe) i `signals` (`{ lit, of, date, items, market? }` = ile sygnałów zapala się w bieżących danych; **nigdy nie nazywamy tego prawdopodobieństwem**). Sygnały liczy `02_robocze/pomiar_tygodnia/<data>/scenariusze_sygnaly.py` → `surowe/sygnaly_mapa.json`.
 - `03_skrypty/validate.js` — automatyczny walidator 7 niezmienników logicznych (obowiązkowy po każdej zmianie `data.js`).
 - `MAPA.md` — krótka kolejka tematów do omówienia i bieżący status (bez dublowania grafu).
 - Opcjonalne notatki `.md` (np. `01_technologia_i_ai.md`) — wyłącznie głębokie zaplecze badawcze, niewidoczne dla odbiorcy końcowego mapy.

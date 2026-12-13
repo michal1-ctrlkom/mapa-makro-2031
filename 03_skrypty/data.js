@@ -42,6 +42,11 @@ window.MAP_DATA = {
       }
     }
   },
+  families: {
+    usa_ai: { label: "USA: AI i dług", short: "USA", note: "Cztery scenariusze tej rodziny wykluczają się — spełni się najwyżej jeden." },
+    ue: { label: "Unia Europejska", short: "UE", note: "Oś regionalna — może zajść równolegle ze scenariuszami USA." },
+    tempo: { label: "Tempo wyścigu AI", short: "TEMPO", note: "Osobna oś: tempo rozbudowy AI, nie wynik makro — może zajść razem z innymi scenariuszami." }
+  },
   domains: {
     ai: { label: "Technologia i AI" },
     energia: { label: "Energia i sieci" },
@@ -58,18 +63,19 @@ window.MAP_DATA = {
       label: "Boom CapEx na starzejące GPU",
       domain: "ai",
       role: "fact",
-      hover: "Big Tech wydaje ~730–900 mld USD/rok (1,4–2,2% PKB USA) na infrastrukturę AI i chmurę przy 5–6-letniej amortyzacji księgowej.",
+      hover: "Amazon, Microsoft, Alphabet i Meta wydają w 2026 r. ~700–725 mld USD (~2,2% PKB USA) na infrastrukturę AI przy 5–6-letniej amortyzacji księgowej.",
       metrics: [
-        "CapEx Big Tech USA (2026, gł. AI i chmura): ~730–900 mld USD (~1,4–2,2% PKB USA; szczytowy run-rate ~2,8%)",
-        "Amortyzacja księgowa (10-K): Meta 5,5 r., AWS 5 r., MSFT/Google 6 r. vs szacowane 2–3 lata szybkiego starzenia generacji GPU",
+        "CapEx Amazon, Microsoft, Alphabet i Meta (plany 2026 po Q2): ~700–725 mld USD ≈ 2,1–2,2% PKB USA (PKB nominalny ~33 bln USD, BEA Q3 2026); z Oracle i CoreWeave więcej",
+        "Amortyzacja księgowa (10-K): Meta 5,5 r., AWS 5 r., MSFT/Google 6 r. vs 2–3 lata szybkiego starzenia generacji GPU (szacunek, sporny)",
         "Cykl NVIDIA: Hopper (2023–24) → Blackwell (2025–26) → Vera Rubin"
       ],
       details: "Skala nakładów Big Tech zbliża się do wielkich fal inwestycyjnych XX w. (choć wciąż poniżej szczytu brytyjskiej gorączki kolejowej z 1847 r. ~6,7% PKB). W przeciwieństwie do stalowych torów, procesory GPU szybko tracą konkurencyjność energetyczną wobec kolejnych generacji, a producenci pamięci (np. Micron) przerzucają moce na HBM z przedpłatami.",
       counterargument: "Starsze klastry (np. A100 po >5 latach i H100) wciąż pracują przy inferencji; dodatkowo własne chipy ASIC/TPU (Google, AWS, Meta) obniżają zależność od drogich GPU NVIDII, a hale i sieci zostają na dekady.",
       sources: [
         { label: "SEC EDGAR – Big Tech 10-K", url: "https://www.sec.gov/edgar/searchedgar/companysearch" },
-        { label: "NVIDIA GTC Roadmap", url: "https://www.nvidia.com/gtc/" },
-        { label: "Bank for International Settlements (BIS)", url: "https://www.bis.org/" }
+        { label: "Yahoo Finance / FT – CapEx wielkiej czwórki 2026 (~725 mld USD)", url: "https://finance.yahoo.com/markets/article/magnificent-7-earnings-rush-reveals-ai-spending-surge-with-hyperscaler-capex-set-to-reach-725-billion-in-2026-224901707.html" },
+        { label: "BEA – PKB USA, Q3 2026", url: "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026" },
+        { label: "NVIDIA GTC Roadmap", url: "https://www.nvidia.com/gtc/" }
       ]
     },
     {
@@ -77,17 +83,17 @@ window.MAP_DATA = {
       label: "Bariera sieci i transformatorów",
       domain: "energia",
       role: "fact",
-      hover: "Popyt centrów danych ma się podwoić do ~945 TWh w 2030 r., ale w USA na duży transformator czeka się 2,5–3+ lata, a na przyłącze 4–7 lat.",
+      hover: "Popyt centrów danych ma się podwoić do ~945 TWh w 2030 r., ale w USA na duży transformator czeka się średnio ~2,5 roku, a na przyłącze 4–7 lat.",
       metrics: [
         "IEA Energy and AI (Base Case): popyt centrów danych rośnie z ~415 TWh (2024) do ~945 TWh w 2030 r. (~50% przyrostu to AI)",
-        "Wood Mackenzie / DOE: czekanie na transformator mocy 100–160+ tyg. (2,5–3+ lata), kolejki przyłączeniowe 4–7 lat",
-        "Asymetria: Chiny mają ~60% światowych mocy transformatorów (dostawy 3–18 mies.) i sieci UHV"
+        "NERC (2024): czas oczekiwania na duży transformator 80–210 tyg. (średnio ~120 tyg.); kolejki przyłączeniowe 4–7 lat (szacunek)",
+        "Asymetria: Chiny mają ~60% światowych mocy produkcji transformatorów (szacunek przypisywany IEA, podawany przez źródła chińskie — do potwierdzenia) i sieci UHV"
       ],
       details: "Zegar krzemu (nowa generacja GPU co 1–2 lata) zderza się z zegarem miedzi i stali. Megaklastry treningowe uciekają na tani gaz (Teksas, Zatoka Perska — co dodatkowo konkuruje o amerykański LNG z Europą), ale w gęstych hubach USA i UE (gdzie kluczowa jest suwerenność danych i przepisy) przesył i transformatory stanowią twarde wąskie gardło.",
       counterargument: "Sieci, transformatory i elektrownie pracują 30–50 lat; ekspansja wydajnych ASIC/TPU, optymalizacja modeli oraz szybkie OZE z magazynami bateryjnymi (BESS) i kapitał Zatoki (ZEA/Arabia Saudyjska) częściowo omijają kolejkę sieciową.",
       sources: [
         { label: "IEA – Energy and AI", url: "https://www.iea.org/reports/energy-and-ai" },
-        { label: "U.S. Department of Energy (DOE)", url: "https://www.energy.gov/" }
+        { label: "China Daily (I 2026) – udział Chin w produkcji transformatorów", url: "https://www.chinadaily.com.cn/a/202601/14/WS6966ebb2a310d6866eb338e7.html" }
       ]
     },
     {
@@ -97,29 +103,29 @@ window.MAP_DATA = {
       role: "fact",
       hover: "Odsetki USA sięgają ~1,05–1,10 bln USD/rok (~20% podatków) przy deficycie 6,2% PKB, a portfel obligacji USA w Japonii skurczył się o ~122 mld USD.",
       metrics: [
-        "CBO / Treasury (FY 2026): odsetki netto ~1,05–1,10 bln USD (~3,3% PKB, ~19–20% wpływów); deficyt ~2,0 bln USD (6,2% PKB)",
+        "CBO (FY 2026): deficyt ~2,0 bln USD (~6,2% PKB) przy wpływach ~5,4 bln; odsetki netto ~1,05–1,10 bln USD (~3,3% PKB, ~19–20% wpływów — szacunek, końcowa liczba do sprawdzenia)",
         "Dług USA (FY 2026): ~32,1 bln USD w rękach publicznych (CBO, ~100,6% PKB); dług brutto >40 bln USD (Treasury, ~120–125% PKB)",
-        "U.S. Treasury TIC (2026): wartość rynkowa portfela obligacji USA w Japonii spadła z 1,185 bln (XII'25) / 1,239 bln (II'26) do 1,063 bln (IX'26) — wycena + interwencje"
+        "U.S. Treasury TIC (2026): wartość rynkowa portfela obligacji USA w Japonii spadła z 1,185 bln (XII'25) / 1,239 bln (II'26) do 1,068 bln (VIII'26; IX'26 ~1,063 — do sprawdzenia) — wycena rynkowa + interwencje"
       ],
-      details: "Dług USA rośnie nawet bez recesji. Japonia (nr 1 wierzyciel zagraniczny USA) działa jak podwójny zawór płynności: słaby jen (>160/USD) wymusza interwencje walutowe, a normalizacja stóp Banku Japonii zachęca do repatriacji kapitału i zwijania yen carry trade.",
-      counterargument: "Większość długu USA (~76%) trzymają podmioty krajowe i Fed; brak równie płynnej alternatywy dla dolara sprawia, że w pierwszej fazie paniki globalny kapitał wciąż ucieka do amerykańskich obligacji.",
+      details: "Dług USA rośnie nawet bez recesji. Japonia (nr 1 wierzyciel zagraniczny USA) działa jak podwójny zawór płynności: słaby jen (okresowo >160/USD) wymusza interwencje walutowe, a normalizacja stóp Banku Japonii zachęca do repatriacji kapitału i zwijania yen carry trade.",
+      counterargument: "Większość długu USA (ok. 3/4 długu brutto, ok. 70% długu w rękach publicznych) trzymają podmioty krajowe i Fed; brak równie płynnej alternatywy dla dolara sprawia, że w pierwszej fazie paniki globalny kapitał wciąż ucieka do amerykańskich obligacji.",
       sources: [
-        { label: "Congressional Budget Office (CBO)", url: "https://www.cbo.gov/" },
-        { label: "U.S. Treasury TIC Data", url: "https://home.treasury.gov/data/treasury-international-capital-tic-system" }
+        { label: "CBO – Monthly Budget Review, podsumowanie FY 2026", url: "https://www.cbo.gov/publication/61986" },
+        { label: "U.S. Treasury TIC – posiadacze obligacji USA (tabela 5)", url: "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.html" }
       ]
     },
     {
       id: "blokada_asml",
-      label: "Kontrola chipów i EUV (ASML)",
+      label: "Kontrola eksportu chipów i EUV",
       domain: "geopolityka",
       role: "fact",
       hover: "Brak maszyn ASML EUV zmusza SMIC do droższej litografii DUV (2–3× dłuższy cykl), ale chiński prototyp EUV (2025) i zmienne zgody USA na H200 podważają trwałość muru.",
       metrics: [
-        "SMIC / Huawei Ascend 910C: 7nm na DUV multi-patterning wydłuża czas wafla 2–3× i obniża uzysk",
+        "SMIC / Huawei Ascend 910C: 7nm na DUV multi-patterning wydłuża czas wafla 2–3× i obniża uzysk (szacunek)",
         "Reuters (XII 2025): chiński prototyp EUV w Shenzhen ukończony na pocz. 2025; komercyjne chipy najwcześniej 2028, bardziej prawdopodobnie ~2030",
         "U.S. BIS (I 2026): zwrot ws. Nvidia H200 na ocenę case-by-case (limit 50% alokacji USA) — kontrola eksportu to zmienna polityka, nie stały mur"
       ],
-      details: "Litografia EUV ASML (łańcuch ~5000 dostawców, optyka Zeiss) pozostaje głównym wąskim gardłem Chin w oknie 2026–2029, ale Pekin buduje własne prototypy (Shenzhen EUV, akademicki SSMB-EUV w Xiongan — w odróżnieniu od amerykańskiego projektu Terafab FEL-EUV Muska), a Waszyngton cyklicznie luzuje i zaostrza limity sprzedaży chipów inferencyjnych.",
+      details: "Litografia EUV ASML (łańcuch ~5000 dostawców, optyka Zeiss) pozostaje głównym wąskim gardłem Chin w oknie 2026–2029, ale Pekin buduje własne prototypy (prototyp EUV w Shenzhen, akademicki projekt SSMB-EUV), a Waszyngton cyklicznie luzuje i zaostrza limity sprzedaży chipów inferencyjnych.",
       counterargument: "Mimo niższego uzysku Huawei i SMIC skalują krajowe wolumeny wspierane przez państwo oraz łączenie chipletów (3D stacking).",
       sources: [
         { label: "RAND – Semiconductor Export Controls", url: "https://www.rand.org/" },
@@ -133,14 +139,14 @@ window.MAP_DATA = {
       role: "fact",
       hover: "Baby Boomers kończą przechodzić na emeryturę do 2031 r., sztywne wydatki + odsetki zjadają ~75–80% budżetu USA, a fundusz OASI kończy się ~2032 r.",
       metrics: [
-        "SSA Trustees / CBO: fundusz Social Security (OASI) wyczerpuje się w Q4 2032 (łącznie z DI: 2034)",
+        "Raport Powierników SSA 2026: fundusz OASI wyczerpuje się w IV kw. 2032 (potem ~78% świadczeń); łącznie OASDI: III kw. 2034",
         "CBO: wydatki obowiązkowe (Social Security, Medicare) + odsetki sięgają ~75% budżetu i rosną ku ~80%",
         "ONZ / Bruegel / CSIS: równoległe starzenie UE i spadek liczby pracowników w Chinach („starzeją się przed wzbogaceniem”)"
       ],
       details: "Starzenie społeczeństwa jednocześnie spowalnia naturalny popyt konsumpcyjny (emeryci wydają mniej na dobra trwałe i kredyt) oraz usztywnia wydatki państwa. Ponieważ najstarsi wyborcy mają w USA najwyższą frekwencję, żadna z partii nie chce ciąć świadczeń przed wyborami.",
       counterargument: "Historycznie Kongres USA potrafił uchwalić ponadpartyjną reformę emerytalną na krawędzi kryzysu (jak w 1983 r.), a niedobór rąk do pracy przyspiesza automatyzację.",
       sources: [
-        { label: "Congressional Budget Office (CBO)", url: "https://www.cbo.gov/" },
+        { label: "SSA – Raport Powierników 2026", url: "https://www.ssa.gov/oact/TR/2026/II_A_highlights.html" },
         { label: "UN World Population Prospects", url: "https://population.un.org/wpp/" }
       ]
     },
@@ -149,15 +155,16 @@ window.MAP_DATA = {
       label: "Drogi prąd i przeregulowanie UE",
       domain: "energia",
       role: "fact",
-      hover: "Prąd przemysłowy w UE jest ~2–2,5× droższy niż w USA i ~40–50% droższy niż w Chinach, co wypycha inwestycje przemysłowe z Europy.",
+      hover: "Prąd dla przemysłu w UE jest ok. 2× droższy niż w USA i ~50% droższy niż w Chinach, co wypycha inwestycje przemysłowe z Europy.",
       metrics: [
-        "IEA / Raport Draghiego (IX 2024): prąd przemysłowy w UE ~0,18–0,20 EUR/kWh vs ~0,075 EUR/kWh w USA (~2–2,5× drożej) i ~40–50% powyżej Chin",
+        "IEA (Electricity 2026): hurtowe ceny prądu w UE ok. 2× wyższe niż w USA i ~50% wyższe niż w Chinach; BNEF (2025): przemysł w Niemczech ~226 USD/MWh vs ~110 w USA; Raport Draghiego (IX 2024): 2–3×",
         "Podwójne kleszcze UE: utrata taniego gazu, wysokie opłaty sieciowe/podatki oraz powolne wdrażanie reform między 27 państwami"
       ],
       details: "Według Raportu Draghiego (IX 2024) i danych IEA Europa płaci strukturalną premię za energię w porównaniu z USA i Chinami. W połączeniu z długimi pozwoleniami wypycha to przemysł energochłonny (chemia, stal) i kapitał poza UE.",
       counterargument: "Rozbudowa tanich OZE, atomu we Francji i deregulacja po szoku konkurencyjności mogą stopniowo zmniejszyć lukę cenową.",
       sources: [
-        { label: "IEA – Electricity Market Analysis", url: "https://www.iea.org/" },
+        { label: "IEA – Electricity 2026: ceny", url: "https://iea.org/reports/electricity-2026/prices" },
+        { label: "BloombergNEF – ceny prądu USA vs Europa", url: "https://about.bnef.com/insights/finance/us-consumers-still-pay-less-for-power-than-europe-despite-price-hike-headlines/" },
         { label: "European Commission – Draghi Report (2024)", url: "https://commission.europa.eu/" }
       ]
     },
@@ -179,19 +186,21 @@ window.MAP_DATA = {
     },
     {
       id: "surowce_krytyczne",
-      label: "Deficyt miedzi i monopol Chin (REE)",
+      label: "Miedź i chińskie metale rzadkie",
       domain: "energia",
       role: "fact",
       hover: "Nowa kopalnia miedzi powstaje 15–18 lat, a Chiny kontrolują ~91% rafinacji metali ziem rzadkich i aktywne licencje eksportowe.",
       metrics: [
-        "S&P Global / IEA: 1 MW hali AI wymaga 27–47 ton miedzi; uruchomienie nowej kopalni trwa średnio 15–18 lat",
+        "Bloomberg Intelligence / studium Microsoft Chicago: ~27 t miedzi na 1 MW (zakres 20–35); S&P Global: od odkrycia do produkcji kopalni ~15–18 lat",
         "Chiny kontrolują ~91% rafinacji metali ziem rzadkich (REE) i ~94% produkcji magnesów trwałych",
-        "MOFCOM (od IV 2025): obowiązkowe licencje na 7 metali REE i magnesy (45–60+ dni, zakaz dla zbrojeniówki); część zaostrzeń z X 2025 zawieszona czasowo po Pusan"
+        "MOFCOM: licencje z IV 2025 na 7 metali REE i magnesy nadal obowiązują (45–60+ dni, zakaz dla zbrojeniówki); zaostrzenia z X 2025 zawieszone tylko do 10 I 2027 (komunikat nr 58/2026)"
       ],
       details: "Lustrzany odpowiednik blokady ASML, którym dysponuje Pekin wobec Zachodu. Sztywna podaż miedzi podbija koszty hal i sieci, a chińskie licencje na metale ziem rzadkich i magnesy dławią europejski i amerykański przemysł oraz zbrojeniówkę.",
       counterargument: "Wysokie ceny przyspieszają recykling miedzi (np. niemieckie projekty odzysku z elektrośmieci), zastępowanie miedzi aluminium oraz inwestycje Zachodu i Australii w rafinerie REE — jednak przed 2031 r. nie zastąpią w pełni Chin.",
       sources: [
-        { label: "IEA – Global Critical Minerals Outlook", url: "https://www.iea.org/topics/critical-minerals" }
+        { label: "IEA – Global Critical Minerals Outlook", url: "https://www.iea.org/topics/critical-minerals" },
+        { label: "US News / Reuters (9 XI 2026) – zawieszenie kontroli REE do 10 I 2027", url: "https://www.usnews.com/news/world/articles/2026-11-09/china-extends-suspension-of-new-rare-earth-controls-until-january" },
+        { label: "Bloomberg – miedź w centrach danych (27 t/MW)", url: "https://www.bloomberg.com/professional/insights/commodities/copper-demand-is-set-for-data-center-boost" }
       ]
     },
     {
@@ -250,9 +259,10 @@ window.MAP_DATA = {
       label: "Lobbing lękiem AGI o licencje",
       domain: "polityka",
       role: "mechanism",
-      hover: "Część laboratoriów podkręca wizję ryzyka AGI, próbując wywalczyć progi licencyjne przeciw open-source (choć kurs USA 2025–26 jest deregulacyjny).",
+      hover: "Hipoteza: część laboratoriów podkręca wizję ryzyka AGI, próbując wywalczyć progi licencyjne przeciw open-source (choć kurs USA 2025–26 jest deregulacyjny).",
       metrics: [
-        "Anthropic RSP: raporty ryzyka co 3–6 mies., okna chłodzenia — w kontrze do deregulacyjnego AI Action Plan w USA (2025–26)"
+        "Hipoteza o motywacjach, bez twardego dowodu: źródło (Anthropic RSP) opisuje dobrowolne zobowiązania firmy, a nie lobbing za licencjami",
+        "Kontekst: deregulacyjny AI Action Plan w USA (2025–26)"
       ],
       details: "W dylemacie więźnia liderzy próbują zastąpić samodzielne zwalnianie zewnętrznymi progami bezpieczeństwa. Na dziś jest to najsłabszy wektor na mapie, bo administracja USA i część UE w 2025–2026 skłaniają się ku deregulacji w imię wyścigu z Chinami.",
       counterargument: "Bez głośnego incydentu bezpieczeństwa lub fali zwolnień białych kołnierzyków Waszyngton nie wprowadzi realnego hamulca na własnych liderów AI.",
@@ -270,22 +280,23 @@ window.MAP_DATA = {
         "Warunek krytyczny: szeroka adopcja w korporacjach i administracji przed końcem dekady"
       ],
       details: "Gdy firmy realnie oszczędzają czas i automatyzują procesy, rośnie PKB i zwrot z infrastruktury AI. Paradoksalnie tanie modele open-weight — bolesne dla marż laboratoriów — przyspieszają wdrożenia w 95% pozostałych firm.",
-      counterargument: "Historycznie (paradoks Solowa: elektryczność, komputery) między przełomem technologicznym a szerokim skokiem PKB mijało 8–12 lat.",
+      counterargument: "Historycznie (paradoks Solowa) między przełomem a szerokim skokiem produktywności mijały dekady: elektryfikacja ok. 30 lat (P. David), komputery ok. 20 lat.",
       sources: [
         { label: "IMF – AI and Productivity Analysis", url: "https://www.imf.org/en/Topics/Artificial-Intelligence" },
-        { label: "NBER – Economics of AI", url: "https://www.nber.org/" }
+        { label: "NBER – Economics of AI", url: "https://www.nber.org/" },
+        { label: "P. David (1990) – The Dynamo and the Computer (PDF)", url: "https://www.gwern.net/doc/economics/automation/1990-david.pdf" }
       ]
     },
     {
       id: "erozja_podatkow_pracy",
-      label: "Paradoks podatkowy pracy (PIT)",
+      label: "Kurczenie bazy podatku od płac",
       domain: "dlug",
       role: "mechanism",
-      hover: "Ok. 80% wpływów USA pochodzi z opodatkowania pracy (PIT/payroll), a CIT to ~10% — zastępowanie białych kołnierzyków przez AI kurczy bazę podatkową.",
+      hover: "Ok. 85% wpływów federalnych USA to PIT i składki od płac, a CIT ~10%, więc zastępowanie płac zyskami kapitałowymi obniża efektywne opodatkowanie dochodu.",
       metrics: [
-        "CBO: ~80% federalnych wpływów podatkowych USA pochodzi z PIT i składek od płac (payroll tax), a CIT to ok. 10%"
+        "CBO: PIT (~50%) i składki od płac (~35%) to ok. 85% wpływów federalnych, CIT ok. 10% (szacunek z ostatnich lat; PIT obejmuje też dywidendy i zyski kapitałowe)"
       ],
-      details: "Nawet wysoki skok produktywności firm nie spłaca automatycznie długu USA, jeśli zyski trafiają głównie do marż kapitałowych przy redukcji etatów biurowych i wzroście presji populistycznej na transfery socjalne.",
+      details: "Nawet wysoki skok produktywności firm nie spłaca automatycznie długu USA, jeśli zyski trafiają głównie do marż kapitałowych przy redukcji etatów biurowych i wzroście presji populistycznej na transfery socjalne. Zyski nadal są opodatkowane (CIT oraz PIT od dywidend i zysków kapitałowych), ale niżej i później: odpadają składki od płac, zyski kapitałowe są odraczane, a część akcjonariuszy jest za granicą.",
       counterargument: "Reforma opodatkowania zysków kapitałowych, wyższe wpływy z podatków od zysków giełdowych lub tworzenie nowych dobrze płatnych zawodów mogą częściowo zrekompensować ubytek PIT.",
       sources: [
         { label: "Congressional Budget Office (CBO)", url: "https://www.cbo.gov/" }
@@ -312,16 +323,17 @@ window.MAP_DATA = {
       label: "Dźwignia private credit i SPV",
       domain: "dlug",
       role: "mechanism",
-      hover: "Ponad 120 mld USD hal AI sfinansowano przez pozabilansowe SPV i fundusze private credit (~34% globalnych umów), zamieniając korektę akcji w ryzyko kredytowe.",
+      hover: "Ponad 120 mld USD hal AI sfinansowano przez pozabilansowe SPV i fundusze private credit, zamieniając korektę akcji w ryzyko kredytowe.",
       metrics: [
-        "OECD / FSB (2025–2026): transakcje AI sięgnęły ~34% globalnego rynku private credit; >120 mld USD w pozabilansowych SPV",
+        "BIS (III 2026) / Bloomberg: Meta, Oracle, xAI i CoreWeave przeniosły >120 mld USD finansowania centrów danych do pozabilansowych SPV; UBS: ~125 mld USD umów finansowania centrów danych w 2025 (rok wcześniej ~15 mld)",
         "Wzorzec: Meta–Blue Owl Hyperion (27–30 mld USD, X 2025), pakiety Oracle i CoreWeave finansowane przez PIMCO, BlackRock, Apollo"
       ],
       details: "Przerzucenie CapEx z gotówki Big Tech do lewarowanych SPV i niepłynnych funduszy niebankowych (NBFI) sprawiło, że infrastruktura AI stała się silnie wrażliwa na stopy procentowe i margin calle — dokładnie jak ostrzegają IMF GFSR i BIS.",
       counterargument: "Główni najemcy (Meta, Microsoft, Oracle) wciąż mają silne bilanse i długoterminowe umowy najmu, co ogranicza natychmiastowe bankructwa SPV.",
       sources: [
-        { label: "IMF – Global Financial Stability Report", url: "https://www.imf.org/en/Publications/GFSR" },
-        { label: "Bank for International Settlements (BIS)", url: "https://www.bis.org/" }
+        { label: "BIS Quarterly Review (III 2026) – finansowanie boomu AI w bilansie i poza nim", url: "https://www.bis.org/publ/qtrpdf/r_qt2603u.htm" },
+        { label: "Bloomberg (III 2026) – ukryte zadłużenie hyperscalerów", url: "https://www.bloomberg.com/news/articles/2026-03-16/ai-hyperscalers-shadow-borrowing-bolsters-private-credit-risks" },
+        { label: "IMF – Global Financial Stability Report", url: "https://www.imf.org/en/Publications/GFSR" }
       ]
     },
     {
@@ -359,7 +371,7 @@ window.MAP_DATA = {
     },
     {
       id: "ucieczka_kapitalu_ue",
-      label: "Ucieczka kapitału i fabryk z UE",
+      label: "Ucieczka fabryk z UE",
       domain: "rynek",
       role: "mechanism",
       hover: "Przemysł energochłonny ucieka z drogiej Europy do USA i Azji, a prostsze podwykonawstwo dla Niemiec przesuwa się z Polski dalej (np. do Turcji).",
@@ -453,12 +465,12 @@ window.MAP_DATA = {
     /* ================= SCENARIUSZE KONCOWE (role: "outcome", 6 wynikow) ================= */
     {
       id: "spowolnienie",
-      label: "Kontrolowane spowolnienie wyścigu",
+      label: "Kontrolowane spowolnienie AI",
       domain: "geopolityka",
       role: "outcome",
       horizon: "~2029",
-      prob: null,
-      signalNote: "brak wskaźników makro w FRED (zależy od sieci i kontroli chipów)",
+      family: "tempo",
+      signals: null,
       consequences: [
         "Dłuższy cykl życia GPU",
         "Stabilne marże gigantów AI",
@@ -480,8 +492,32 @@ window.MAP_DATA = {
       domain: "rynek",
       role: "outcome",
       horizon: "~2031",
-      prob: 0.33,
-      signalNote: "1/3 sygnały FRED (produktywność 2,4%, PKB kw/kw 4,3%, 10y 4,93%)",
+      family: "usa_ai",
+      signals: {
+        "lit": 1.0,
+        "of": 3,
+        "date": "2026-12-13",
+        "items": [
+          {
+            "name": "Skok produktywności",
+            "value": "produktywność r/r 2,4%",
+            "threshold": "> 2,5% (pełny) / > 2% (częściowy)",
+            "state": 0.5
+          },
+          {
+            "name": "Szybki wzrost bez inflacji",
+            "value": "PKB kw/kw 4,3% ann.; CPI bazowa 2,9%",
+            "threshold": "PKB > 3% i bazowa < 2,5% (pełny) / sam PKB > 3% (częściowy)",
+            "state": 0.5
+          },
+          {
+            "name": "Rentowności spadają",
+            "value": "10 lat 4,93% (-0,02 pkt w 3 mies.)",
+            "threshold": "spadek o ≥0,25 pkt w 3 mies.",
+            "state": 0
+          }
+        ]
+      },
       consequences: [
         "Skok produktywności i PKB",
         "Wyhamowanie wzrostu długu/PKB",
@@ -504,8 +540,44 @@ window.MAP_DATA = {
       domain: "rynek",
       role: "outcome",
       horizon: "~2031",
-      prob: 0.80,
-      signalNote: "4/5 sygnały FRED (PKB +2,3%, bezrobocie 4,0%, HY 3,76%, CPI 3,7%)",
+      family: "usa_ai",
+      signals: {
+        "lit": 3,
+        "of": 5,
+        "date": "2026-12-13",
+        "items": [
+          {
+            "name": "Wzrost umiarkowany",
+            "value": "PKB r/r 2,3%",
+            "threshold": "PKB r/r 1–2,5%",
+            "state": 1
+          },
+          {
+            "name": "Bezrobocie stabilne",
+            "value": "4,0% (-0,3 pkt w 6 mies.)",
+            "threshold": "zmiana w 6 mies. w granicach ±0,3 pkt",
+            "state": 1
+          },
+          {
+            "name": "Spokojny rynek kredytu",
+            "value": "spread HY 3,76% (+1,06 pkt w 3 mies.)",
+            "threshold": "HY < 4,5% i zmiana w 3 mies. < +0,5 pkt",
+            "state": 0
+          },
+          {
+            "name": "Produktywność w normie",
+            "value": "produktywność r/r 2,4%",
+            "threshold": "1–2,5% r/r",
+            "state": 1
+          },
+          {
+            "name": "Inflacja umiarkowana",
+            "value": "CPI 3,7% (bazowa 2,9%)",
+            "threshold": "CPI 2–3,5%",
+            "state": 0
+          }
+        ]
+      },
       consequences: [
         "Umiarkowany wzrost 1–2%/rok",
         "Niskie stopy zwrotu z CapEx",
@@ -513,7 +585,7 @@ window.MAP_DATA = {
       ],
       hover: "Scenariusz środka (muddle-through): AI daje umiarkowane zyski (ROI ≈ koszt kapitału) — bez krachu jak w 2000 r., ale też bez cudownej spłaty długu.",
       metrics: [
-        "Najbardziej prawdopodobny wariant pośredni między boomem a krachem (stopy zwrotu z giełdy bliskie zeru realnie przez lata)"
+        "Wariant pośredni między boomem a krachem: realne stopy zwrotu z giełdy bliskie zeru przez lata (szacunek)"
       ],
       details: "Zamiast spektakularnego załamania albo rewolucji PKB, firmy powoli trawią nakłady na infrastrukturę AI. Dług USA rośnie dalej w umiarkowanym tempie, ale bez ostrego szoku płynnościowego.",
       counterargument: "Przy deficycie ~6,2% PKB i wyczerpaniu funduszu Social Security (~2032) długotrwała stagnacja może ostatecznie i tak wymusić kryzys fiskalny po 2031 r.",
@@ -527,8 +599,39 @@ window.MAP_DATA = {
       domain: "rynek",
       role: "outcome",
       horizon: "~2029",
-      prob: 0.70,
-      signalNote: "3,5/5 sygnały FRED/Kalshi (77% podwyżka Fed, HY +1,06 pkt, USD +5,5%)",
+      family: "usa_ai",
+      signals: {
+        "lit": 2.0,
+        "of": 4,
+        "date": "2026-12-13",
+        "items": [
+          {
+            "name": "Fed podnosi stopy i rynek czeka na kolejną podwyżkę",
+            "value": "stopa +0,50 pkt w 12 mies.; Kalshi: podwyżka w styczniu 77%",
+            "threshold": "podwyżki w 12 mies. i >50% szans na kolejną",
+            "state": 1
+          },
+          {
+            "name": "Stres na rynku kredytu",
+            "value": "spread HY 3,76% (+1,06 pkt w 3 mies.)",
+            "threshold": "HY > 5% (pełny) / wzrost o ≥1 pkt w 3 mies. (częściowy)",
+            "state": 0.5
+          },
+          {
+            "name": "Rynek pracy słabnie",
+            "value": "reguła Sahm -0,03; bezrobocie 4,0% (-0,3 pkt w 6 mies.); etaty śr. 3 mies. 47 tys.",
+            "threshold": "Sahm ≥ 0,5 (pełny) / bezrobocie +0,3 pkt w 6 mies. (częściowy)",
+            "state": 0
+          },
+          {
+            "name": "Warunki finansowe się zacieśniają",
+            "value": "NFCI -0,42 (+0,12 w 3 mies.; < 0 = luźne)",
+            "threshold": "NFCI > 0 (pełny) / wzrost > 0,1 w 3 mies. (częściowy)",
+            "state": 0.5
+          }
+        ],
+        "market": "Kalshi: recesja USA w 2027 — 28% (rynek prognoz, osobno od sygnałów)"
+      },
       consequences: [
         "Głęboka korekta S&P 500 i SPV",
         "Obrona dolara kosztem bezrobocia",
@@ -550,8 +653,44 @@ window.MAP_DATA = {
       domain: "dlug",
       role: "outcome",
       horizon: "~2031",
-      prob: 0.10,
-      signalNote: "0,5/5 sygnały FRED/Kalshi (tylko VIX 26,2; brak QE, 1% szans na obniżkę)",
+      family: "usa_ai",
+      signals: {
+        "lit": 0.5,
+        "of": 5,
+        "date": "2026-12-13",
+        "items": [
+          {
+            "name": "Bilans Fed rośnie (QE)",
+            "value": "+0,04% w 3 mies.",
+            "threshold": "> +2% w 3 mies.",
+            "state": 0
+          },
+          {
+            "name": "Rynek oczekuje inflacji",
+            "value": "breakeven 10 lat 2,09% (-0,27 pkt w 3 mies.)",
+            "threshold": "> 2,6% lub +0,3 pkt w 3 mies.",
+            "state": 0
+          },
+          {
+            "name": "Dolar słabnie",
+            "value": "indeks dolara +5,5% w 3 mies.",
+            "threshold": "< −3% w 3 mies.",
+            "state": 0
+          },
+          {
+            "name": "Rynek oczekuje obniżek stóp",
+            "value": "Kalshi: obniżka w styczniu 1%",
+            "threshold": "> 50%",
+            "state": 0
+          },
+          {
+            "name": "Szok płynności (faza I)",
+            "value": "VIX 26,2; spread HY 3,76%",
+            "threshold": "VIX > 30 i HY > 5% (pełny) / VIX > 25 (częściowy)",
+            "state": 0.5
+          }
+        ]
+      },
       consequences: [
         "Faza I: squeeze USD → Faza II: QE",
         "Utrwalona inflacja i drogie życie",
@@ -575,8 +714,32 @@ window.MAP_DATA = {
       domain: "geopolityka",
       role: "outcome",
       horizon: "~2030",
-      prob: 1.00,
-      signalNote: "3/3 sygnały Eurostat (DE -2,6% r/r, EA20 -0,9%, chemia 78,0)",
+      family: "ue",
+      signals: {
+        "lit": 3,
+        "of": 3,
+        "date": "2026-12-13",
+        "items": [
+          {
+            "name": "Produkcja Niemiec spada (trend)",
+            "value": "-2,6% r/r (2026-10)",
+            "threshold": "< 0% r/r",
+            "state": 1
+          },
+          {
+            "name": "Produkcja strefy euro spada (trend)",
+            "value": "-0,9% r/r (2026-09)",
+            "threshold": "< 0% r/r",
+            "state": 1
+          },
+          {
+            "name": "Chemia energochłonna poniżej 2021",
+            "value": "indeks 78,0 (2021 = 100), -0,8% r/r (2026-09)",
+            "threshold": "< 85",
+            "state": 1
+          }
+        ]
+      },
       consequences: [
         "Spadek przemysłu ciężkiego w UE",
         "Zależność od AI USA i towarów Chin",
@@ -607,8 +770,8 @@ window.MAP_DATA = {
       source: "boom_gpu",
       target: "kredyt_prywatny",
       kind: "drives",
-      label: "SPV i dług pozabilansowy",
-      logic: "Skala CapEx (730–900 mld USD/rok) wypycha finansowanie hal z gotówki Big Tech do pozabilansowych SPV i private credit."
+      label: "dług w SPV",
+      logic: "Skala CapEx (~700+ mld USD/rok) wypycha finansowanie hal z gotówki Big Tech do pozabilansowych SPV i private credit."
     },
     {
       source: "boom_gpu",
@@ -663,7 +826,7 @@ window.MAP_DATA = {
       source: "skok_produktywnosci",
       target: "ai_splaca_dlug",
       kind: "drives",
-      label: "wyższy PKB i wpływy",
+      label: "wyższy PKB",
       logic: "Szeroki wzrost produktywności w firmach i administracji podnosi PKB, pomagając wyhamować wzrost długu/PKB."
     },
     {
@@ -671,55 +834,55 @@ window.MAP_DATA = {
       target: "erozja_podatkow_pracy",
       kind: "drives",
       label: "automatyzacja biurowa",
-      logic: "Szybkie zastępowanie pracy biurowej przez AI przesuwa dochód z płac (wysoki PIT) na zyski kapitałowe (niski CIT)."
+      logic: "Szybkie zastępowanie pracy biurowej przez AI przesuwa dochód z płac (PIT i składki) na zyski kapitałowe, opodatkowane niżej i później."
     },
     {
       source: "luka_roi",
       target: "kredyt_prywatny",
       kind: "drives",
-      label: "stres w SPV hal AI",
+      label: "stres w SPV",
       logic: "Opóźnione przychody z hal AI podważają spłacalność lewarowanych SPV i wywołują napięcia w funduszach private credit."
     },
     {
       source: "pulapka_dlugu",
       target: "kredyt_prywatny",
       kind: "drives",
-      label: "wysokie stopy i koszt długu",
+      label: "drogi kapitał",
       logic: "Wysokie rentowności obligacji USA i zwijanie carry trade podnoszą koszt finansowania w niepłynnych NBFI."
     },
     {
       source: "kredyt_prywatny",
       target: "krach_capex",
       kind: "drives",
-      label: "margin calle i zamrożenie",
+      label: "zamrożenie kredytu",
       logic: "Zaciśnięcie kredytu w private credit i SPV zamienia korektę wycen Big Tech w systemowy krach CapEx i S&P 500."
     },
     {
       source: "krach_capex",
       target: "gate_fed",
       kind: "drives",
-      label: "recesja i spadek podatków",
+      label: "recesja i bezrobocie",
       logic: "Krach giełdowy i kredytowy uderza w zatrudnienie oraz wpływy podatkowe, stawiając Fed przed wyborem reżimu."
     },
     {
       source: "pulapka_dlugu",
       target: "dodruk_usd",
       kind: "drives",
-      label: "kryzys popytu na dług",
+      label: "odpływ kupców długu",
       logic: "Przy odsetkach ~1,05–1,10 bln USD i słabnącym popycie zagranicznym Fed staje pod presją stabilizacji rynku obligacji skupem."
     },
     {
       source: "demografia_klincz",
       target: "dodruk_usd",
       kind: "drives",
-      label: "sztywny deficyt 75–80%",
+      label: "sztywny budżet",
       logic: "Brak przestrzeni do cięć w budżecie USA i polityczny klincz wyborczy faworyzują cichy podatek inflacyjny."
     },
     {
       source: "blokada_asml",
       target: "gate_chiny",
       kind: "drives",
-      label: "wyścig sankcji i obejść",
+      label: "sankcje i obejścia",
       logic: "Konfrontacja między ograniczeniami EUV/H200 a chińskimi prototypami i algorytmami otwiera kluczową bramkę 2027–2029."
     },
     {
@@ -733,35 +896,35 @@ window.MAP_DATA = {
       source: "wojna_open_weight",
       target: "skok_produktywnosci",
       kind: "drives",
-      label: "tanie AI dla 95% firm",
+      label: "tanie AI firmom",
       logic: "Spadek ceny inteligencji do poziomu towaru obniża barierę wdrożeń i przyspiesza realną produktywność w gospodarce poza Big Tech."
     },
     {
       source: "drogi_prad_ue",
       target: "ucieczka_kapitalu_ue",
       kind: "drives",
-      label: "prąd 2–2,5× droższy niż USA",
-      logic: "Wysokie ceny energii i regulacje wypychają przemysł energochłonny i podwykonawstwo z Europy do USA, Turcji i Azji."
+      label: "prąd 2× droższy",
+      logic: "Prąd ok. 2× droższy niż w USA i regulacje wypychają przemysł energochłonny i podwykonawstwo z Europy do USA, Turcji i Azji."
     },
     {
       source: "ucieczka_kapitalu_ue",
       target: "deindustrializacja_ue",
       kind: "drives",
-      label: "odpływ fabryk i CapEx",
+      label: "odpływ fabryk",
       logic: "Trwały odpływ inwestycji przemysłowych kurczy bazę produkcyjną UE i uzależnia Europę od USA i Chin."
     },
     {
       source: "nadwyzka_chin",
       target: "deindustrializacja_ue",
       kind: "drives",
-      label: "dumping EV, stali i OZE",
+      label: "subsydiowany dumping",
       logic: "Subsydiowany eksport nadwyżek z borykających się z deflacją Chin dobija marże europejskich fabryk."
     },
     {
       source: "monopol_tsmc",
       target: "gate_tajwan",
       kind: "drives",
-      label: "90% chipów na 1 wyspie",
+      label: "90% na wyspie",
       logic: "Koncentracja niemal całej produkcji topowych chipów AI w TSMC czyni cieśninę tajwańską pojedynczym punktem awarii."
     },
     {
@@ -775,28 +938,28 @@ window.MAP_DATA = {
       source: "szok_chipow",
       target: "dodruk_usd",
       kind: "drives",
-      label: "szok inflacyjny i zbrojenia",
+      label: "inflacja i zbrojenia",
       logic: "Kryzys podażowy elektroniki oraz gwałtowny wzrost wydatków obronnych USA wymuszają finansowanie długiem i dodrukiem."
     },
     {
       source: "szok_chipow",
       target: "deindustrializacja_ue",
       kind: "drives",
-      label: "paraliż elektroniki w UE",
+      label: "paraliż elektroniki",
       logic: "Odcięcie półprzewodników z Tajwanu natychmiast zatrzymuje europejskie fabryki aut, maszyn i elektroniki."
     },
     {
       source: "surowce_krytyczne",
       target: "luka_roi",
       kind: "drives",
-      label: "droższa miedź i sprzęt",
-      logic: "Sztywna podaż miedzi (27–47 t/MW, 15–18 lat na kopalnię) podbija koszty budowy hal AI i sieci."
+      label: "droższa miedź",
+      logic: "Sztywna podaż miedzi (~27 t/MW, 15–18 lat na kopalnię) podbija koszty budowy hal AI i sieci."
     },
     {
       source: "surowce_krytyczne",
       target: "deindustrializacja_ue",
       kind: "drives",
-      label: "licencje REE dławią fabryki",
+      label: "licencje REE",
       logic: "Chińskie licencje na metale ziem rzadkich i magnesy (91–94% rynku) podbijają koszty i hamują europejski przemysł."
     },
 
@@ -823,7 +986,7 @@ window.MAP_DATA = {
       kind: "branch",
       condition: "NIE: przychody opóźnione",
       label: "NIE: luka przychodów",
-      logic: "JEŚLI adopcja zajmie 8–12 lat (paradoks Solowa) → narasta luka między CapEx a przychodami."
+      logic: "JEŚLI adopcja zajmie ponad dekadę (paradoks Solowa) → narasta luka między CapEx a przychodami."
     },
     {
       source: "gate_chiny",
@@ -907,15 +1070,15 @@ window.MAP_DATA = {
       source: "demografia_klincz",
       target: "ai_splaca_dlug",
       kind: "blocks",
-      label: "ciężar emerytur i popytu",
+      label: "ciężar emerytur",
       logic: "Sztywne koszty Medicare/Social Security i słabsza konsumpcja emerytów hamują wyrastanie USA z długu."
     },
     {
       source: "erozja_podatkow_pracy",
       target: "ai_splaca_dlug",
       kind: "blocks",
-      label: "spadek PIT i populizm",
-      logic: "Zastępowanie białych kołnierzyków przez AI kurczy wpływy z podatków od pracy (~80% budżetu USA) i rodzi żądania transferów."
+      label: "słabsze wpływy",
+      logic: "Zastępowanie białych kołnierzyków przez AI kurczy wpływy z PIT i składek od płac (~85% wpływów federalnych) i rodzi żądania transferów."
     },
     {
       source: "szok_chipow",
@@ -935,8 +1098,8 @@ window.MAP_DATA = {
       source: "zbrojenia_ue",
       target: "deindustrializacja_ue",
       kind: "blocks",
-      label: "impuls zbrojeniowy 650+ mld",
-      logic: "Niemiecki fundusz 500 mld EUR, cel NATO 5% i pożyczki SAFE 150 mld EUR tworzą potężny popyt podtrzymujący europejski przemysł ciężki."
+      label: "impuls fiskalny UE",
+      logic: "Wyłączenie obronności z niemieckiego hamulca długu, fundusz infrastrukturalny 500 mld EUR, cel NATO 5% i pożyczki SAFE 150 mld EUR tworzą popyt podtrzymujący część przemysłu ciężkiego UE."
     },
 
     /* ================= FEEDBACK (5 petli ↺+ / ↺-) ================= */
@@ -977,7 +1140,7 @@ window.MAP_DATA = {
       target: "pulapka_dlugu",
       kind: "feedback",
       polarity: 1,
-      label: "spadek podatków w recesji",
+      label: "spadek wpływów",
       logic: "Twarda recesja obniża wpływy podatkowe i uruchamia zasiłki, ponownie powiększając deficyt budżetowy USA."
     }
   ]
