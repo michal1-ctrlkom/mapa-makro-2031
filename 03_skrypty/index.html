@@ -10,6 +10,10 @@
   <style>
     :root {
       --bg: #e1e0db;
+      /* 3 soft plane bands (facts -> mechanisms & conditions -> scenarios), each a touch darker than --bg */
+      --zone-1: #dddcd6;
+      --zone-2: #d9d8d1;
+      --zone-3: #d4d3cc;
       --card: #e6e5e0;
       --border: #c6c5be;
       --ink: #161615;
@@ -287,7 +291,7 @@
       text-anchor: middle;
       dominant-baseline: central;
       paint-order: stroke;
-      stroke: var(--bg);
+      stroke: var(--zone, var(--bg));
       stroke-width: 3.5px;
       stroke-linejoin: round;
     }
@@ -300,7 +304,7 @@
     .node-hit { fill: transparent; }
 
     .dot-ring, .gate-diamond, .outcome-shield {
-      fill: var(--bg);
+      fill: var(--zone, var(--bg));
       stroke: var(--gray);
       stroke-width: 0.7;
       transition: stroke 0.2s, stroke-width 0.15s;
@@ -338,7 +342,7 @@
       font-weight: 450;
       text-anchor: middle;
       paint-order: stroke;
-      stroke: var(--bg);
+      stroke: var(--zone, var(--bg));
       stroke-width: 3.5px;
       stroke-linejoin: round;
       transition: fill 0.2s, opacity 0.2s;
@@ -382,6 +386,15 @@
       font-size: 10px;
       font-weight: 450;
       transition: fill 0.2s;
+    }
+    .zone-label {
+      fill: var(--half);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-anchor: middle;
+      opacity: 0.75;
+      pointer-events: none;
     }
     .card-horizon {
       fill: var(--half);
@@ -1086,6 +1099,39 @@
           ev.stopPropagation();
           selectOutcome(state.selectedOutcome === d.id ? null : d.id);
         });
+
+      // Three soft bands on the plane: facts -> mechanisms & conditions -> scenarios (each a touch darker, darkest at scenarios).
+      // Painted first (behind everything); label halos and node fills take their band colour via --zone.
+      (function drawZones() {
+        const rootCss = getComputedStyle(document.documentElement);
+        const Z = [1, 2, 3].map((i) => rootCss.getPropertyValue(`--zone-${i}`).trim());
+        const mids = nodes.filter((n) => n.role === "mechanism" || n.role === "gate");
+        if (!facts.length || !mids.length || !outcomes.length) return;
+        const factX = Math.max(...facts.map((n) => n.x));
+        const outX = Math.min(...outcomes.map((n) => n.x));
+        const b1 = (factX + Math.min(...mids.map((n) => n.x))) / 2;
+        const b2 = (Math.max(...mids.map((n) => n.x)) + outX) / 2;
+        const zoneAt = (x) => (x < b1 ? Z[0] : x < b2 ? Z[1] : Z[2]);
+        const FAR = 20000, BLEND = 34;
+        const left = b1 - FAR, right = b2 + FAR;
+        const off = (x) => (x - left) / (right - left);
+        const grad = defs.append("linearGradient").attr("id", "zone-grad").attr("gradientUnits", "userSpaceOnUse")
+          .attr("x1", left).attr("x2", right).attr("y1", 0).attr("y2", 0);
+        [[0, Z[0]], [off(b1 - BLEND), Z[0]], [off(b1 + BLEND), Z[1]], [off(b2 - BLEND), Z[1]], [off(b2 + BLEND), Z[2]], [1, Z[2]]]
+          .forEach(([o, c]) => grad.append("stop").attr("offset", o).attr("stop-color", c));
+        const zoneLayer = viewport.insert("g", ":first-child").attr("class", "zone-layer");
+        zoneLayer.append("rect").attr("x", left).attr("y", minY - FAR).attr("width", right - left).attr("height", maxY - minY + 2 * FAR).attr("fill", "url(#zone-grad)");
+        const labelY = minY - (topLoops ? 36 + (topLoops - 1) * 20 + 30 : 44);
+        const factLeft = Math.min(...facts.map((n) => n.x)) - 150;
+        const cardRight = outX + CARD_GAP + CARD_W;
+        [["FAKTY", (factLeft + b1) / 2], ["MECHANIZMY I WARUNKI", (b1 + b2) / 2], ["SCENARIUSZE", (b2 + cardRight) / 2]]
+          .forEach(([t, x]) => zoneLayer.append("text").attr("class", "zone-label").attr("x", x).attr("y", labelY).text(t));
+        nodeSel.style("--zone", (d) => zoneAt(d.x));
+        edgeLayer.selectAll("g.edge-label-wrap").each(function () {
+          const m = /translate\(([-\d.]+)/.exec(this.getAttribute("transform") || "");
+          if (m) this.style.setProperty("--zone", zoneAt(parseFloat(m[1])));
+        });
+      })();
 
       // Render soft radial gradient halos around media-hype nodes + callout anchored to the highest-positioned highlighted node
       const mediaNodes = nodes.filter((n) => hlMediaIds.has(n.id));

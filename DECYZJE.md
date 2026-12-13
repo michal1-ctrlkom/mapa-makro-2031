@@ -2,6 +2,10 @@
 
 Najnowsze na górze.
 
+## 2026-12-13 — Trzy pasy tła: Fakty / Mechanizmy i warunki / Scenariusze
+- **Powód:** kierunek czytania mapy (od przyczyn do skutków) nie był widoczny na pierwszy rzut oka.
+- **Rozwiązanie:** w `index.html` pod grafem leżą 3 pasy na płaszczyźnie (przesuwają się z kamerą) z etykietami u góry, każdy odrobinę ciemniejszy od tła (`--zone-1..3`: #dddcd6 → #d9d8d1 → #d4d3cc), z miękkim przejściem ~34 px. Obwódki etykiet i wnętrza kropek biorą kolor swojego pasa (`--zone`), żeby nie było jasnych łatek. Środek nazwany „Mechanizmy i warunki”, bo zawiera mechanizmy i bramki „jeśli”.
+
 ## 2026-12-13 — Etap 4: dziennik prognoz rozliczany wynikiem Briera
 - **Powód:** mapa nie daje sposobu sprawdzenia, czy cokolwiek przewiduje (raport spójności, wniosek 6).
 - **Rozwiązanie:** `DZIENNIK_PROGNOZ.md` — 11 pytań TAK/NIE (bezrobocie, spread HY, stopy Fed, bilans Fed, breakeven, bessa S&P 500, CapEx 2027, produktywność, produkcja Niemiec, REE, Tajwan), każde z datą i źródłem rozstrzygnięcia oraz scenariuszem mapy, który wspiera. Trzech prognozujących: użytkownik, Claude, rynek (Kalshi, gdzie istnieje). Prognoz nie poprawiamy — zmiana zdania to nowy wpis. Rozliczenie co kwartał (pierwsze 2027-03-31); skrypt dopiero po 2–3 rozliczeniach ręcznych.
