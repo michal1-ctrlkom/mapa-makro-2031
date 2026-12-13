@@ -2,7 +2,7 @@
 
 > **Kto:** niezależny recenzent — Gemini 4 Neon (XHigh) przez Antigravity CLI, tryb tylko do odczytu, bez znajomości wcześniejszych rozmów i raportu spójności. Dostał `data.js`, `AGENTS.md` i wynik `validate.js`.
 > **Weryfikacja:** Claude sprawdził kluczowe tezy w `data.js` i surowych danych pomiaru. Werdykty poniżej. Pełny tekst recenzji — w drugiej części pliku.
-> **Status (2026-12-14):** A1–A6 wdrożone (gałąź `naprawy/audyt-a`). B1–B6 czekają na decyzję.
+> **Status (2026-12-14):** A1–A6 wdrożone i opublikowane na `main`. B1–B6 czekają na decyzję.
 >
 > **Jak wdrożono A1:** `pulapka_dlugu → dodruk_usd` (dominacja fiskalna) zamiast wejścia do bramki; `demografia_klincz ┤ recesja_oczyszczenie`; do `gate_fed` wchodzą już tylko wyzwalacze (krach CapEx, szok chipowy). Pętlę `recesja → pułapka długu` **usunięto** zamiast zmieniać znak: po przepięciu jedyna ścieżka zamykająca cykl idzie przez kanał kredytowy (znak +), a w recesji rentowności zwykle spadają (ucieczka do bezpiecznych obligacji), więc pętla była wątpliwa w obu wersjach. Efekt „recesja powiększa deficyt i wypycha Fed ku dodrukowi” opisuje teraz `gate_fed.details`. Walidator zamiast „Omija bramkę” ostrzega o „Podwójnym liczeniu”.
 
