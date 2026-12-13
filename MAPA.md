@@ -1,19 +1,13 @@
-# MAPA MAKRO 2026–2031 — Punkt startowy i postęp
+# MAPA MAKRO 2026–2031 — Kolejka tematów
 
-> **Graf połączeń:** otwórz [[mapa.canvas]] w Obsidianie.
-> **Zasada:** każdy temat dostaje własny plik `.md` dopiero po wspólnej turze rozmowy i weryfikacji danych. Wnioski zapisujemy jako jawne zdania wynikowe (*„Przyjmując, że… → wtedy… → co prowadzi do…”*).
+> **Interaktywna mapa (otwórz dwuklikiem w przeglądarce):** `03_skrypty/index.html`
+> **Jedyne źródło danych grafu:** `03_skrypty/data.js`
 
-## Tematy na mapie
+## Gdzie jesteśmy teraz
+- **Przerobione (na grafie — Znakowany Warunkowy Graf Przyczynowy):** 8 faktów (`Boom CapEx GPU`, `Bariera sieci`, `Pułapka odsetek USA i Japonia`, `Blokada EUV (ASML)`, `Starzenie i klincz emerytalny USA`, `Drogi prąd i przeregulowanie UE`, `Monopol TSMC i wojny celne`, `Deficyt miedzi i monopol Chin (REE)`), 8 jednokierunkowych mechanizmów, 3 bramki warunkowe, 4 scenariusze z kartami skutków i horyzontem (`~2029`–`~2031`) oraz pętla `↺+` → **23 węzły, 36 relacji** w `03_skrypty/data.js`, zwalidowane `03_skrypty/validate.js` (7/7 niezmienników OK).
+- **📍 Następne punkty (domknięcie wersji 1.0):**
+  1. **Uzupełnienie brakujących źródeł** w węzłach z pustym `sources: []` i przegląd jakości publikacyjnej
+  2. **Commit + push** wersji 1.0 do Gita (i opcjonalna publikacja na GitHub Pages / Netlify)
 
-| Obszar | Temat | Status | Plik |
-|---|---|---|---|
-| Silnik gospodarki | **Technologia i AI** — CapEx jak bańka kolejowa, amortyzacja GPU (5–6 vs 2–3 lata), dylemat regulacji i narracji | `szkic po 1. turze` | [[01_technologia_i_ai]] |
-| Silnik gospodarki | **Dług i waluty** — dług USA (>40 bln USD), Fed, rola **Japonii** (*yen carry trade*, nr 1 wierzyciel zagraniczny) | `do omówienia` | *(powstanie po sesji)* |
-| Ramy świata | **Demografia** — starzenie społeczeństw, podaż pracy, migracje | `do omówienia` | *(powstanie po sesji)* |
-| Ramy świata | **Geopolityka i handel** — USA–Chiny–UE–Rosja, cła, zbrojenia, łańcuchy dostaw, bariera ASML | `do omówienia` | *(powstanie po sesji)* |
-| Ramy świata | **Polityka wewnętrzna** — polaryzacja, wybory, granice możliwych reform | `do omówienia` | *(powstanie po sesji)* |
-| Silnik gospodarki | **Energia, surowce i klimat** — prąd dla AI i przemysłu, sieci, surowce krytyczne, koszty transformacji | `do omówienia` | *(powstanie po sesji)* |
-
-## Wyłonione napięcia (zalążki przyszłych scenariuszy)
-1. **Hamulec biznesowy vs wyścig geopolityczny** *(z [[01_technologia_i_ai]])*: **Przyjmując, że** tempo AI i amortyzacja GPU (3–5 lat) zagrażają marżom i giełdzie USA, ale rywalizacja z Chinami blokuje dobrowolne spowolnienie → **wtedy** napięcie rozładuje się przez kryzys CapEx, interwencję państwa USA albo naturalny hamulec (brak energii/chipów po obu stronach).
-2. **Krach AI × słaba poduszka fiskalna USA** *(do zbadania w Długu i walutach)*: **Przyjmując, że** przy długu USA >120% PKB pęka bańka giełdowa AI → **wtedy** USA wybierają między bolesną recesją a dodrukiem Fed (inflacja i presja na dolara) — a dodatkowym zapalnikiem może być **Japonia** (*yen carry trade*).
+## Kolejka pozostałych tematów (otwieramy dopiero, gdy wynikną z grafu)
+- **Polityka wewnętrzna** *(granice możliwych reform w USA i UE)*

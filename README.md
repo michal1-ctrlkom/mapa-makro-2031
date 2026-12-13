@@ -1,18 +1,22 @@
 # mapa-makro-2031
 
-Organicznie budowana mapa połączeń makroekonomicznych i geopolitycznych (2026–2031). Typ: kod.
+Interaktywna mapa przyczynowo-skutkowa makroekonomii i geopolityki (2026–2031). Typ: kod.
 
-## Jak korzystać
-1. Otwórz `C:\Projekty\mapa-makro-2031` jako skarbiec (Vault) w Obsidianie.
-2. Zobacz układ startowy w `mapa.canvas` i krótki spis postępu w `MAPA.md`.
-3. Kolejne tematy przerabiamy po jednym naraz w rozmowie, a pliki węzłów dopisujemy dopiero po wspólnym zrozumieniu i weryfikacji danych.
+## Uruchomienie, testy i publikacja
+- **Lokalnie:** otwórz dwuklikiem `03_skrypty\index.html` w dowolnej przeglądarce (działa z dysku `file://`, bez serwera; przycisk `↻ Odśwież` / klawisz `R` przeładowuje dane).
+- **Walidacja logiki grafu (obowiązkowa po edycji `data.js`):**
+  ```powershell
+  node 03_skrypty\validate.js
+  ```
+- **Publikacja (GitHub Pages / Netlify):** wrzuć folder `03_skrypty` (albo włącz GitHub Pages z pliku `index.html` w repozytorium).
+- **Jak czytać:** kliknij dowolny scenariusz (lub jego kafelek po prawej), aby zobaczyć pełną ścieżkę napędzającą (`──→`), hamulce (`- -┤`) i pętle zwrotne (`↺+`/`↺−`); kliknij dowolny aktywny węzeł lub linię po szczegóły i źródła.
 
 ## Foldery
 
 | Folder | Co zawiera |
 |---|---|
-| `00_wejscie` | pobrane raporty zewnętrzne (IMF, IEA, OECD itp.); nie edytować |
+| `00_wejscie` | pobrane raporty zewnętrzne; nie edytować |
 | `01_referencje` | wykresy, artykuły, zrzuty ekranu |
-| `02_robocze` | robocze szkice i pliki pomocnicze |
-| `03_skrypty` | ewentualne skrypty pomocnicze (poza `.md` i `.canvas` jedyny folder w gicie) |
-| `04_wyniki` | wyeksportowane syntezy / raporty: `rrrr-mm-dd_odbiorca_co\` |
+| `02_robocze` | robocze szkice |
+| `03_skrypty` | `index.html` (widok grafu) i `data.js` (jedyne źródło danych) — śledzone przez git |
+| `04_wyniki` | wyeksportowane paczki publikacyjne: `rrrr-mm-dd_odbiorca_co\` |

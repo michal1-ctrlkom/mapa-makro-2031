@@ -2,11 +2,31 @@
 
 Najnowsze na górze.
 
+## 2026-12-13 — Migracja na Znakowany Warunkowy Graf Przyczynowy + walidator 7 niezmienników (`validate.js`)
+- **Powód (audyt 3 ekspertów: Dziennikarz śledczy, InfoViz, Ekspert logiki warunkowej + test 24-węzłowy):** węzły-worki (`presja_hal`, `opor_i_lek`) i bezznakowe krawędzie powodowały absurdy logiczne (np. protesty NIMBY podświetlane jako przyczyna tego, że *AI spłaca dług USA*).
+- **Rozwiązanie:**
+  - Rozdzielono 4 role węzłów (`fact`, `mechanism`, `gate` [romb „JEŚLI”], `outcome` + karta 3 skutków) oraz 4 typy relacji (`drives`, `blocks` [półton + T-bar `┤`], `branch` [warunek z bramki], `feedback` [`↺+`/`↺−`]).
+  - Dodano stały walidator `03_skrypty/validate.js` sprawdzający 7 niezmienników (acykliczność DAG, domknięcie pętli, integralność bramek, zakaz węzłów-worków, osiągalność od faktów, brak sprzeczności XOR, brak autosprzeczności).
+  - W `03_skrypty/index.html` wdrożono nieruchomą geometrię bez fałszywych kresek, 3 plany kontrastu, halo na przecięciach i korytarz pętli górny/dolny.
+
+## 2026-12-13 — Audyt 3 agentów (UX, Architektura Danych, Frontend) i przebudowa na minimalistyczny e-ink
+- **Powód:** Drobne łatki na `index.html` wywołały konflikty klikania (zwijanie vs czytanie szczegółów), skakanie układu między 3 systemami współrzędnych, zasłanianie grafu przez szufladę i kruche wykrywanie wyników/pętli.
+- **Rozwiązanie:**
+  - **Estetyka e-ink:** papier `#e1e0db`, mikrokropki (`r=2` w okręgu `r=6.5`), cienkie linie (`0.65–0.85px`) i otwarte groty, kompaktowa typografia (`10.5px`).
+  - **Czysta maszyna stanów:** tylko 2 tryby (`OVERVIEW` i `SCENARIO`) + ortogonalna szuflada (nigdy nie wyskakuje sama przy klikaniu scenariusza/kroków; otwiera się dopiero na kliknięty czarny punkt, krawędź lub `Szczegóły`).
+  - **Jeden kanoniczny układ:** Dagre LR liczony raz na krawędziach przyczynowych z wyrównaną prawą kolumną wyników — zero skakania przy rozwijaniu/zwijaniu; `fitView` uwzględnia szerokość otwartej szuflady.
+  - **Kontrakt `data.js`:** dodano jawne opcjonalne pola `role: "driver" | "outcome"` i `kind: "causal" | "feedback"` (odporność na pętle zwrotne i wiele źródeł przy 25–40 węzłach).
+
+## 2026-12-13 — Przejście z Cytoscape.js na SVG (D3.js + Dagre) w stylu konstelacji mikrokropek
+- **Powód:** Cytoscape.js (`<canvas>`) słabo obsługuje miękkie rozmycie (`blur`), 3-warstwową przezroczystość kropek i płynne odkrywanie ścieżek; przy 25–40 węzłach prostokątne kafelki szybko robią się ciężkie wizualnie.
+- **Rozwiązanie:** Przebudowano `03_skrypty/index.html` na SVG (D3.js + Dagre z CDN): każdy węzeł to 3 koncentryczne koła (rozmyte halo + półprzezroczysty pierścień + ostry rdzeń), na start widać spokojną konstelację mikrokropek, a klikanie otwiera kolejne ścieżki (w tym pętle/sprzężenia zwrotne jako przerywane łuki), pokazuje etykiety 3–5 słów oraz otwiera panel boczny dla węzłów i klikniętych strzałek. Dodano klikalną legendę domen.
+- **Do posprzątania ręcznie:** plik `mapa.canvas` nadal leży w katalogu (brak uprawnień usuwania z piaskownicy).
+
+## 2026-12-13 — Przejście z Obsidian Canvas na interaktywny `index.html` + `data.js`
+- **Powód (audyt 3 agentów: Redaktor FT, InfoViz, TRIZ):** Obsidian Canvas nie obsługuje tooltipów *hover* ani paneli bocznych, wymusza ręczne `x/y` i nie nadaje się do publikacji; dublowanie z Mermaidem w `MAPA.md` tworzyło podwójną pracę.
+- **Rozwiązanie:** Jeden lekki plik `03_skrypty/index.html` (Cytoscape.js + `dagre`, auto-układ LR, tryb ciemny/jasny, hover na strzałkach i węzłach, panel boczny po kliknięciu) zasilany wyłącznie z `03_skrypty/data.js`. Twarde limity: 3–5 słów na węzeł, 2–3 słowa na strzałkę.
+- **Wyrzucono:** `mapa.canvas` i zdublowany Mermaid w `MAPA.md`.
+
 ## 2026-12-13 — Zmiana struktury współpracy na wzrost organiczny
 - **Powód:** Pierwszy szkic stworzył od razu 12 plików (w tym 6 pustych wydmuszek i 4 przedwczesne scenariusze), co wprowadziło szum i rozjazd między `.md` a `.canvas`.
-- **Zmiana:** Wpisano 5 reguł wzrostu organicznego do `AGENTS.md`: zakaz tworzenia pustych plików na zapas, pętla „najpierw rozmowa → potem zapis”, rozdzielenie ról (`mapa.canvas` = graf, `MAPA.md` = spis i postęp), brak przedwczesnych scenariuszy.
-- **Korekta podziału sił:** Rozbito dawny „worek” `klimat + łańcuchy + polityka`: **Polityka wewnętrzna** została osobną siłą, a **Klimat** dołączono do **Energii i surowców**.
-
-## 2026-12-13 — Architektura projektu po sesji `/grill-me`
-- **Zakres:** Czysta makroekonomia i geopolityka globalna (2026–2031), bez zawężania do jednej branży.
-- **Git + Obsidian:** Pliki `.md` i `mapa.canvas` trzymane w katalogu głównym projektu, z dopisanym `!/*.canvas` w `.gitignore` (katalog `.obsidian/` zostaje poza gitem).
+- **Zmiana:** Pętla „najpierw rozmowa → potem zapis”, zakaz tworzenia pustych plików na zapas, brak przedwczesnych scenariuszy.

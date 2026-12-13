@@ -5,26 +5,29 @@ Typ: kod
 Types: arch | film | kod. Folders and naming follow the global AGENTS.md, section Projects.
 
 ## Purpose
-Organicznie rosnąca mapa przyczynowo-skutkowa makroekonomii i geopolityki globalnej na horyzoncie 5 lat (2026–2031). Służy do wspólnej nauki i wypracowania scenariuszy krok po kroku, bez narzucania gotowych wniosków przed analizą.
+Interaktywna, publikowalna mapa przyczynowo-skutkowa makroekonomii i geopolityki (2026–2031). Oddziela rozmowę i naukę w czacie od ultra-czystej syntezy w przeglądarce (`03_skrypty/index.html` + `03_skrypty/data.js`).
 
 ## Map
-- `MAPA.md` — krótki spis stanu wiedzy, otwartych pytań i lista opracowanych węzłów (bez dublowania grafu).
-- `mapa.canvas` — jedyny graf połączeń w Obsidianie (węzły, krótkie hasła, strzałki).
-- Pliki węzłów (np. `01_demografia.md`) — powstają **dopiero po wspólnym omówieniu danego tematu**.
+- `03_skrypty/index.html` — interaktywny widok grafu (SVG: D3.js + `dagre`, estetyka e-ink, Znakowany Warunkowy Graf Przyczynowy z 4 glifami, końcówkami T-bar `┤`, 3 planami kontrastu i kartami skutków).
+- `03_skrypty/data.js` — **jedyne źródło prawdy** dla mapy (`role`: `fact | mechanism | gate | outcome`; `kind`: `drives | blocks | branch | feedback`).
+- `03_skrypty/validate.js` — automatyczny walidator 7 niezmienników logicznych (obowiązkowy po każdej zmianie `data.js`).
+- `MAPA.md` — krótka kolejka tematów do omówienia i bieżący status (bez dublowania grafu).
+- Opcjonalne notatki `.md` (np. `01_technologia_i_ai.md`) — wyłącznie głębokie zaplecze badawcze, niewidoczne dla odbiorcy końcowego mapy.
 
 ## Run and test
-- Run: Otwórz `C:\Projekty\mapa-makro-2031` jako skarbiec (Vault) w Obsidianie i zacznij od `MAPA.md` oraz `mapa.canvas`.
-- Test: `audyt` (w PowerShell) — projekt ma przechodzić bez błędów struktury.
+- Run: Otwórz dwuklikiem `C:\Projekty\mapa-makro-2031\03_skrypty\index.html` w przeglądarce.
+- Test: `node C:\Projekty\mapa-makro-2031\03_skrypty\validate.js` (obowiązkowe po każdej edycji `data.js`) + `audyt` + wizualne sprawdzenie w przeglądarce.
 
 ## Do not touch
 - `00_wejscie` — oryginalne raporty i źródła (nie edytować).
 
-## Project-specific rules (wzrost organiczny)
-1. **Zakaz pustych plików „na zapas” (Just-in-Time):** nie wolno tworzyć pliku węzła `.md` przed omówieniem go w rozmowie. Nowy plik powstaje dopiero wtedy, gdy realna wiedza nie mieści się już w 2 zdaniach na mapie.
-2. **Pętla 3 kroków na każdy temat:** (1) Nauka i dyskusja w czacie (mechanizm + źródła + kontrargument) → (2) Wspólna decyzja, co wchodzi na mapę i jakie strzałki się zmieniają → (3) Zapis gotowego węzła i aktualizacja `mapa.canvas` + `MAPA.md`.
-3. **Scenariusze wynikają z analizy:** zakaz wpisywania gotowych scenariuszy przed przerobieniem kluczowych sił. Osie rozwidlenia i scenariusze dopisujemy dopiero wtedy, gdy same wynikną z materiału.
-4. **Zero duplikowania:** `mapa.canvas` trzyma graf i strzałki; `MAPA.md` trzyma tylko krótki spis, postęp i otwarte pytania.
-5. **Warstwa „na 30 sekund” w każdym pliku węzła:** każdy plik węzła zaczyna się od 3 zdań podsumowania i 1 zdania „jak to rusza resztę mapy”; dopiero niżej idzie głębokie opracowanie (tło historyczne, tabele z datą i źródłem, `[FAKT]` vs `[ZAŁOŻENIE]`, kontrargumenty).
-6. **Zasady czytelności `mapa.canvas`:** karty tekstowe (`type: "text"`) z klikalnym linkiem `[[plik|Tytuł]]` (gdy plik już istnieje), max 3 krótkie punkty; kolumny w ramkach (`type: "group"`), odstęp między kolumnami min. 200 px, zero krzyżujących się strzałek.
-7. **Git:** pliki `.canvas` w katalogu głównym są śledzone przez git (wyjątek `!/*.canvas` w `.gitignore`).
-8. **Styl logiczno-wynikowy (budowanie mapy mentalnej):** każda teza, gałąź i odwołanie do scenariusza musi mieć pełną, jawną przesłankę w formie zdania wynikowego: *„Przyjmując, że [pełny warunek / wariant] → wtedy [konsekwencja 1] → co prowadzi do [konsekwencja 2]”*. Nigdy nie odwoływać się skrótowo (np. „wariant 2”) bez przypomnienia jego treści.
+## Project-specific rules (redakcja i wzrost organiczny)
+1. **Jedno źródło prawdy (`03_skrypty/data.js`):** nie używamy Obsidian Canvas ani zdublowanego Mermaida w `MAPA.md`. AI po każdej turze dopisuje wyłącznie rekordy semantyczne do `data.js` (zero ręcznych współrzędnych `x/y`).
+2. **Pętla 3 kroków na każdą turę:** (1) Rozmowa, nauka i weryfikacja faktów w czacie → (2) Wspólna decyzja, jakie nowe węzły/relacje dodać → (3) Atomowa aktualizacja `03_skrypty/data.js` i `MAPA.md`.
+3. **Twarde limity czytelności (styl FT Visual Journalism):**
+   - Etykieta węzła (`label`): **max 3–5 słów**, bez kodów typu `2B-2` i bez nawiasów.
+   - Etykieta strzałki (`edge.label`): **max 2–3 słowa**.
+   - Tooltip po najechaniu (`hover` / `edge.logic`): **1 zdanie** (na strzałce w formie wynikowej: *„Przyjmując, że [warunek] → [skutek]”*).
+   - Pełne uzasadnienie, liczby, kontrargument i klikalne źródła: wyłącznie w panelu bocznym po kliknięciu (`details`, `metrics`, `counterargument`, `sources`).
+4. **Zakaz pustych plików i przedwczesnych scenariuszy:** nowe węzły dopisujemy dopiero wtedy, gdy wynikną ze wspólnej analizy.
+5. **Weryfikacja źródeł:** każda twarda liczba w `metrics` musi pochodzić ze sprawdzonego źródła (z linkiem w `sources`) albo być jawnie oznaczona jako szacunek / do sprawdzenia.

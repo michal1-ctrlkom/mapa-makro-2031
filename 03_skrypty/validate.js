@@ -1,0 +1,210 @@
+// NARZEDZIE: mapa_makro_walidator
+// PROGRAM:   Node.js (CLI)
+// CO ROBI:   Sprawdza 7 twardych niezmiennikow logicznych grafu przyczynowo-skutkowego w data.js
+// URUCHOM:   node C:\Projekty\mapa-makro-2031\03_skrypty\validate.js
+// ZALEZY:    data.js
+// REJESTR:   C:\Projekty\mapa-makro-2031\AGENTS.md
+
+const fs = require("fs");
+const path = require("path");
+
+const dataPath = path.join(__dirname, "data.js");
+const src = fs.readFileSync(dataPath, "utf8");
+const win = {};
+new Function("window", src)(win);
+
+const graph = win.MAP_DATA;
+if (!graph || !Array.isArray(graph.nodes) || !Array.isArray(graph.edges)) {
+  console.error("FAIL: Brak poprawnego window.MAP_DATA w data.js");
+  process.exit(1);
+}
+
+const errors = [];
+const warnings = [];
+const nodeById = new Map(graph.nodes.map((n) => [n.id, n]));
+const validRoles = new Set(["fact", "mechanism", "gate", "outcome"]);
+const validKinds = new Set(["drives", "blocks", "branch", "feedback"]);
+
+// 0. Schema & duplicates
+const edgeKeys = new Set();
+for (const n of graph.nodes) {
+  if (!validRoles.has(n.role)) errors.push(`Niepoprawna rola w wezle '${n.id}': '${n.role}' (dozwolone: fact, mechanism, gate, outcome)`);
+  if (!n.label || !n.label.trim()) errors.push(`Brak etykiety w wezle '${n.id}'`);
+  const words = (n.label || "").trim().split(/\s+/).length;
+  if (words > 6) warnings.push(`Dluga etykieta (${words} slow) w '${n.id}': "${n.label}"`);
+}
+for (const e of graph.edges) {
+  if (!nodeById.has(e.source) || !nodeById.has(e.target)) {
+    errors.push(`Zerwana krawedz: ${e.source} -> ${e.target}`);
+    continue;
+  }
+  if (!validKinds.has(e.kind)) errors.push(`Niepoprawny typ krawedzi '${e.kind}' (${e.source} -> ${e.target})`);
+  const key = `${e.source}|${e.target}|${e.kind}`;
+  if (edgeKeys.has(key)) errors.push(`Duplikat krawedzi: ${key}`);
+  edgeKeys.add(key);
+}
+
+const dagOut = new Map(graph.nodes.map((n) => [n.id, []]));
+const dagIn = new Map(graph.nodes.map((n) => [n.id, []]));
+const fbEdges = [];
+for (const e of graph.edges) {
+  if (!nodeById.has(e.source) || !nodeById.has(e.target)) continue;
+  if (e.kind === "feedback") fbEdges.push(e);
+  else {
+    dagOut.get(e.source).push(e);
+    dagIn.get(e.target).push(e);
+  }
+}
+
+function reachForward(startId, allowedKinds) {
+  const vis = new Set([startId]), q = [startId];
+  while (q.length) {
+    const c = q.shift();
+    for (const e of dagOut.get(c)) {
+      if (allowedKinds && !allowedKinds.has(e.kind)) continue;
+      if (!vis.has(e.target)) { vis.add(e.target); q.push(e.target); }
+    }
+  }
+  return vis;
+}
+
+// Invariant 1: DAG Acyclicity (Kahn's algorithm on non-feedback edges)
+const inDeg = new Map(graph.nodes.map((n) => [n.id, dagIn.get(n.id).length]));
+const kahnQ = graph.nodes.filter((n) => inDeg.get(n.id) === 0).map((n) => n.id);
+let sorted = 0;
+while (kahnQ.length) {
+  const c = kahnQ.shift();
+  sorted += 1;
+  for (const e of dagOut.get(c)) {
+    inDeg.set(e.target, inDeg.get(e.target) - 1);
+    if (inDeg.get(e.target) === 0) kahnQ.push(e.target);
+  }
+}
+if (sorted !== graph.nodes.length) {
+  errors.push(`Niezmiennik 1 (DAG): wykryto cykl w krawedziach nie-petlowych (${sorted}/${graph.nodes.length}). Oznacz petle jako kind: "feedback".`);
+}
+
+// Invariant 2: Feedback edges must close a real DAG cycle & have polarity
+for (const e of fbEdges) {
+  if (e.polarity !== 1 && e.polarity !== -1) {
+    errors.push(`Niezmiennik 2 (Petla): ${e.source} -> ${e.target} musi miec polarity: 1 lub -1.`);
+  }
+  if (!reachForward(e.target, null).has(e.source)) {
+    errors.push(`Niezmiennik 2 (Petla): ${e.source} -> ${e.target} nie domyka realnego cyklu w DAG.`);
+  }
+}
+
+// Invariant 3: Gate integrity
+for (const n of graph.nodes) {
+  const outs = dagOut.get(n.id);
+  if (n.role === "gate") {
+    const branches = outs.filter((e) => e.kind === "branch");
+    if (branches.length < 2) errors.push(`Niezmiennik 3 (Bramka): '${n.id}' musi miec >=2 wyjscia 'branch' (ma ${branches.length}).`);
+    for (const b of branches) {
+      if (!b.condition || !b.condition.trim()) errors.push(`Niezmiennik 3 (Bramka): galaz ${b.source} -> ${b.target} nie ma pola 'condition'.`);
+    }
+    if (outs.some((e) => e.kind !== "branch")) errors.push(`Niezmiennik 3 (Bramka): '${n.id}' moze wypuszczac tylko krawedzie 'branch'.`);
+  } else if (outs.some((e) => e.kind === "branch")) {
+    errors.push(`Niezmiennik 3 (Bramka): wezel '${n.id}' (${n.role}) nie jest bramka i nie moze emitowac 'branch'.`);
+  }
+}
+
+// Invariant 4: Role degrees & bucket-fork detector
+const outcomes = graph.nodes.filter((n) => n.role === "outcome");
+for (const n of graph.nodes) {
+  const ins = dagIn.get(n.id);
+  const outs = dagOut.get(n.id);
+  if (n.role === "fact" && ins.length > 0) errors.push(`Niezmiennik 4 (Rola): fact '${n.id}' nie moze miec krawedzi wchodzacych DAG.`);
+  if (n.role === "outcome" && outs.length > 0) errors.push(`Niezmiennik 4 (Rola): outcome '${n.id}' nie moze miec krawedzi wychodzacych DAG.`);
+  if (ins.length === 0 && outs.length === 0) errors.push(`Niezmiennik 4 (Osierocony): '${n.id}' nie ma zadnych polaczen.`);
+  if (ins.length > 4) warnings.push(`Uwaga (gestosc): '${n.id}' ma ${ins.length} wejsc — sprawdz, czy nie robi sie wezlem-workiem.`);
+
+  if (n.role === "mechanism") {
+    const hasBlocks = ins.some((e) => e.kind === "blocks");
+    const reached = outcomes.filter((o) => reachForward(n.id, new Set(["drives"])).has(o.id));
+    if (hasBlocks && reached.length >= 2) {
+      errors.push(`Niezmiennik 4 (Wezel-worek): '${n.id}' przyjmuje 'blocks' i napedza >=2 wyniki (${reached.map((o) => o.id).join(", ")}). Rozbij go lub wstaw 'gate'.`);
+    }
+  }
+}
+
+// Outcome view (support cone + 1-hop inhibitors + active feedback loops)
+const supportKinds = new Set(["drives", "branch"]);
+function getOutcomeView(outcomeId) {
+  const supportNodes = new Set([outcomeId]);
+  const supportEdges = [];
+  const q = [outcomeId];
+  while (q.length) {
+    const cur = q.shift();
+    for (const e of dagIn.get(cur)) {
+      if (!supportKinds.has(e.kind)) continue;
+      supportEdges.push(e);
+      if (!supportNodes.has(e.source)) {
+        supportNodes.add(e.source);
+        q.push(e.source);
+      }
+    }
+  }
+  const inhibitorEdges = [];
+  const inhibitorSources = new Set();
+  for (const id of supportNodes) {
+    for (const e of dagIn.get(id)) {
+      if (e.kind === "blocks") {
+        inhibitorEdges.push(e);
+        inhibitorSources.add(e.source);
+      }
+    }
+  }
+  const activeLoops = fbEdges.filter((e) => supportNodes.has(e.source) && supportNodes.has(e.target));
+  return { supportNodes, supportEdges, inhibitorEdges, inhibitorSources, activeLoops };
+}
+
+// Invariants 5, 6, 7 per outcome
+for (const o of outcomes) {
+  const v = getOutcomeView(o.id);
+  const facts = [...v.supportNodes].filter((id) => nodeById.get(id).role === "fact");
+  if (facts.length === 0) {
+    errors.push(`Niezmiennik 5 (Osiagalnosc): wynik '${o.id}' nie ma czystej sciezki (+1) od zadnego 'fact'.`);
+  }
+
+  // Invariant 6: XOR-gate consistency
+  const gateBranches = new Map();
+  for (const e of v.supportEdges) {
+    if (e.kind === "branch") {
+      const list = gateBranches.get(e.source) || [];
+      list.push(e.target);
+      gateBranches.set(e.source, list);
+    }
+  }
+  for (const [gid, targets] of gateBranches.entries()) {
+    if (targets.length >= 2) {
+      errors.push(`Niezmiennik 6 (Sprzecznosc XOR): wynik '${o.id}' aktywuje >=2 sprzeczne galezie bramki '${gid}' (${targets.join(", ")}).`);
+    }
+  }
+
+  // Invariant 7: No self-contradiction
+  for (const inhSrc of v.inhibitorSources) {
+    if (v.supportNodes.has(inhSrc)) {
+      errors.push(`Niezmiennik 7 (Autosprzecznosc): '${inhSrc}' jednoczesnie NAPEDZA i HAMUJE wynik '${o.id}'.`);
+    }
+  }
+}
+
+console.log(`Walidacja data.js: ${graph.nodes.length} wezlow, ${graph.edges.length} relacji (${fbEdges.length} petli)`);
+if (warnings.length) {
+  console.log("Ostrzezenia:");
+  warnings.forEach((w) => console.log("  - " + w));
+}
+if (errors.length) {
+  console.error("BLEDY LOGICZNE:");
+  errors.forEach((er) => console.error("  x " + er));
+  process.exit(1);
+}
+
+for (const o of outcomes) {
+  const v = getOutcomeView(o.id);
+  const inh = v.inhibitorEdges.map((e) => `${e.source} ┤ ${e.target}`).join(", ") || "brak";
+  const lp = v.activeLoops.map((e) => `${e.source} ↺${e.polarity > 0 ? "+" : "-"} ${e.target}`).join(", ") || "brak";
+  console.log(`  OK [${o.id}] -> napedza: ${v.supportNodes.size} wezlow | hamuje: ${inh} | petle: ${lp}`);
+}
+console.log("WSZYSTKIE 7 NIEZMIENNIKOW PRZESZLY POMYSLNIE.");
