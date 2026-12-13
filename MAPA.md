@@ -6,8 +6,9 @@
 ## Gdzie jesteśmy teraz
 - **Przerobione (na grafie — Znakowany Warunkowy Graf Przyczynowy):** 8 faktów (`Boom CapEx GPU`, `Bariera sieci`, `Pułapka odsetek USA i Japonia`, `Blokada EUV (ASML)`, `Starzenie i klincz emerytalny USA`, `Drogi prąd i przeregulowanie UE`, `Monopol TSMC i wojny celne`, `Deficyt miedzi i monopol Chin (REE)`), 8 jednokierunkowych mechanizmów, 3 bramki warunkowe, 4 scenariusze z kartami skutków i horyzontem (`~2029`–`~2031`) oraz pętla `↺+` → **23 węzły, 36 relacji** w `03_skrypty/data.js`, zwalidowane `03_skrypty/validate.js` (7/7 niezmienników OK).
 - **📍 Następne punkty (domknięcie wersji 1.0):**
-  1. **Uzupełnienie brakujących źródeł** w węzłach z pustym `sources: []` i przegląd jakości publikacyjnej
-  2. **Commit + push** wersji 1.0 do Gita (i opcjonalna publikacja na GitHub Pages / Netlify)
+  1. **Wdrożenie P0 z audytu** (`audyt_2026-12-13.md`: płaska dekada, poprawka gałęzi Tajwanu, bramka reakcji Fed + korekty faktów), potem decyzja o P1
+  2. **Uzupełnienie brakujących źródeł** w węzłach z pustym `sources: []` i przegląd jakości publikacyjnej
+  3. **Commit + push** wersji 1.0 do Gita (i opcjonalna publikacja na GitHub Pages / Netlify)
 
 ## Kolejka pozostałych tematów (otwieramy dopiero, gdy wynikną z grafu)
 - **Polityka wewnętrzna** *(granice możliwych reform w USA i UE)*
