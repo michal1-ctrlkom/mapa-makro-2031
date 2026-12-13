@@ -89,7 +89,7 @@ window.MAP_DATA = {
         "NERC (2024): czas oczekiwania na duży transformator 80–210 tyg. (średnio ~120 tyg.); kolejki przyłączeniowe 4–7 lat (szacunek)",
         "Asymetria: Chiny mają ~60% światowych mocy produkcji transformatorów (szacunek przypisywany IEA, podawany przez źródła chińskie — do potwierdzenia) i sieci UHV"
       ],
-      details: "Zegar krzemu (nowa generacja GPU co 1–2 lata) zderza się z zegarem miedzi i stali. Megaklastry treningowe uciekają na tani gaz (Teksas, Zatoka Perska — co dodatkowo konkuruje o amerykański LNG z Europą), ale w gęstych hubach USA i UE (gdzie kluczowa jest suwerenność danych i przepisy) przesył i transformatory stanowią twarde wąskie gardło.",
+      details: "Zegar krzemu (nowa generacja GPU co 1–2 lata) zderza się z zegarem miedzi i stali. Megaklastry treningowe uciekają na tani gaz (Teksas, Zatoka Perska — co dodatkowo konkuruje o amerykański LNG z Europą), ale w gęstych hubach USA i UE (gdzie kluczowa jest suwerenność danych i przepisy) przesył i transformatory stanowią twarde wąskie gardło. Niedobór mocy działa dwojako: chroni marże tych, którzy już mają przyłącza (stąd strzałka do spowolnienia), a podnosi koszty nowych projektów (stąd strzałka do luki ROI) — który efekt przeważy, zależy od tego, kto zdążył się podłączyć.",
       counterargument: "Sieci, transformatory i elektrownie pracują 30–50 lat; ekspansja wydajnych ASIC/TPU, optymalizacja modeli oraz szybkie OZE z magazynami bateryjnymi (BESS) i kapitał Zatoki (ZEA/Arabia Saudyjska) częściowo omijają kolejkę sieciową.",
       sources: [
         { label: "IEA – Energy and AI", url: "https://www.iea.org/reports/energy-and-ai" },
@@ -421,7 +421,7 @@ window.MAP_DATA = {
       label: "Czy USA utrzymają kontrolę chipów?",
       domain: "geopolityka",
       role: "gate",
-      hover: "Czy sankcje EUV i kontrola eksportu spowolnią Chiny w modelach frontier 2027–2029, czy chińskie open-weight i obejścia (H200/prototyp EUV) zniwelują mur?",
+      hover: "Pierwsza fala tanich modeli open-weight już zaszła (2025–26), więc pytanie dotyczy kolejnej generacji: czy kontrola eksportu USA utrzyma przewagę sprzętową w 2027–2029, czy obejścia (H200, prototyp EUV) ją zniwelują?",
       metrics: [
         "Rozstrzygnięcie 2026–2029: twarda polityka kontroli USA vs nieszczelność (H200) i komodytyzacja modeli frontier"
       ],
@@ -451,11 +451,11 @@ window.MAP_DATA = {
       label: "Recesja czy ratunek Fed?",
       domain: "dlug",
       role: "gate",
-      hover: "W razie krachu CapEx i kredytu: czy Fed wybierze obronę dolara (twarda recesja jak w 2000 r.), czy ratunek rynku (QE / YCC i inflacja)?",
+      hover: "Pod presją krachu, kosztu długu, sztywnego budżetu lub szoku podażowego: czy Fed wybierze obronę dolara (twarda recesja jak w 2000 r.), czy ratunek rynku i państwa (QE / YCC i inflacja)?",
       metrics: [
         "Dylemat mandatu Fed: wysoka inflacja i niezależność banku centralnego vs presja polityczna i ryzyko kryzysu długu"
       ],
-      details: "Krach na giełdzie sam w sobie nie wymusza automatycznie dodruku (w 2000 r. Fed pozwolił na oczyszczenie). Decyzja zależy od tego, czy krach przerodzi się w kryzys płynności obligacji skarbowych i masowe bezrobocie.",
+      details: "Ani krach, ani wysoki dług nie wymuszają automatycznie dodruku (w 2000 r. Fed pozwolił na oczyszczenie). Wszystkie presje — krach CapEx, koszt obsługi długu, sztywne wydatki emerytalne i ewentualny szok tajwański — trafiają do tej samej decyzji, a jej wynik zależy od inflacji, niezależności Fed i tego, czy rynek obligacji skarbowych traci płynność.",
       counterargument: "W praktyce często występuje sekwencja: najpierw krótki szok deflacyjny (silny USD), a po kilku miesiącach zwrot Fed w stronę łagodzenia.",
       sources: [
         { label: "Bank for International Settlements (BIS)", url: "https://www.bis.org/" }
@@ -528,7 +528,7 @@ window.MAP_DATA = {
         "Realna skala do 2031: nawet +0,5 pp produktywności/rok nie spłaci >40 bln USD, ale może zatrzymać wzrost relacji dług/PKB"
       ],
       details: "Optymistyczny scenariusz: szeroka adopcja AI w firmach i administracji podnosi realny wzrost PKB wystarczająco szybko, by ustabilizować finanse publiczne USA bez kryzysu zadłużenia.",
-      counterargument: "Na drodze stoi aż 6 hamulców: korek w sieciach, protesty NIMBY, odsetki 1,05–1,10 bln USD, demografia, ryzyko Tajwanu oraz paradoks podatkowy (spadek PIT przy zwolnieniach biurowych).",
+      counterargument: "Na drodze stoi 5 hamulców: korek w sieciach, odsetki 1,05–1,10 bln USD, demografia, ryzyko Tajwanu oraz kurczenie bazy podatku od płac przy zwolnieniach biurowych.",
       sources: [
         { label: "IMF – Artificial Intelligence & Growth", url: "https://www.imf.org/en/Topics/Artificial-Intelligence" },
         { label: "Congressional Budget Office (CBO)", url: "https://www.cbo.gov/" }
@@ -866,17 +866,17 @@ window.MAP_DATA = {
     },
     {
       source: "pulapka_dlugu",
-      target: "dodruk_usd",
+      target: "gate_fed",
       kind: "drives",
-      label: "odpływ kupców długu",
-      logic: "Przy odsetkach ~1,05–1,10 bln USD i słabnącym popycie zagranicznym Fed staje pod presją stabilizacji rynku obligacji skupem."
+      label: "presja kosztu długu",
+      logic: "Przy odsetkach ~1,05–1,10 bln USD i słabnącym popycie zagranicznym rośnie presja na Fed, by ratować rynek obligacji skupem zamiast dopuścić do recesji."
     },
     {
       source: "demografia_klincz",
-      target: "dodruk_usd",
+      target: "gate_fed",
       kind: "drives",
       label: "sztywny budżet",
-      logic: "Brak przestrzeni do cięć w budżecie USA i polityczny klincz wyborczy faworyzują cichy podatek inflacyjny."
+      logic: "Brak przestrzeni do cięć w budżecie USA i klincz wyborczy zwiększają polityczną presję na Fed, by wybrał cichy podatek inflacyjny zamiast recesji."
     },
     {
       source: "blokada_asml",
@@ -936,10 +936,10 @@ window.MAP_DATA = {
     },
     {
       source: "szok_chipow",
-      target: "dodruk_usd",
+      target: "gate_fed",
       kind: "drives",
       label: "inflacja i zbrojenia",
-      logic: "Kryzys podażowy elektroniki oraz gwałtowny wzrost wydatków obronnych USA wymuszają finansowanie długiem i dodrukiem."
+      logic: "Szok podażowy elektroniki i finansowane długiem zbrojenia stawiają Fed przed wyborem: walka z inflacją (recesja) albo finansowanie państwa (dodruk)."
     },
     {
       source: "szok_chipow",
@@ -1044,13 +1044,6 @@ window.MAP_DATA = {
       kind: "blocks",
       label: "korek w prądzie",
       logic: "Brak transformatorów i przyłączy (4–7 lat) bezpośrednio utrudnia szybkie skalowanie AI w firmach."
-    },
-    {
-      source: "protesty_nimby",
-      target: "skok_produktywnosci",
-      kind: "blocks",
-      label: "blokady lokalne",
-      logic: "Lokalne protesty opóźniają budowę hal i sieci, hamując szybki zwrot z inwestycji."
     },
     {
       source: "pulapka_dlugu",

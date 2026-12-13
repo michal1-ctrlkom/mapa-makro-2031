@@ -2,6 +2,10 @@
 
 Najnowsze na górze.
 
+## 2026-12-13 — Etap 2 planu napraw: bramka Fed zbiera wszystkie presje
+- **Powód:** `dodruk_usd` miał 3 bezpośrednie napędy (`pulapka_dlugu`, `demografia_klincz`, `szok_chipow`) omijające `gate_fed`, więc bramka nie rozstrzygała, a graf przesądzał dodruk (raport spójności, 3a).
+- **Rozwiązanie:** 3 napędy przepięte na `→ gate_fed` (presja na decyzję, nie jej wynik); opis bramki obejmuje wszystkie presje. Usunięta zdublowana krawędź `protesty_nimby ┤ skok_produktywnosci`. Doprecyzowane `gate_chiny` (kolejna generacja 2027–2029) i rozwidlenie w `bariera_energii`. `polarity` = znak całej pętli (opis w `AGENTS.md`, w panelu „pętla wzmacniająca / równoważąca”). `validate.js` ostrzega, gdy napęd omija bramkę wyniku. Efekt: recesja i dodruk mają po 18 węzłów w stożku przyczyn i oba zależą od tej samej decyzji Fed.
+
 ## 2026-12-13 — Etap 0 i 1 planu napraw: poprawione fakty, `signals` zamiast `prob`, rodziny scenariuszy
 - **Powód:** `raport_spojnosci_2026-12-13.md` — fałszywe „prawdopodobieństwo” (suma 193% dla wykluczających się scenariuszy USA), ~10 błędów faktów, sygnały skrzywione ku status quo.
 - **Rozwiązanie:**

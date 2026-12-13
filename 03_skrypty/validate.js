@@ -140,6 +140,16 @@ for (const o of outcomes) {
   }
 }
 
+// Gate bypass: an outcome decided by a gate (has 'branch' input) should not also get direct 'drives' (raport spojnosci 3a)
+for (const o of outcomes) {
+  const ins = dagIn.get(o.id);
+  if (ins.some((e) => e.kind === "branch")) {
+    for (const e of ins.filter((x) => x.kind === "drives")) {
+      warnings.push(`Omija bramke: '${e.source}' napedza '${o.id}' bezposrednio, a ten wynik rozstrzyga bramka — podepnij presje do bramki.`);
+    }
+  }
+}
+
 // Outcome view (support cone + 1-hop inhibitors + active feedback loops)
 const supportKinds = new Set(["drives", "branch"]);
 function getOutcomeView(outcomeId) {

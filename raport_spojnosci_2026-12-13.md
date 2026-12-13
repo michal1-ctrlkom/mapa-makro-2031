@@ -3,7 +3,7 @@
 > **Zakres:** cały projekt — `03_skrypty/data.js` (30 węzłów, 52 relacje, 5 pętli), `validate.js`, `index.html` (warstwa „prawdopodobieństwa” i Trending News), pomiar `02_robocze/pomiar_tygodnia/2026-12-13/`, dokumenty `.md`.
 > **Metoda:** (1) kontrola wewnętrzna skryptem (arytmetyka, powtarzające się liczby, reguły z `AGENTS.md`), (2) weryfikacja kluczowych liczb w źródłach (wyszukiwanie 2026-12-13), (3) przegląd logiki krawędzi i sygnałów, (4) `node validate.js` → 7/7 OK, 4 ostrzeżenia o gęstości.
 > **Granice:** nie sprawdzałem wszystkich ~60 metryk; poniżej wyraźnie rozdzielam: ✅ potwierdzone źródłem, ❌ błąd, ⚠️ niezweryfikowane / do sprawdzenia.
-> **Status (2026-12-13):** Etap 0 i 1 wdrożone na gałęzi `naprawy/etap-0-1` (0.3 i 0.4 częściowo — patrz uwagi przy punktach). Etapy 2–5 czekają.
+> **Status (2026-12-13):** Etap 0 i 1 opublikowane na `main`; Etap 2 wdrożony na gałęzi `naprawy/etap-2`. Etapy 3–5 czekają.
 
 ---
 
@@ -137,15 +137,15 @@ Mierzy uwagę (wyświetlenia Wikipedii), nie wagę przyczynową — to uczciwe, 
 - [x] 1.4 Kalshi „recesja 2027” jako osobna kotwica rynkowa na karcie recesji („rynek: 28%”), nie jako 1/5 punktów.
 
 ### Etap 2 — Logika grafu (małe przepięcia, ta sama rama)
-- [ ] 2.1 Przepiąć `pulapka_dlugu`, `demografia_klincz`, `szok_chipow` z `→ dodruk_usd` na `→ gate_fed` (3a).
-- [ ] 2.2 Usunąć albo przepisać `protesty_nimby ┤ skok_produktywnosci`.
-- [ ] 2.3 Doprecyzować `gate_chiny` (kolejna generacja 2027–2029) i opis rozwidlenia w `bariera_energii`.
-- [ ] 2.4 Zdefiniować `polarity` w `AGENTS.md` (proponuję: znak całej pętli).
+- [x] 2.1 Przepiąć `pulapka_dlugu`, `demografia_klincz`, `szok_chipow` z `→ dodruk_usd` na `→ gate_fed` (3a).
+- [x] 2.2 Usunąć albo przepisać `protesty_nimby ┤ skok_produktywnosci`. *Usunięta (dubel `protesty_nimby → luka_roi`).*
+- [x] 2.3 Doprecyzować `gate_chiny` (kolejna generacja 2027–2029) i opis rozwidlenia w `bariera_energii`.
+- [x] 2.4 Zdefiniować `polarity` w `AGENTS.md` (proponuję: znak całej pętli). *Wszystkie 5 pętli jest zgodnych z tą definicją; panel boczny pisze „pętla wzmacniająca / równoważąca”.*
 
 ### Etap 3 — Walidator jako strażnik jakości (`validate.js`, tylko ostrzeżenia)
 - [ ] 3.1 Ostrzeżenie: etykieta węzła z nawiasem lub >5 słów; krawędź >3 słów.
 - [ ] 3.2 Ostrzeżenie: źródło będące stroną główną; metryka z liczbą bez źródła i bez „(szacunek)”.
-- [ ] 3.3 Błąd: wynik bez `family`; ostrzeżenie: wynik ma bezpośredni napęd, który omija bramkę tej samej rodziny.
+- [x] 3.3 Błąd: wynik bez `family`; ostrzeżenie: wynik ma bezpośredni napęd, który omija bramkę tej samej rodziny. *Zrobione przy Etapach 1–2. Ostrzeżenie zostaje dla `spowolnienie` (`bariera_energii`, `lobbing_agi` → bez bramki) — do decyzji, czy to niezależne drogi (LUB), czy potrzebna bramka tempa.*
 - [ ] 3.4 (później) audyt P2-1: niezmiennik 6 dopuszczający wynik odporny na bramkę.
 
 ### Etap 4 — Dziennik prognoz (droga C; najpierw prototyp w `.md`, bez kodu)

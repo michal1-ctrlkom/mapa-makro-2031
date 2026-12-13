@@ -10,6 +10,8 @@ Interaktywna, publikowalna mapa przyczynowo-skutkowa makroekonomii i geopolityki
 ## Map
 - `03_skrypty/index.html` — interaktywny widok grafu (SVG: D3.js + `dagre`, estetyka e-ink, Znakowany Warunkowy Graf Przyczynowy z 4 glifami, końcówkami T-bar `┤`, 3 planami kontrastu i kartami skutków).
 - `03_skrypty/data.js` — **jedyne źródło prawdy** dla mapy (`role`: `fact | mechanism | gate | outcome`; `kind`: `drives | blocks | branch | feedback`). Każdy wynik (`outcome`) ma `family` (`usa_ai` = scenariusze wykluczające się, `ue`, `tempo` = osie równoległe) i `signals` (`{ lit, of, date, items, market? }` = ile sygnałów zapala się w bieżących danych; **nigdy nie nazywamy tego prawdopodobieństwem**). Sygnały liczy `02_robocze/pomiar_tygodnia/<data>/scenariusze_sygnaly.py` → `surowe/sygnaly_mapa.json`.
+- **Znak pętli (`polarity` przy `kind: "feedback"`)** to znak **całej pętli**, nie pojedynczej krawędzi: `+1` = pętla wzmacniająca (efekt nakręca sam siebie), `-1` = pętla równoważąca (efekt sam się hamuje). Policz go jako iloczyn znaków wszystkich krawędzi w cyklu (`drives`/`branch` = +, `blocks` = −, plus kierunek wpływu samej krawędzi zwrotnej).
+- **Bramki zbierają presje:** czynniki, które popychają decyzję (np. dług, demografia, szok podażowy), wchodzą do bramki (`→ gate_*`), a nie bezpośrednio do jednego z jej wyników — inaczej bramka przestaje rozstrzygać.
 - `03_skrypty/validate.js` — automatyczny walidator 7 niezmienników logicznych (obowiązkowy po każdej zmianie `data.js`).
 - `MAPA.md` — krótka kolejka tematów do omówienia i bieżący status (bez dublowania grafu).
 - Opcjonalne notatki `.md` (np. `01_technologia_i_ai.md`) — wyłącznie głębokie zaplecze badawcze, niewidoczne dla odbiorcy końcowego mapy.

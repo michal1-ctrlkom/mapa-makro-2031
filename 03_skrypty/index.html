@@ -1301,7 +1301,7 @@
           const e = edges.find((x) => x.id === state.drawer.id);
           if (!e) return;
           const src = nodeById.get(e.source), tgt = nodeById.get(e.target);
-          const tag = e.kind === "blocks" ? "HAMULEC (┤)" : e.kind === "feedback" ? `PĘTLA (↺${e.polarity < 0 ? "−" : "+"})` : e.kind === "branch" ? "WARUNEK (◇)" : "RELACJA (+)";
+          const tag = e.kind === "blocks" ? "HAMULEC (┤)" : e.kind === "feedback" ? (e.polarity < 0 ? "PĘTLA RÓWNOWAŻĄCA (↺−)" : "PĘTLA WZMACNIAJĄCA (↺+)") : e.kind === "branch" ? "WARUNEK (◇)" : "RELACJA (+)";
           document.getElementById("d-badge").textContent = tag;
           document.getElementById("d-title").textContent = edgeDisplayLabel(e);
           document.getElementById("d-lead").textContent = e.logic || e.label;
