@@ -11,9 +11,9 @@
     :root {
       --bg: #e1e0db;
       /* 3 soft plane bands (facts -> mechanisms & conditions -> scenarios), each a touch darker than --bg */
-      --zone-1: #dddcd6;
-      --zone-2: #d9d8d1;
-      --zone-3: #d4d3cc;
+      --zone-1: #d9d8d1;
+      --zone-2: #cfcec6;
+      --zone-3: #c4c3ba;
       --card: #e6e5e0;
       --border: #c6c5be;
       --ink: #161615;
@@ -1112,7 +1112,7 @@
         const b1 = (factX + Math.min(...mids.map((n) => n.x))) / 2;
         const b2 = (Math.max(...mids.map((n) => n.x)) + outX) / 2;
         const zoneAt = (x) => (x < b1 ? Z[0] : x < b2 ? Z[1] : Z[2]);
-        const FAR = 20000, BLEND = 34;
+        const FAR = 20000, BLEND = 8;
         const left = b1 - FAR, right = b2 + FAR;
         const off = (x) => (x - left) / (right - left);
         const grad = defs.append("linearGradient").attr("id", "zone-grad").attr("gradientUnits", "userSpaceOnUse")
