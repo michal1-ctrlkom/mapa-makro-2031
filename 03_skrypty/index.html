@@ -1224,7 +1224,8 @@
         });
       })();
 
-      // Render soft radial gradient halos around media-hype nodes + callout anchored to the highest-positioned highlighted node
+      // Render soft radial gradient halos around media-hype nodes + callout anchored to the TOP-1 topic inside the
+      // "mechanisms & conditions" band (never to a fact or scenario dot sitting on a band edge)
       const mediaNodes = nodes.filter((n) => hlMediaIds.has(n.id));
       const mediaRegion = overlayLayer.append("g").attr("class", "hl-region hl-media");
       if (mediaNodes.length) {
@@ -1239,8 +1240,10 @@
             .attr("r", r)
             .attr("fill", "url(#media-glow)")
             .attr("opacity", op);
-          if (n.y < highestNode.y) highestNode = n;
         });
+        const midMedia = mediaNodes.filter((n) => n.role === "mechanism" || n.role === "gate");
+        const byWeight = (a, b) => (mediaWeights.get(b.id) || 0) - (mediaWeights.get(a.id) || 0);
+        highestNode = (midMedia.length ? midMedia : mediaNodes).slice().sort(byWeight)[0];
         const calloutY = minY - (topLoops ? 36 + topLoops * 20 + 20 : 48);
         mediaRegion.append("line")
           .attr("class", "hl-media-leader")
