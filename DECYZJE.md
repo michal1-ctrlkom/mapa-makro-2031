@@ -2,6 +2,12 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Okno „Twoje prognozy” na stronie
+- **Powód:** dziennik prognoz w pliku .md służy tylko autorowi; okno pozwala każdemu odwiedzającemu sprawdzić własną kalibrację wobec Claude’a i rynku. Przy wypełnianiu dziennika podpowiedzi pisane z pamięci rozjechały się z danymi (P3, P9), więc podpowiedzi muszą pochodzić z jednego źródła.
+- **Rozwiązanie:** pytania przeniesione do `data.js` (`forecasts`), panel w `index.html` (suwak 1–99, liczba Claude’a i rynek odsłaniane po zapisie, odpowiedzi bez możliwości zmiany, wynik Briera po rozstrzygnięciu, eksport/wczytanie pliku JSON). Odpowiedzi tylko w localStorage przeglądarki — bez serwera i danych osobowych. Walidator sprawdza kontrakt prognoz i ostrzega o pytaniach po terminie bez wyniku.
+- **Odrzucone:** wspólna tablica wyników wszystkich odwiedzających (wymaga serwera, ochrony przed spamem i decyzji o prywatności).
+- **Koszt utrzymania:** co kwartał wpisać `outcome` rozstrzygniętych pytań (~15 min), inaczej okno staje się martwą ankietą.
+
 ## 2026-12-13 — Trzy pasy tła: Fakty / Mechanizmy i warunki / Scenariusze
 - **Powód:** kierunek czytania mapy (od przyczyn do skutków) nie był widoczny na pierwszy rzut oka.
 - **Rozwiązanie:** w `index.html` pod grafem leżą 3 pasy na płaszczyźnie (przesuwają się z kamerą) z etykietami u góry, każdy odrobinę ciemniejszy od tła (`--zone-1..3`: #dcdbd4 → #d5d4cc → #cccbc3), z szerokim miękkim przejściem (~48 px). Wersja 1 (różnice 4–5 jednostek) była niewidoczna, wersja 2 (ostre krawędzie, różnice do 11) wyglądała jak ciężkie bloki. Etykiety pasów nad napisem Trending News (wcześniej kolidowały). Obwódki etykiet i wnętrza kropek biorą kolor swojego pasa (`--zone`), żeby nie było jasnych łatek. Środek nazwany „Mechanizmy i warunki”, bo zawiera mechanizmy i bramki „jeśli”.

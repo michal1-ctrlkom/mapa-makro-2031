@@ -3,6 +3,7 @@
 > **Po co:** mapa porządkuje myślenie, ale sama niczego nie przewiduje. Dziennik sprawdza, czy umiemy przewidywać: zapisujemy prawdopodobieństwo **zanim** znamy wynik, a potem je rozliczamy.
 > **Rozliczanie:** co kwartał (najbliższe: **2027-03-31**), wynikiem Briera.
 > **Plan:** Etap 4 z `raport_spojnosci_2026-12-13.md`. Skrypt do liczenia dopiero po 2–3 rozliczeniach ręcznych.
+> **Okno na stronie (od 2026-12-14):** te same pytania są w `03_skrypty/data.js` (`forecasts`) i w oknie „Twoje prognozy” na mapie. Przy rozliczeniu wpisz wynik w obu miejscach: `outcome: 1/0` w `data.js` i wiersz w tabeli „Rozliczenia” poniżej.
 
 ## Zasady
 1. Każde pytanie jest TAK/NIE, ma datę rozstrzygnięcia i źródło, które jednoznacznie je rozstrzyga.

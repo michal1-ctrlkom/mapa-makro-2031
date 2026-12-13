@@ -50,7 +50,7 @@
       z-index: 20;
     }
     .hdr-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-self: start; }
-    .hdr-center { display: flex; align-items: center; justify-self: center; }
+    .hdr-center { display: flex; align-items: center; gap: 8px; justify-self: center; }
     header h1 { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
     .legend-tab {
       background: transparent;
@@ -486,6 +486,52 @@
     .edge-item { font-size: 12px; line-height: 1.42; padding: 7px 9px; background: var(--bg); border: 1px solid var(--border); border-radius: 3px; cursor: pointer; }
     .edge-item:hover { border-color: var(--ink); }
     .edge-dir { font-size: 10.5px; color: var(--half); margin-bottom: 2px; }
+    /* Forecast calibration panel ("Twoje prognozy") */
+    .legend-tab.tab-fc .swatch { background: var(--ink); border-radius: 1px; }
+    .legend-tab.tab-fc:hover { border-color: var(--ink); color: var(--ink); }
+    .fc-count { font-variant-numeric: tabular-nums; color: var(--gray-text); }
+    #fc-overlay { position: fixed; inset: 0; background: rgba(22, 22, 21, 0.26); z-index: 60; display: none; align-items: flex-start; justify-content: center; padding: 28px 12px; overflow-y: auto; }
+    #fc-overlay.open { display: flex; }
+    #fc-panel { width: min(720px, 100%); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 18px 22px 16px; display: flex; flex-direction: column; gap: 12px; user-select: text; }
+    #fc-panel h2 { font-size: 16px; font-weight: 600; line-height: 1.25; }
+    .fc-intro { font-size: 12px; line-height: 1.5; color: var(--half); }
+    .fc-how { font-size: 12px; line-height: 1.5; border: 1px dashed var(--half); border-radius: 3px; padding: 6px 10px; }
+    .fc-how summary { cursor: pointer; font-weight: 600; }
+    .fc-how ol { margin: 6px 0 4px 18px; }
+    .fc-how p { color: var(--half); }
+    .fc-summary { font-size: 12px; line-height: 1.45; padding: 7px 10px; background: var(--bg); border-left: 1.5px solid var(--ink); }
+    #fc-list { display: flex; flex-direction: column; gap: 10px; }
+    .fc-item { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .fc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; white-space: nowrap; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--half); }
+    .fc-num { font-weight: 700; color: var(--ink); }
+    .fc-node { margin-left: auto; background: transparent; border: 1px solid var(--border); border-radius: 3px; font: inherit; font-size: 10px; text-transform: none; letter-spacing: 0; color: var(--half); padding: 1px 7px; cursor: pointer; }
+    .fc-node:hover { border-color: var(--ink); color: var(--ink); }
+    .fc-q { font-size: 13px; font-weight: 600; line-height: 1.35; }
+    .fc-now, .fc-hints, .fc-why, .fc-src, .fc-res, .fc-locked { font-size: 11.5px; line-height: 1.45; }
+    .fc-hints { list-style: none; color: var(--half); }
+    .fc-input { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+    .fc-input input[type=range] { flex: 1; min-width: 0; accent-color: var(--ink); }
+    .fc-lbl { font-size: 9.5px; font-weight: 700; color: var(--gray-text); letter-spacing: 0.06em; }
+    .fc-val { min-width: 58px; text-align: right; font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .fc-val.is-idle { font-weight: 400; font-size: 11px; color: var(--gray-text); }
+    button.btn.fc-save:disabled { opacity: 0.4; cursor: default; border-color: var(--border); }
+    .fc-cmp { display: flex; gap: 6px; }
+    .fc-cell { flex: 1; border: 1px solid var(--border); border-radius: 3px; padding: 4px 8px; display: flex; justify-content: space-between; align-items: baseline; background: var(--card); }
+    .fc-cell.is-you { border-color: var(--ink); }
+    .fc-cell-k { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--half); }
+    .fc-cell-v { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .fc-why { color: var(--half); }
+    .fc-src { color: var(--gray-text); }
+    .fc-src a { color: inherit; }
+    .fc-res { padding: 5px 8px; border-left: 1.5px solid var(--ink); background: var(--card); }
+    .fc-locked { color: var(--half); font-style: italic; }
+    .fc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
+    .fc-note { font-size: 11px; line-height: 1.4; color: var(--half); flex: 1 1 260px; }
+    .fc-actions { display: flex; gap: 6px; }
+    .fc-import-lbl { display: inline-block; border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px; font-size: 11.5px; font-weight: 500; cursor: pointer; }
+    .fc-import-lbl:hover { border-color: var(--ink); }
+    .fc-msg { font-size: 11px; color: var(--half); width: 100%; }
+    .fc-msg:empty { display: none; }
   </style>
 </head>
 <body>
@@ -495,6 +541,7 @@
     </div>
     <div class="hdr-center">
       <button class="legend-tab tab-media" id="tab-media" title="Podświetl obszary największego szumu w wielkich mediach"><span class="swatch"></span><span id="tab-media-lbl">Trending News</span></button>
+      <button class="legend-tab tab-fc" id="tab-fc" title="Sprawdź swoją intuicję: pytania TAK/NIE z datą rozstrzygnięcia"><span class="swatch"></span>Twoje prognozy <span class="fc-count" id="fc-count"></span></button>
     </div>
     <div class="hdr-actions">
       <button class="btn" id="btn-details" style="display:none;">Szczegóły efektu</button>
@@ -541,6 +588,36 @@
       <div id="d-sources-wrap"><div class="sec">Źródła</div><div class="sources" id="d-sources"></div></div>
     </aside>
   </main>
+
+  <div id="fc-overlay" aria-hidden="true">
+    <section id="fc-panel" role="dialog" aria-modal="true" aria-labelledby="fc-title">
+      <div class="drawer-top">
+        <div><div class="badge">Kalibracja</div><h2 id="fc-title">Twoje prognozy</h2></div>
+        <button class="btn" id="fc-close" title="Zamknij (Esc)">✕</button>
+      </div>
+      <p class="fc-intro" id="fc-intro"></p>
+      <details class="fc-how">
+        <summary>Jak oszacować, gdy nie wiesz?</summary>
+        <ol>
+          <li><b>Jak często:</b> zacznij od tego, jak często podobne zdarzenie zachodziło w przeszłości.</li>
+          <li><b>Kierunek danych:</b> przesuń liczbę w górę lub w dół zależnie od tego, co dziś pokazują dane.</li>
+          <li><b>Dziesięć światów:</b> wyobraź sobie 10 takich sytuacji. W ilu to się wydarzy? 3 z 10 = 30%.</li>
+        </ol>
+        <p>Unikaj 0% i 100%. Liczba Claude’a i rynek odsłaniają się dopiero po zapisaniu, żeby cię nie kotwiczyły. Zapisanej odpowiedzi nie da się zmienić — tak liczy się uczciwy wynik.</p>
+      </details>
+      <div class="fc-summary" id="fc-summary"></div>
+      <div id="fc-list"></div>
+      <div class="fc-foot">
+        <span class="fc-note">Odpowiedzi zostają tylko w tej przeglądarce — nic nie jest wysyłane. Eksport pozwala je zachować albo przenieść na inne urządzenie.</span>
+        <div class="fc-actions">
+          <button class="btn" id="fc-export">Eksportuj</button>
+          <label class="fc-import-lbl">Wczytaj<input type="file" id="fc-import" accept="application/json,.json" hidden></label>
+          <button class="btn" id="fc-reset">Wyczyść</button>
+        </div>
+        <span class="fc-msg" id="fc-msg"></span>
+      </div>
+    </section>
+  </div>
 
   <script>
     (function () {
@@ -1486,6 +1563,174 @@
         svg.transition().duration(220).ease(d3.easeCubicOut).call(zoom.transform, t);
       };
 
+      // ===== Forecast calibration panel ("Twoje prognozy"); answers stay in this browser (localStorage), nothing is sent =====
+      const FC = (data.forecasts && data.forecasts.items) || [];
+      const FC_KEY = "mapa-makro-2031:prognozy:v1";
+      const fcOverlay = document.getElementById("fc-overlay");
+      const fcList = document.getElementById("fc-list");
+      const fcMsgEl = document.getElementById("fc-msg");
+      const todayIso = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })(); // local date, not UTC
+      const pctTxt = (p) => `${p}%`;
+      const brier = (p, o) => (p / 100 - o) ** 2;
+      const fmtB = (b) => b.toFixed(3).replace(".", ",");
+      const isResolved = (f) => f.outcome === 0 || f.outcome === 1;
+      function fcLoad() { try { return JSON.parse(localStorage.getItem(FC_KEY)) || {}; } catch (e) { return {}; } }
+      function fcStore() { try { localStorage.setItem(FC_KEY, JSON.stringify(fcAnswers)); return true; } catch (e) { return false; } }
+      let fcAnswers = fcLoad();
+      function el(tag, cls, text) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function labeled(cls, key, val) {
+        const e = el("div", cls);
+        e.append(el("b", null, key), document.createTextNode(val));
+        return e;
+      }
+      function fcMsg(t) { fcMsgEl.textContent = t; }
+      document.getElementById("fc-intro").textContent = (data.forecasts && data.forecasts.note) || "";
+
+      function showNodeOnMap(id) {
+        if (!nodeById.has(id)) return;
+        state.drawer = { kind: "node", id };
+        if (outcomeIds.has(id)) selectOutcome(id);
+        else updateStyles();
+        ensureVisibleForDrawer("node", id);
+      }
+
+      function renderFc() {
+        fcList.replaceChildren();
+        FC.forEach((f, i) => {
+          const a = fcAnswers[f.id];
+          const done = isResolved(f);
+          const card = el("div", "fc-item");
+          const head = el("div", "fc-head");
+          head.append(el("span", "fc-num", `P${i + 1}`), el("span", null, `rozstrzygnięcie ${f.resolve.date}`));
+          const n = nodeById.get(f.node);
+          if (n) {
+            const b = el("button", "fc-node", n.label);
+            b.title = "Pokaż ten węzeł na mapie";
+            b.onclick = () => { closeFc(); showNodeOnMap(f.node); };
+            head.append(b);
+          }
+          card.append(head, el("div", "fc-q", f.q), labeled("fc-now", "Stan dziś: ", f.now));
+          const hints = el("ul", "fc-hints");
+          [["Jak często: ", f.hintBase], ["Kierunek danych: ", f.hintTrend]].forEach(([k, v]) => {
+            const li = el("li");
+            li.append(el("b", null, k), document.createTextNode(v));
+            hints.append(li);
+          });
+          card.append(hints);
+
+          const open = !a && !done && todayIso < f.resolve.date;
+          if (open) {
+            const row = el("div", "fc-input");
+            const range = el("input");
+            Object.assign(range, { type: "range", min: 1, max: 99, step: 1, value: 50 });
+            range.setAttribute("aria-label", `Twoje prawdopodobieństwo, pytanie P${i + 1}`);
+            const out = el("span", "fc-val is-idle", "przesuń suwak");
+            const save = el("button", "btn fc-save", "Zapisz");
+            save.disabled = true;
+            range.oninput = () => { out.textContent = pctTxt(range.value); out.classList.remove("is-idle"); save.disabled = false; };
+            save.onclick = () => {
+              fcAnswers[f.id] = { p: Number(range.value), at: todayIso };
+              if (!fcStore()) fcMsg("Przeglądarka nie pozwala zapisać odpowiedzi (tryb prywatny?). Użyj eksportu.");
+              renderFc();
+            };
+            row.append(el("span", "fc-lbl", "NIE"), range, el("span", "fc-lbl", "TAK"), out, save);
+            card.append(row);
+          } else {
+            if (!a) card.append(el("div", "fc-locked", done ? "Pytanie już rozstrzygnięte — odpowiedź po fakcie nie liczy się do wyniku." : "Termin minął — pytanie czeka na rozliczenie."));
+            const cmp = el("div", "fc-cmp");
+            const cell = (k, v, cls) => {
+              const c = el("div", "fc-cell" + (cls ? " " + cls : ""));
+              c.append(el("span", "fc-cell-k", k), el("span", "fc-cell-v", v));
+              return c;
+            };
+            cmp.append(cell("Ty", a ? pctTxt(a.p) : "—", "is-you"), cell("Claude", pctTxt(f.claude)), cell("Rynek", f.market ? pctTxt(f.market.p) : "—"));
+            card.append(cmp, labeled("fc-why", "Claude: ", f.why));
+            if (f.market) card.append(labeled("fc-why", "Rynek: ", f.market.note));
+            if (done) {
+              const parts = [a ? `Ty ${fmtB(brier(a.p, f.outcome))}` : null, `Claude ${fmtB(brier(f.claude, f.outcome))}`, f.market ? `rynek ${fmtB(brier(f.market.p, f.outcome))}` : null].filter(Boolean);
+              card.append(labeled("fc-res", `Wynik: ${f.outcome ? "TAK" : "NIE"}. `, `Brier: ${parts.join(", ")} (niżej = lepiej).`));
+            }
+            const src = el("div", "fc-src", a ? `Zapisano ${a.at} · rozstrzyga: ` : "Rozstrzyga: ");
+            const ln = el("a", null, f.resolve.source);
+            Object.assign(ln, { href: f.resolve.url, target: "_blank", rel: "noopener" });
+            src.append(ln);
+            card.append(src);
+          }
+          fcList.append(card);
+        });
+
+        const answered = FC.filter((f) => fcAnswers[f.id]);
+        const scored = answered.filter(isResolved);
+        document.getElementById("fc-count").textContent = `${answered.length}/${FC.length}`;
+        let txt = `Odpowiedziano: ${answered.length} z ${FC.length}.`;
+        if (scored.length) {
+          const avg = (fn) => fmtB(scored.reduce((sum, f) => sum + fn(f), 0) / scored.length);
+          txt += ` Rozliczone: ${scored.length}. Średni Brier — Ty ${avg((f) => brier(fcAnswers[f.id].p, f.outcome))}, Claude ${avg((f) => brier(f.claude, f.outcome))} (niżej = lepiej; 0,25 = zawsze 50%).`;
+        } else {
+          const next = FC.filter((f) => !isResolved(f)).map((f) => f.resolve.date).sort()[0];
+          if (next) txt += ` Nic jeszcze nie rozliczone — pierwsze pytanie zamyka się ${next}.`;
+        }
+        document.getElementById("fc-summary").textContent = txt;
+      }
+
+      function openFc() {
+        fcMsg("");
+        renderFc();
+        fcOverlay.classList.add("open");
+        fcOverlay.setAttribute("aria-hidden", "false");
+        document.getElementById("fc-close").focus();
+      }
+      function closeFc() {
+        fcOverlay.classList.remove("open");
+        fcOverlay.setAttribute("aria-hidden", "true");
+      }
+      const isFcOpen = () => fcOverlay.classList.contains("open");
+      document.getElementById("tab-fc").onclick = openFc;
+      document.getElementById("fc-close").onclick = closeFc;
+      fcOverlay.addEventListener("click", (ev) => { if (ev.target === fcOverlay) closeFc(); });
+      document.getElementById("fc-export").onclick = () => {
+        const payload = { map: "mapa-makro-2031", exported: todayIso, forecastsCreated: data.forecasts && data.forecasts.created, answers: fcAnswers };
+        const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+        const link = Object.assign(document.createElement("a"), { href: url, download: `moje_prognozy_${todayIso}.json` });
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        fcMsg("Zapisano plik z odpowiedziami.");
+      };
+      document.getElementById("fc-import").onchange = (ev) => {
+        const file = ev.target.files[0];
+        ev.target.value = "";
+        if (!file) return;
+        file.text().then((t) => {
+          const ans = (JSON.parse(t) || {}).answers;
+          if (!ans || typeof ans !== "object") throw new Error("format");
+          const ids = new Set(FC.map((f) => f.id));
+          let added = 0;
+          for (const [k, v] of Object.entries(ans)) {
+            const p = v && Number(v.p);
+            if (!ids.has(k) || fcAnswers[k] || !Number.isFinite(p) || p < 1 || p > 99) continue;
+            const at = /^\d{4}-\d{2}-\d{2}$/.test(String(v.at)) ? v.at : todayIso;
+            fcAnswers[k] = { p: Math.round(p), at };
+            added += 1;
+          }
+          fcStore();
+          renderFc();
+          fcMsg(`Wczytane odpowiedzi: ${added} (istniejących nie nadpisuję).`);
+        }).catch(() => fcMsg("To nie jest plik eksportu z tej mapy."));
+      };
+      document.getElementById("fc-reset").onclick = () => {
+        if (!confirm("Usunąć wszystkie twoje odpowiedzi z tej przeglądarki?")) return;
+        fcAnswers = {};
+        fcStore();
+        renderFc();
+        fcMsg("Odpowiedzi usunięte.");
+      };
+      renderFc();
+
       svg.on("click", (ev) => {
         if (ev.defaultPrevented) return;
         const hadSel = Boolean(state.selectedOutcome);
@@ -1497,6 +1742,7 @@
       });
       svg.on("dblclick", () => fitView(true));
       window.addEventListener("keydown", (ev) => {
+        if (isFcOpen()) { if (ev.key === "Escape") closeFc(); return; }
         if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
         if (ev.key === "Escape") {
           if (state.drawer) { state.drawer = null; updateStyles(); }

@@ -8,7 +8,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const dataPath = path.join(__dirname, "data.js");
+const dataPath = process.argv[2] || path.join(__dirname, "data.js"); // optional path: test a modified copy
 const src = fs.readFileSync(dataPath, "utf8");
 const win = {};
 new Function("window", src)(win);
@@ -147,6 +147,30 @@ for (const o of outcomes) {
     for (const e of ins.filter((x) => x.kind === "drives")) {
       warnings.push(`Omija bramke: '${e.source}' napedza '${o.id}' bezposrednio, a ten wynik rozstrzyga bramka — podepnij presje do bramki.`);
     }
+  }
+}
+
+// Forecast contract (panel "Twoje prognozy"): resolvable TAK/NIE questions tied to a node of the map
+const fc = (graph.forecasts && graph.forecasts.items) || [];
+const fcIds = new Set();
+const isoDate = (d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d);
+const pctOk = (p) => Number.isInteger(p) && p >= 1 && p <= 99;
+for (const f of fc) {
+  const tag = `Prognoza '${f.id}'`;
+  if (!f.id || fcIds.has(f.id)) errors.push(`${tag}: brak id albo duplikat.`);
+  fcIds.add(f.id);
+  for (const k of ["q", "now", "hintBase", "hintTrend", "why"]) {
+    if (typeof f[k] !== "string" || !f[k].trim()) errors.push(`${tag}: brak pola '${k}'.`);
+  }
+  if (!f.resolve || !isoDate(f.resolve.date) || !f.resolve.source || !/^https:\/\//.test(f.resolve.url || "")) {
+    errors.push(`${tag}: resolve wymaga date (rrrr-mm-dd), source i url (https).`);
+  }
+  if (!nodeById.has(f.node)) errors.push(`${tag}: wezel '${f.node}' nie istnieje na mapie.`);
+  if (!pctOk(f.claude)) errors.push(`${tag}: claude musi byc liczba calkowita 1-99.`);
+  if (f.market !== null && !(f.market && pctOk(f.market.p) && f.market.note)) errors.push(`${tag}: market to null albo { p: 1-99, note }.`);
+  if (![null, 0, 1].includes(f.outcome)) errors.push(`${tag}: outcome to null (otwarte), 1 (TAK) albo 0 (NIE).`);
+  if (f.outcome === null && isoDate(f.resolve && f.resolve.date) && f.resolve.date < new Date().toISOString().slice(0, 10)) {
+    warnings.push(`${tag}: termin ${f.resolve.date} minal — wpisz outcome (0/1) i rozlicz w DZIENNIK_PROGNOZ.md.`);
   }
 }
 
