@@ -10,7 +10,19 @@ window.MAP_DATA = {
     title: "Mapa Makro 2026–2031",
     subtitle: "Znakowany graf przyczynowo-skutkowy (v2.0)",
     updated: "2026-12-13",
-    activeNodeId: "gate_fed"
+    activeNodeId: "gate_fed",
+    highlights: {
+      media: {
+        label: "Temat mediów",
+        tag: "SZUM MEDIALNY · CAPEX AI, PRĄD, LĘK AGI",
+        nodeIds: ["boom_gpu", "bariera_energii", "gate_roi", "lobbing_agi", "protesty_nimby", "luka_roi", "skok_produktywnosci", "krach_capex"]
+      },
+      probable: {
+        label: "Najprawdopodobniejszy",
+        tag: "NAJPRAWDOPODOBNIEJSZY SCENARIUSZ (SZACUNEK)",
+        outcomeId: "dodruk_usd"
+      }
+    }
   },
   domains: {
     ai: { label: "Technologia i AI" },

@@ -17,6 +17,12 @@
       --gray: #9a9992;
       --gray-line: #cac9c2;
       --gray-text: #8a8983;
+      --media: #b55233;
+      --media-fill: rgba(181, 82, 51, 0.11);
+      --media-stroke: rgba(181, 82, 51, 0.5);
+      --prob: #245875;
+      --prob-fill: rgba(36, 88, 117, 0.10);
+      --prob-stroke: rgba(36, 88, 117, 0.55);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,12 +49,68 @@
       z-index: 20;
       flex-wrap: wrap;
     }
-    .hdr-left { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+    .hdr-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     header h1 { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+    .legend-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .legend-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
     .micro-legend {
       font-size: 10.5px;
       color: var(--half);
       letter-spacing: 0.01em;
+    }
+    .legend-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+    .legend-tab {
+      background: transparent;
+      color: var(--half);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 10.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .legend-tab .swatch {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .legend-tab.tab-media .swatch { background: var(--media); }
+    .legend-tab.tab-prob .swatch { background: var(--prob); }
+    .legend-tab.tab-media:hover,
+    .legend-tab.tab-media.is-on {
+      border-color: var(--media);
+      color: var(--media);
+      background: var(--media-fill);
+      font-weight: 600;
+    }
+    .legend-tab.tab-prob:hover,
+    .legend-tab.tab-prob.is-on {
+      border-color: var(--prob);
+      color: var(--prob);
+      background: var(--prob-fill);
+      font-weight: 600;
     }
     .hdr-actions { display: flex; align-items: center; gap: 6px; }
 
@@ -64,54 +126,58 @@
     }
     button.btn:hover { border-color: var(--ink); }
 
-    /* Scenario Bar (always 1:1 scale, e-ink newspaper index) */
-    #scenario-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 22px;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg);
-      overflow-x: auto;
-      white-space: nowrap;
-      flex-shrink: 0;
-      z-index: 19;
-      scrollbar-width: thin;
+    /* Highlight overlays (media hype region & most probable scenario) */
+    .hl-region {
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s;
     }
-    .sc-btn {
-      background: transparent;
-      color: var(--half);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 3px 9px;
-      font-size: 11.5px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    .hl-region.is-on { opacity: 1; }
+    .hl-media-blob {
+      fill: var(--media-fill);
+      stroke: var(--media-fill);
+      stroke-width: 54px;
+      stroke-linejoin: round;
+      stroke-linecap: round;
     }
-    .sc-btn:hover { border-color: var(--ink); color: var(--ink); }
-    .sc-btn.is-active {
-      border-color: var(--ink);
-      background: var(--card);
-      color: var(--ink);
-      font-weight: 600;
+    .hl-media-outline {
+      fill: none;
+      stroke: var(--media-stroke);
+      stroke-width: 1px;
+      stroke-dasharray: 4 3;
     }
-    .sc-num {
+    .hl-prob-blob {
+      fill: var(--prob-fill);
+      stroke: var(--prob-fill);
+      stroke-width: 48px;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .hl-region-tag {
       font-size: 9.5px;
-      color: var(--gray-text);
-      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      pointer-events: none;
     }
-    .sc-btn.is-active .sc-num { color: var(--half); }
-    .sc-sep {
-      width: 1px;
-      height: 16px;
-      background: var(--border);
-      margin: 0 2px;
-      flex-shrink: 0;
-    }
+    .hl-region-tag.is-media { fill: var(--media); }
+    .hl-region-tag.is-prob { fill: var(--prob); }
+
+    .node-group.is-hl-media .dot-ring,
+    .node-group.is-hl-media .gate-diamond { stroke: var(--media); stroke-width: 1.05; }
+    .node-group.is-hl-media .dot-core { fill: var(--media); }
+    .node-group.is-hl-media .node-label { fill: var(--media); }
+
+    .edge-group.is-hl-prob .edge-path { stroke: var(--prob); stroke-width: 1.15; opacity: 1; }
+    .node-group.is-hl-prob .dot-ring,
+    .node-group.is-hl-prob .gate-diamond,
+    .node-group.is-hl-prob .outcome-shield { stroke: var(--prob); stroke-width: 1.05; opacity: 1; }
+    .node-group.is-hl-prob .dot-core { fill: var(--prob); }
+    .node-group.is-hl-prob .node-label { fill: var(--prob); font-weight: 550; }
+    .outcome-card.is-hl-prob .card-box { stroke: var(--prob); stroke-width: 1.1; fill: var(--card); }
+    .outcome-card.is-hl-prob .card-tick { stroke: var(--prob); stroke-dasharray: none; }
+    .outcome-card.is-hl-prob .card-bullet { fill: var(--prob); }
+    .outcome-card.is-hl-prob .card-horizon { fill: var(--prob); }
 
     /* Minimal e-ink zoom controls */
     #zoom-ctrl {
@@ -402,7 +468,13 @@
   <header>
     <div class="hdr-left">
       <h1 id="map-title">Mapa Makro 2026–2031</h1>
-      <span class="micro-legend">● Fakt · ○ Mechanizm · ◇ Warunek · ──→ Napędza · - -┤ Hamuje · ↺ Pętla</span>
+      <div class="legend-bar" aria-label="Legenda">
+        <span class="legend-title">Legenda:</span>
+        <span class="micro-legend">● Fakt · ○ Mechanizm · ◇ Warunek · ──→ Napędza · - -┤ Hamuje · ↺ Pętla</span>
+        <span class="legend-sep"></span>
+        <button class="legend-tab tab-media" id="tab-media" title="Podświetl obszar największego szumu medialnego"><span class="swatch"></span><span id="tab-media-lbl">Temat mediów</span></button>
+        <button class="legend-tab tab-prob" id="tab-prob" title="Podświetl najbardziej prawdopodobny scenariusz (szacunek)"><span class="swatch"></span><span id="tab-prob-lbl">Najprawdopodobniejszy</span></button>
+      </div>
     </div>
     <div class="hdr-actions">
       <button class="btn" id="btn-details" style="display:none;">Szczegóły efektu</button>
@@ -410,8 +482,6 @@
       <button class="btn" id="btn-reload" title="Przeładuj dane (R)">↻ Odśwież</button>
     </div>
   </header>
-
-  <nav id="scenario-bar" aria-label="Scenariusze 2031"></nav>
 
   <main>
     <svg id="stage"></svg>
@@ -576,14 +646,20 @@
       }
 
       /* 2. STATE */
-      const state = { selectedOutcome: null, drawer: null };
+      const state = { selectedOutcome: null, drawer: null, hlMedia: false, hlProbable: false };
+      const hlCfg = (data.meta && data.meta.highlights) || {};
+      const hlMediaIds = new Set(((hlCfg.media && hlCfg.media.nodeIds) || []).filter((id) => nodeById.has(id)));
+      const hlProbOutcomeId = hlCfg.probable && nodeById.has(hlCfg.probable.outcomeId) ? hlCfg.probable.outcomeId : null;
+      const hlProbView = hlProbOutcomeId ? getOutcomeView(hlProbOutcomeId) : null;
+      if (hlCfg.media && hlCfg.media.label) document.getElementById("tab-media-lbl").textContent = hlCfg.media.label;
+      if (hlCfg.probable && hlCfg.probable.label) document.getElementById("tab-prob-lbl").textContent = hlCfg.probable.label;
 
       /* 3. STATIC SVG RENDER (drawn ONCE, never recreated, never jumping) */
       const svg = d3.select("#stage");
       const defs = svg.append("defs");
 
       // Open arrowheads (drives / branch / feedback)
-      [["arr-gray", "--gray-line"], ["arr-half", "--half"], ["arr-ink", "--ink"]].forEach(([id, col]) => {
+      [["arr-gray", "--gray-line"], ["arr-half", "--half"], ["arr-ink", "--ink"], ["arr-prob", "--prob"]].forEach(([id, col]) => {
         defs.append("marker")
           .attr("id", id)
           .attr("viewBox", "0 -3 6 6")
@@ -620,6 +696,7 @@
       });
 
       const viewport = svg.append("g");
+      const overlayLayer = viewport.append("g");
       const edgeLayer = viewport.append("g");
       const cardLayer = viewport.append("g");
       const nodeLayer = viewport.append("g");
@@ -902,52 +979,91 @@
           selectOutcome(state.selectedOutcome === d.id ? null : d.id);
         });
 
-      // Build always-1:1 e-ink Scenario Bar from outcomes (top-to-bottom order)
-      const scBar = document.getElementById("scenario-bar");
-      const scButtons = new Map();
-      const allBtn = document.createElement("button");
-      allBtn.className = "sc-btn is-active";
-      allBtn.title = "Pokaż całą mapę (0)";
-      allBtn.innerHTML = `<span class="sc-num">0</span>Całość`;
-      allBtn.onclick = () => selectOutcome(null);
-      scBar.appendChild(allBtn);
-      scButtons.set(null, allBtn);
+      // Render soft highlight regions (media hype cluster & most probable scenario) underneath edges
+      const hullLine = d3.line().curve(d3.curveCatmullRomClosed.alpha(0.5));
+      function buildHullRegion(className, blobClass, outlineClass, tagClass, tagText, targetNodes) {
+        const gReg = overlayLayer.append("g").attr("class", `hl-region ${className}`);
+        if (!targetNodes.length) return gReg;
+        const pts = [];
+        targetNodes.forEach((n) => {
+          pts.push([n.x, n.y]);
+          if (n.role === "fact") pts.push([n.x - 40, n.y]);
+          if (n.role === "outcome") pts.push([n.x + CARD_GAP + CARD_W * 0.85, n.y]);
+        });
+        const hull = pts.length >= 3 ? d3.polygonHull(pts) : null;
+        if (hull) {
+          const dStr = hullLine(hull);
+          gReg.append("path").attr("class", blobClass).attr("d", dStr);
+          if (outlineClass) gReg.append("path").attr("class", outlineClass).attr("d", dStr);
+        }
+        const minRx = Math.min(...targetNodes.map((n) => n.x));
+        const minRy = Math.min(...targetNodes.map((n) => n.y));
+        if (tagText) {
+          gReg.append("text")
+            .attr("class", `hl-region-tag ${tagClass}`)
+            .attr("x", minRx - 18)
+            .attr("y", minRy - 34)
+            .text(tagText);
+        }
+        return gReg;
+      }
 
-      const sep = document.createElement("span");
-      sep.className = "sc-sep";
-      scBar.appendChild(sep);
+      const mediaRegion = buildHullRegion(
+        "hl-media",
+        "hl-media-blob",
+        "hl-media-outline",
+        "is-media",
+        (hlCfg.media && hlCfg.media.tag) || "TEMAT MEDIÓW",
+        nodes.filter((n) => hlMediaIds.has(n.id))
+      );
+      const probOutcomeNode = hlProbOutcomeId ? nodeById.get(hlProbOutcomeId) : null;
+      const probRegion = overlayLayer.append("g").attr("class", "hl-region hl-prob");
+      if (probOutcomeNode) {
+        const px = probOutcomeNode.x - 22;
+        const py = probOutcomeNode.y - CARD_H / 2 - 10;
+        const pw = CARD_GAP + CARD_W + 34;
+        const ph = CARD_H + 20;
+        probRegion.append("rect")
+          .attr("x", px).attr("y", py).attr("width", pw).attr("height", ph)
+          .attr("rx", 12).attr("ry", 12)
+          .attr("fill", "var(--prob-fill)")
+          .attr("stroke", "var(--prob-stroke)")
+          .attr("stroke-width", 1)
+          .attr("stroke-dasharray", "4 3");
+        probRegion.append("text")
+          .attr("class", "hl-region-tag is-prob")
+          .attr("x", px + 4)
+          .attr("y", py - 7)
+          .text((hlCfg.probable && hlCfg.probable.tag) || "NAJPRAWDOPODOBNIEJSZY SCENARIUSZ");
+      }
 
-      outcomes.forEach((o, idx) => {
-        const b = document.createElement("button");
-        b.className = "sc-btn";
-        b.title = `${o.label}${o.horizon ? ` (${o.horizon})` : ""} — klawisz ${idx + 1}`;
-        const num = document.createElement("span");
-        num.className = "sc-num";
-        num.textContent = String(idx + 1);
-        b.append(num, document.createTextNode(o.label));
-        b.onclick = () => selectOutcome(state.selectedOutcome === o.id ? null : o.id);
-        scBar.appendChild(b);
-        scButtons.set(o.id, b);
-      });
-
-      /* 4. STYLE UPDATE ONLY (3-tier contrast, zero movement) */
+      /* 4. STYLE UPDATE ONLY (3-tier contrast + optional legend overlays, zero movement) */
       function updateStyles() {
         const hasSel = Boolean(state.selectedOutcome);
         const view = hasSel ? getOutcomeView(state.selectedOutcome) : null;
+        const showMedia = state.hlMedia;
+        const showProb = state.hlProbable && Boolean(hlProbView);
 
         svg.classed("has-selection", hasSel);
         document.getElementById("btn-details").style.display = hasSel ? "inline-block" : "none";
         document.getElementById("btn-clear").style.display = hasSel ? "inline-block" : "none";
-        scButtons.forEach((btn, key) => btn.classList.toggle("is-active", key === state.selectedOutcome));
+        document.getElementById("tab-media").classList.toggle("is-on", showMedia);
+        document.getElementById("tab-prob").classList.toggle("is-on", showProb);
+        mediaRegion.classed("is-on", showMedia);
+        probRegion.classed("is-on", showProb);
 
         nodeSel
           .classed("is-support", (d) => hasSel && view.supportNodes.has(d.id))
           .classed("is-inhibitor", (d) => hasSel && view.inhibitorNodeIds.has(d.id))
           .classed("is-outcome-idle", (d) => !hasSel && outcomeIds.has(d.id))
           .classed("is-selected-outcome", (d) => d.id === state.selectedOutcome)
-          .classed("is-focused", (d) => state.drawer && state.drawer.kind === "node" && state.drawer.id === d.id);
+          .classed("is-focused", (d) => state.drawer && state.drawer.kind === "node" && state.drawer.id === d.id)
+          .classed("is-hl-media", (d) => showMedia && hlMediaIds.has(d.id) && !hasSel)
+          .classed("is-hl-prob", (d) => showProb && hlProbView.supportNodes.has(d.id) && !hasSel);
 
-        cardSel.classed("is-active", (d) => !hasSel || d.id === state.selectedOutcome);
+        cardSel
+          .classed("is-active", (d) => !hasSel || d.id === state.selectedOutcome)
+          .classed("is-hl-prob", (d) => showProb && d.id === hlProbOutcomeId && !hasSel);
 
         // Pick ONE winning edge per (target, family) to draw the single crisp arrowhead / T-bar
         const markerWinner = new Map();
@@ -955,7 +1071,8 @@
           const isFoc = state.drawer && state.drawer.kind === "edge" && state.drawer.id === e.id;
           const isSup = hasSel && (view.supportEdgeIds.has(e.id) || view.loopEdgeIds.has(e.id));
           const isInh = hasSel && view.inhibitorEdgeIds.has(e.id);
-          return isFoc ? 3 : isSup ? 2 : isInh ? 1 : 0;
+          const isProb = showProb && !hasSel && (hlProbView.supportEdgeIds.has(e.id) || hlProbView.loopEdgeIds.has(e.id));
+          return isFoc ? 4 : isSup ? 3 : isInh ? 2 : isProb ? 1 : 0;
         };
         edges.forEach((e) => {
           if (e.kind === "feedback") { markerWinner.set(e.id, e.id); return; }
@@ -968,11 +1085,15 @@
           const isSup = hasSel && (view.supportEdgeIds.has(e.id) || view.loopEdgeIds.has(e.id));
           const isInh = hasSel && view.inhibitorEdgeIds.has(e.id);
           const isFoc = state.drawer && state.drawer.kind === "edge" && state.drawer.id === e.id;
+          const isProb = showProb && !hasSel && (hlProbView.supportEdgeIds.has(e.id) || hlProbView.loopEdgeIds.has(e.id));
           const gEl = d3.select(this);
-          gEl.classed("is-support", isSup).classed("is-inhibitor", isInh).classed("is-focused", Boolean(isFoc));
+          gEl.classed("is-support", isSup)
+            .classed("is-inhibitor", isInh)
+            .classed("is-focused", Boolean(isFoc))
+            .classed("is-hl-prob", isProb);
 
-          // Raise active edges so crossing halos paint cleanly above background lines
-          if (isSup || isInh || isFoc) this.parentNode.appendChild(this);
+          // Raise active edges so crossings paint cleanly above background lines
+          if (isSup || isInh || isFoc || isProb) this.parentNode.appendChild(this);
 
           const isWinner = e.kind === "feedback" || markerWinner.get(`${e.target}|${e.kind === "blocks" ? "blk" : "fwd"}`) === e;
           let marker = null;
@@ -980,7 +1101,7 @@
             if (e.kind === "blocks") {
               marker = isFoc ? "url(#tbar-ink)" : (isInh ? "url(#tbar-half)" : "url(#tbar-gray)");
             } else {
-              marker = (isSup || isFoc) ? "url(#arr-ink)" : (isInh ? "url(#arr-half)" : "url(#arr-gray)");
+              marker = (isSup || isFoc) ? "url(#arr-ink)" : isInh ? "url(#arr-half)" : isProb ? "url(#arr-prob)" : "url(#arr-gray)";
             }
           }
           gEl.select(".edge-path").attr("marker-end", marker);
@@ -1194,6 +1315,16 @@
         svg.transition().duration(220).ease(d3.easeCubicOut).call(zoom.transform, t);
       }
 
+      document.getElementById("tab-media").onclick = () => {
+        state.hlMedia = !state.hlMedia;
+        if (state.hlMedia && state.selectedOutcome) state.selectedOutcome = null;
+        updateStyles();
+      };
+      document.getElementById("tab-prob").onclick = () => {
+        state.hlProbable = !state.hlProbable;
+        if (state.hlProbable && state.selectedOutcome) state.selectedOutcome = null;
+        updateStyles();
+      };
       document.getElementById("btn-details").onclick = () => { if (state.selectedOutcome) toggleDrawer("node", state.selectedOutcome); };
       document.getElementById("btn-clear").onclick = () => selectOutcome(null);
       document.getElementById("btn-reload").onclick = () => window.location.reload();
