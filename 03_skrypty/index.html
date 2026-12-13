@@ -244,15 +244,11 @@
       opacity: 0.45;
     }
 
-    .edge-group.is-support .edge-path {
-      stroke: var(--ink);
-      stroke-width: 0.7;
-      stroke-dasharray: none;
-    }
+    .edge-group.is-support .edge-path,
     .edge-group.is-loop.is-support .edge-path,
     .edge-group.is-in-loop .edge-path {
       stroke: var(--ink);
-      stroke-width: 1.15;
+      stroke-width: 0.7;
       stroke-dasharray: none;
     }
     /* Dashed line is RESERVED EXCLUSIVELY for active inhibitors (HAMUJE ┤) */
@@ -286,7 +282,7 @@
     .edge-group.is-focused .loop-mid-arrow,
     .edge-group:hover .loop-mid-arrow {
       stroke: var(--ink);
-      stroke-width: 0.9;
+      stroke-width: 0.7;
     }
 
     /* Edge labels: show branch conditions + loops + direct blocks (┤) when active; full label on hover/focus */
