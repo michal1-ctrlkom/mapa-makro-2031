@@ -20,9 +20,6 @@
       --media: #9e5a44;
       --media-fill: rgba(158, 90, 68, 0.09);
       --media-stroke: rgba(158, 90, 68, 0.38);
-      --prob: #245875;
-      --prob-fill: rgba(36, 88, 117, 0.10);
-      --prob-stroke: rgba(36, 88, 117, 0.55);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -97,7 +94,6 @@
       flex-shrink: 0;
     }
     .legend-tab.tab-media .swatch { background: var(--media); }
-    .legend-tab.tab-prob .swatch { background: var(--prob); }
     .legend-tab.tab-media:hover,
     .legend-tab.tab-media.is-on {
       border-color: var(--media);
@@ -105,14 +101,36 @@
       background: var(--media-fill);
       font-weight: 600;
     }
-    .legend-tab.tab-prob:hover,
-    .legend-tab.tab-prob.is-on {
-      border-color: var(--prob);
-      color: var(--prob);
-      background: var(--prob-fill);
-      font-weight: 600;
+    .prob-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      color: var(--half);
     }
-    .hdr-actions { display: flex; align-items: center; gap: 6px; }
+    .prob-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5px;
+      margin-right: 2px;
+    }
+    .prob-sw {
+      width: 8px;
+      height: 8px;
+      border-radius: 1.5px;
+      border: 0.7px solid var(--border);
+      display: inline-block;
+    }
+    .prob-sw.s1 { background: #e5e4de; }
+    .prob-sw.s2 { background: #d2d0c8; }
+    .prob-sw.s3 { background: #bdbbb1; }
+    .hdr-actions { display: flex; align-items: center; gap: 8px; }
+    .hdr-updated {
+      font-size: 10.5px;
+      color: var(--half);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+    }
 
     button.btn {
       background: transparent;
@@ -150,22 +168,11 @@
       pointer-events: none;
     }
     .hl-region-tag.is-media { fill: var(--media); text-anchor: middle; }
-    .hl-region-tag.is-prob { fill: var(--prob); }
 
     .node-group.is-hl-media .dot-ring,
     .node-group.is-hl-media .gate-diamond { stroke: var(--media); stroke-width: 0.85; }
     .node-group.is-hl-media .dot-core { fill: var(--media); }
     .node-group.is-hl-media .node-label { fill: var(--media); }
-
-    /* Most-probable highlight: ONLY the outcome node + consequence card (never edges) */
-    .node-group.is-hl-prob .dot-ring,
-    .node-group.is-hl-prob .outcome-shield { stroke: var(--prob); stroke-width: 0.95; opacity: 1; }
-    .node-group.is-hl-prob .dot-core { fill: var(--prob); }
-    .node-group.is-hl-prob .node-label { fill: var(--prob); font-weight: 600; }
-    .outcome-card.is-hl-prob .card-box { stroke: var(--prob); stroke-width: 1.0; fill: var(--card); }
-    .outcome-card.is-hl-prob .card-tick { stroke: var(--prob); stroke-dasharray: none; }
-    .outcome-card.is-hl-prob .card-bullet { fill: var(--prob); }
-    .outcome-card.is-hl-prob .card-horizon { fill: var(--prob); }
 
     /* Minimal e-ink zoom controls */
     #zoom-ctrl {
@@ -346,8 +353,9 @@
     .node-group.is-selected-outcome .node-label,
     .node-group.is-focused .node-label { font-weight: 600; }
 
-    /* Minimalist rounded outcome consequence cards */
-    .outcome-card { cursor: pointer; }
+    /* Minimalist rounded outcome consequence cards (monochrome shade = probability) */
+    .outcome-card { cursor: pointer; transition: opacity 0.2s; }
+    #stage.has-selection .outcome-card:not(.is-active) { opacity: 0.52; }
     .card-tick {
       stroke: var(--gray-line);
       stroke-width: 0.48;
@@ -355,19 +363,18 @@
       transition: stroke 0.2s;
     }
     .card-box {
-      fill: var(--bg);
       stroke: var(--gray-line);
       stroke-width: 0.7;
-      transition: stroke 0.2s, stroke-width 0.15s, fill 0.2s;
+      transition: stroke 0.2s, stroke-width 0.15s;
     }
     .card-bullet {
-      fill: var(--gray-text);
+      fill: var(--ink);
       font-size: 10.5px;
       font-weight: 450;
       transition: fill 0.2s;
     }
     .card-horizon {
-      fill: var(--gray-text);
+      fill: var(--half);
       font-size: 9px;
       font-weight: 600;
       letter-spacing: 0.05em;
@@ -377,11 +384,7 @@
     .outcome-card.is-active .card-tick,
     .outcome-card:hover .card-tick { stroke: var(--ink); stroke-dasharray: none; }
     .outcome-card.is-active .card-box,
-    .outcome-card:hover .card-box { fill: var(--card); stroke: var(--ink); stroke-width: 0.9; }
-    .outcome-card.is-active .card-bullet,
-    .outcome-card:hover .card-bullet { fill: var(--ink); }
-    .outcome-card.is-active .card-horizon,
-    .outcome-card:hover .card-horizon { fill: var(--half); }
+    .outcome-card:hover .card-box { stroke: var(--ink); stroke-width: 0.95; }
 
     /* Tooltip */
     #tooltip {
@@ -460,14 +463,16 @@
         <span class="legend-title">Legenda:</span>
         <span class="micro-legend">● Fakt · ○ Mechanizm · ◇ Warunek · ──→ Napędza · - -┤ Hamuje · ↺ Pętla</span>
         <span class="legend-sep"></span>
+        <span class="prob-legend" title="Im ciemniejsze monochromatyczne tło kafelka, tym wyższe szacowane prawdopodobieństwo scenariusza"><span class="prob-swatches"><span class="prob-sw s1"></span><span class="prob-sw s2"></span><span class="prob-sw s3"></span></span>Ciemniejszy kafelek = wyższe prawd.</span>
+        <span class="legend-sep"></span>
         <button class="legend-tab tab-media" id="tab-media" title="Podświetl obszar największego szumu medialnego"><span class="swatch"></span><span id="tab-media-lbl">Temat mediów</span></button>
-        <button class="legend-tab tab-prob" id="tab-prob" title="Podświetl najbardziej prawdopodobny scenariusz (szacunek)"><span class="swatch"></span><span id="tab-prob-lbl">Najprawdopodobniejszy</span></button>
       </div>
     </div>
     <div class="hdr-actions">
       <button class="btn" id="btn-details" style="display:none;">Szczegóły efektu</button>
       <button class="btn" id="btn-clear" style="display:none;">Wyczyść wybór</button>
       <button class="btn" id="btn-reload" title="Przeładuj dane (R)">↻ Odśwież</button>
+      <span class="hdr-updated" id="meta-updated"></span>
     </div>
   </header>
 
@@ -515,6 +520,9 @@
       }
 
       document.getElementById("map-title").textContent = data.meta.title;
+      if (data.meta && data.meta.updated) {
+        document.getElementById("meta-updated").textContent = `Updated: ${data.meta.updated}`;
+      }
 
       const ROLE_LABELS = {
         fact: "FAKT",
@@ -634,13 +642,10 @@
       }
 
       /* 2. STATE */
-      const state = { selectedOutcome: null, drawer: null, hlMedia: false, hlProbable: false };
+      const state = { selectedOutcome: null, drawer: null, hlMedia: false };
       const hlCfg = (data.meta && data.meta.highlights) || {};
       const hlMediaIds = new Set(((hlCfg.media && hlCfg.media.nodeIds) || []).filter((id) => nodeById.has(id)));
-      const hlProbOutcomeId = hlCfg.probable && nodeById.has(hlCfg.probable.outcomeId) ? hlCfg.probable.outcomeId : null;
-      const hlProbView = hlProbOutcomeId ? getOutcomeView(hlProbOutcomeId) : null;
       if (hlCfg.media && hlCfg.media.label) document.getElementById("tab-media-lbl").textContent = hlCfg.media.label;
-      if (hlCfg.probable && hlCfg.probable.label) document.getElementById("tab-prob-lbl").textContent = hlCfg.probable.label;
 
       /* 3. STATIC SVG RENDER (drawn ONCE, never recreated, never jumping) */
       const svg = d3.select("#stage");
@@ -943,8 +948,10 @@
           }
         });
 
-      // Render rounded consequence cards ONCE to the right of outcomes (with optional horizon badge)
+      // Render rounded consequence cards ONCE to the right of outcomes (monochrome fill = probability)
       const CARD_GAP = 46, CARD_W = 225, CARD_H = 70;
+      const probFillScale = d3.interpolateRgb("#eae9e4", "#b8b6ac");
+      const probFill = (p) => probFillScale(Math.max(0, Math.min(1, typeof p === "number" ? p : 0.25)));
       const cardNodes = outcomes.filter((o) => Array.isArray(o.consequences) && o.consequences.length);
       const cardSel = cardLayer.selectAll("g.outcome-card")
         .data(cardNodes, (d) => d.id)
@@ -955,7 +962,11 @@
         const gEl = d3.select(this);
         const cx = d.x + CARD_GAP, cy = d.y - CARD_H / 2;
         gEl.append("line").attr("class", "card-tick").attr("x1", d.x + 11).attr("y1", d.y).attr("x2", cx).attr("y2", d.y);
-        gEl.append("rect").attr("class", "card-box").attr("x", cx).attr("y", cy).attr("width", CARD_W).attr("height", CARD_H).attr("rx", 6).attr("ry", 6);
+        gEl.append("rect")
+          .attr("class", "card-box")
+          .attr("x", cx).attr("y", cy).attr("width", CARD_W).attr("height", CARD_H)
+          .attr("rx", 6).attr("ry", 6)
+          .attr("fill", probFill(d.prob));
         if (d.horizon) {
           gEl.append("text").attr("class", "card-horizon").attr("x", cx + CARD_W - 9).attr("y", cy + 12.5).text(d.horizon);
         }
@@ -1002,41 +1013,17 @@
           .attr("y", calloutY)
           .text((hlCfg.media && hlCfg.media.tag) || "TEMAT MEDIÓW");
       }
-      const probOutcomeNode = hlProbOutcomeId ? nodeById.get(hlProbOutcomeId) : null;
-      const probRegion = overlayLayer.append("g").attr("class", "hl-region hl-prob");
-      if (probOutcomeNode) {
-        const px = probOutcomeNode.x - 22;
-        const py = probOutcomeNode.y - CARD_H / 2 - 10;
-        const pw = CARD_GAP + CARD_W + 34;
-        const ph = CARD_H + 20;
-        probRegion.append("rect")
-          .attr("x", px).attr("y", py).attr("width", pw).attr("height", ph)
-          .attr("rx", 12).attr("ry", 12)
-          .attr("fill", "var(--prob-fill)")
-          .attr("stroke", "var(--prob-stroke)")
-          .attr("stroke-width", 1)
-          .attr("stroke-dasharray", "4 3");
-        probRegion.append("text")
-          .attr("class", "hl-region-tag is-prob")
-          .attr("x", px + 4)
-          .attr("y", py - 7)
-          .text((hlCfg.probable && hlCfg.probable.tag) || "NAJPRAWDOPODOBNIEJSZY SCENARIUSZ");
-      }
-
-      /* 4. STYLE UPDATE ONLY (3-tier contrast + optional legend overlays, zero movement) */
+      /* 4. STYLE UPDATE ONLY (3-tier contrast + optional media overlay, zero movement) */
       function updateStyles() {
         const hasSel = Boolean(state.selectedOutcome);
         const view = hasSel ? getOutcomeView(state.selectedOutcome) : null;
         const showMedia = state.hlMedia;
-        const showProb = state.hlProbable && Boolean(hlProbView);
 
         svg.classed("has-selection", hasSel);
         document.getElementById("btn-details").style.display = hasSel ? "inline-block" : "none";
         document.getElementById("btn-clear").style.display = hasSel ? "inline-block" : "none";
         document.getElementById("tab-media").classList.toggle("is-on", showMedia);
-        document.getElementById("tab-prob").classList.toggle("is-on", showProb);
         mediaRegion.classed("is-on", showMedia);
-        probRegion.classed("is-on", showProb);
 
         nodeSel
           .classed("is-support", (d) => hasSel && view.supportNodes.has(d.id))
@@ -1044,12 +1031,9 @@
           .classed("is-outcome-idle", (d) => !hasSel && outcomeIds.has(d.id))
           .classed("is-selected-outcome", (d) => d.id === state.selectedOutcome)
           .classed("is-focused", (d) => state.drawer && state.drawer.kind === "node" && state.drawer.id === d.id)
-          .classed("is-hl-media", (d) => showMedia && hlMediaIds.has(d.id) && !hasSel)
-          .classed("is-hl-prob", (d) => showProb && d.id === hlProbOutcomeId);
+          .classed("is-hl-media", (d) => showMedia && hlMediaIds.has(d.id) && !hasSel);
 
-        cardSel
-          .classed("is-active", (d) => !hasSel || d.id === state.selectedOutcome)
-          .classed("is-hl-prob", (d) => showProb && d.id === hlProbOutcomeId);
+        cardSel.classed("is-active", (d) => !hasSel || d.id === state.selectedOutcome);
 
         // Pick ONE winning edge per (target, family) to draw the single crisp arrowhead / T-bar
         const markerWinner = new Map();
@@ -1300,10 +1284,6 @@
 
       document.getElementById("tab-media").onclick = () => {
         state.hlMedia = !state.hlMedia;
-        updateStyles();
-      };
-      document.getElementById("tab-prob").onclick = () => {
-        state.hlProbable = !state.hlProbable;
         updateStyles();
       };
       document.getElementById("btn-details").onclick = () => { if (state.selectedOutcome) toggleDrawer("node", state.selectedOutcome); };

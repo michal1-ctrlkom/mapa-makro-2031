@@ -16,11 +16,6 @@ window.MAP_DATA = {
         label: "Temat mediów",
         tag: "SZUM MEDIALNY · CAPEX AI, PRĄD, LĘK AGI",
         nodeIds: ["boom_gpu", "bariera_energii", "gate_roi", "lobbing_agi", "protesty_nimby", "luka_roi", "skok_produktywnosci", "krach_capex"]
-      },
-      probable: {
-        label: "Najprawdopodobniejszy",
-        tag: "NAJPRAWDOPODOBNIEJSZY SCENARIUSZ (SZACUNEK)",
-        outcomeId: "dodruk_usd"
       }
     }
   },
@@ -439,6 +434,7 @@ window.MAP_DATA = {
       domain: "geopolityka",
       role: "outcome",
       horizon: "~2029",
+      prob: 0.30,
       consequences: [
         "Dłuższy cykl życia GPU",
         "Stabilne marże gigantów AI",
@@ -460,6 +456,7 @@ window.MAP_DATA = {
       domain: "rynek",
       role: "outcome",
       horizon: "~2031",
+      prob: 0.15,
       consequences: [
         "Skok produktywności i PKB",
         "Wyhamowanie wzrostu długu/PKB",
@@ -482,6 +479,7 @@ window.MAP_DATA = {
       domain: "rynek",
       role: "outcome",
       horizon: "~2031",
+      prob: 0.60,
       consequences: [
         "Umiarkowany wzrost 1–2%/rok",
         "Niskie stopy zwrotu z CapEx",
@@ -503,6 +501,7 @@ window.MAP_DATA = {
       domain: "rynek",
       role: "outcome",
       horizon: "~2029",
+      prob: 0.40,
       consequences: [
         "Głęboka korekta S&P 500 i SPV",
         "Obrona dolara kosztem bezrobocia",
@@ -524,6 +523,7 @@ window.MAP_DATA = {
       domain: "dlug",
       role: "outcome",
       horizon: "~2031",
+      prob: 0.85,
       consequences: [
         "Faza I: squeeze USD → Faza II: QE",
         "Utrwalona inflacja i drogie życie",
@@ -547,6 +547,7 @@ window.MAP_DATA = {
       domain: "geopolityka",
       role: "outcome",
       horizon: "~2030",
+      prob: 0.75,
       consequences: [
         "Spadek przemysłu ciężkiego w UE",
         "Zależność od AI USA i towarów Chin",
