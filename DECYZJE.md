@@ -4,7 +4,7 @@ Najnowsze na górze.
 
 ## 2026-12-13 — Trzy pasy tła: Fakty / Mechanizmy i warunki / Scenariusze
 - **Powód:** kierunek czytania mapy (od przyczyn do skutków) nie był widoczny na pierwszy rzut oka.
-- **Rozwiązanie:** w `index.html` pod grafem leżą 3 pasy na płaszczyźnie (przesuwają się z kamerą) z etykietami u góry, każdy odrobinę ciemniejszy od tła (`--zone-1..3`: #d9d8d1 → #cfcec6 → #c4c3ba), z ostrą granicą (przejście ~8 px) — pierwsza, bardziej miękka wersja była niewidoczna. Obwódki etykiet i wnętrza kropek biorą kolor swojego pasa (`--zone`), żeby nie było jasnych łatek. Środek nazwany „Mechanizmy i warunki”, bo zawiera mechanizmy i bramki „jeśli”.
+- **Rozwiązanie:** w `index.html` pod grafem leżą 3 pasy na płaszczyźnie (przesuwają się z kamerą) z etykietami u góry, każdy odrobinę ciemniejszy od tła (`--zone-1..3`: #dcdbd4 → #d5d4cc → #cccbc3), z szerokim miękkim przejściem (~48 px). Wersja 1 (różnice 4–5 jednostek) była niewidoczna, wersja 2 (ostre krawędzie, różnice do 11) wyglądała jak ciężkie bloki. Etykiety pasów nad napisem Trending News (wcześniej kolidowały). Obwódki etykiet i wnętrza kropek biorą kolor swojego pasa (`--zone`), żeby nie było jasnych łatek. Środek nazwany „Mechanizmy i warunki”, bo zawiera mechanizmy i bramki „jeśli”.
 
 ## 2026-12-13 — Etap 4: dziennik prognoz rozliczany wynikiem Briera
 - **Powód:** mapa nie daje sposobu sprawdzenia, czy cokolwiek przewiduje (raport spójności, wniosek 6).

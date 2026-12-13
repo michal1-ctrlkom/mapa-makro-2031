@@ -11,9 +11,9 @@
     :root {
       --bg: #e1e0db;
       /* 3 soft plane bands (facts -> mechanisms & conditions -> scenarios), each a touch darker than --bg */
-      --zone-1: #d9d8d1;
-      --zone-2: #cfcec6;
-      --zone-3: #c4c3ba;
+      --zone-1: #dcdbd4;
+      --zone-2: #d5d4cc;
+      --zone-3: #cccbc3;
       --card: #e6e5e0;
       --border: #c6c5be;
       --ink: #161615;
@@ -393,7 +393,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-anchor: middle;
-      opacity: 0.75;
+      opacity: 0.6;
       pointer-events: none;
     }
     .card-horizon {
@@ -1112,7 +1112,7 @@
         const b1 = (factX + Math.min(...mids.map((n) => n.x))) / 2;
         const b2 = (Math.max(...mids.map((n) => n.x)) + outX) / 2;
         const zoneAt = (x) => (x < b1 ? Z[0] : x < b2 ? Z[1] : Z[2]);
-        const FAR = 20000, BLEND = 8;
+        const FAR = 20000, BLEND = 48;
         const left = b1 - FAR, right = b2 + FAR;
         const off = (x) => (x - left) / (right - left);
         const grad = defs.append("linearGradient").attr("id", "zone-grad").attr("gradientUnits", "userSpaceOnUse")
@@ -1121,7 +1121,7 @@
           .forEach(([o, c]) => grad.append("stop").attr("offset", o).attr("stop-color", c));
         const zoneLayer = viewport.insert("g", ":first-child").attr("class", "zone-layer");
         zoneLayer.append("rect").attr("x", left).attr("y", minY - FAR).attr("width", right - left).attr("height", maxY - minY + 2 * FAR).attr("fill", "url(#zone-grad)");
-        const labelY = minY - (topLoops ? 36 + (topLoops - 1) * 20 + 30 : 44);
+        const labelY = minY - (topLoops ? 36 + topLoops * 20 + 40 : 66); // above the Trending News callout line
         const factLeft = Math.min(...facts.map((n) => n.x)) - 150;
         const cardRight = outX + CARD_GAP + CARD_W;
         [["FAKTY", (factLeft + b1) / 2], ["MECHANIZMY I WARUNKI", (b1 + b2) / 2], ["SCENARIUSZE", (b2 + cardRight) / 2]]
@@ -1381,7 +1381,7 @@
         const xs = nodes.map((n) => n.x), ys = nodes.map((n) => n.y);
         const minXb = Math.min(...xs) - 150;
         const maxXb = Math.max(...xs) + (cardNodes.length ? CARD_GAP + CARD_W + 24 : 90);
-        const topPad = (topLoops ? 36 + topLoops * 20 + 24 : 52) + 18;
+        const topPad = (topLoops ? 36 + topLoops * 20 + 24 : 52) + 36; // room for zone labels
         const botPad = botLoops ? 42 + botLoops * 20 + 24 : 58;
         const minYb = Math.min(...ys) - topPad, maxYb = Math.max(...ys) + botPad;
         const gw = Math.max(1, maxXb - minXb), gh = Math.max(1, maxYb - minYb);
