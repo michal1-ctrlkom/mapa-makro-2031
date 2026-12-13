@@ -304,7 +304,7 @@
     .node-hit { fill: transparent; }
 
     .dot-ring, .gate-diamond, .outcome-shield {
-      fill: var(--zone, var(--bg));
+      fill: var(--zone-fill, var(--zone, var(--bg)));
       stroke: var(--gray);
       stroke-width: 0.7;
       transition: stroke 0.2s, stroke-width 0.15s;
@@ -532,6 +532,12 @@
     .fc-import-lbl:hover { border-color: var(--ink); }
     .fc-msg { font-size: 11px; color: var(--half); width: 100%; }
     .fc-msg:empty { display: none; }
+    .fc-modes { display: flex; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .fc-mode { flex: 1; background: transparent; border: 0; font: inherit; font-size: 12px; font-weight: 500; color: var(--half); padding: 7px 10px; cursor: pointer; }
+    .fc-mode + .fc-mode { border-left: 1px solid var(--border); }
+    .fc-mode:hover { color: var(--ink); }
+    .fc-mode.is-on { background: var(--ink); color: var(--card); }
+    .fc-mine { font-size: 11px; color: var(--gray-text); }
   </style>
 </head>
 <body>
@@ -541,7 +547,7 @@
     </div>
     <div class="hdr-center">
       <button class="legend-tab tab-media" id="tab-media" title="Podświetl obszary największego szumu w wielkich mediach"><span class="swatch"></span><span id="tab-media-lbl">Trending News</span></button>
-      <button class="legend-tab tab-fc" id="tab-fc" title="Sprawdź swoją intuicję: pytania TAK/NIE z datą rozstrzygnięcia"><span class="swatch"></span>Twoje prognozy <span class="fc-count" id="fc-count"></span></button>
+      <button class="legend-tab tab-fc" id="tab-fc" title="Prognozy Claude’a na 11 pytań TAK/NIE i kalibracja własnych"><span class="swatch"></span>Prognozy <span class="fc-count" id="fc-count"></span></button>
     </div>
     <div class="hdr-actions">
       <button class="btn" id="btn-details" style="display:none;">Szczegóły efektu</button>
@@ -592,18 +598,22 @@
   <div id="fc-overlay" aria-hidden="true">
     <section id="fc-panel" role="dialog" aria-modal="true" aria-labelledby="fc-title">
       <div class="drawer-top">
-        <div><div class="badge">Kalibracja</div><h2 id="fc-title">Twoje prognozy</h2></div>
+        <div><div class="badge">11 pytań TAK/NIE</div><h2 id="fc-title">Prognozy</h2></div>
         <button class="btn" id="fc-close" title="Zamknij (Esc)">✕</button>
       </div>
+      <div class="fc-modes" role="tablist">
+        <button class="fc-mode" role="tab" data-mode="claude">Prognozy Claude’a</button>
+        <button class="fc-mode" role="tab" data-mode="kalibruj">Kalibruj — twoje prognozy</button>
+      </div>
       <p class="fc-intro" id="fc-intro"></p>
-      <details class="fc-how">
+      <details class="fc-how" id="fc-how">
         <summary>Jak oszacować, gdy nie wiesz?</summary>
         <ol>
           <li><b>Jak często:</b> zacznij od tego, jak często podobne zdarzenie zachodziło w przeszłości.</li>
           <li><b>Kierunek danych:</b> przesuń liczbę w górę lub w dół zależnie od tego, co dziś pokazują dane.</li>
           <li><b>Dziesięć światów:</b> wyobraź sobie 10 takich sytuacji. W ilu to się wydarzy? 3 z 10 = 30%.</li>
         </ol>
-        <p>Unikaj 0% i 100%. Liczba Claude’a i rynek odsłaniają się dopiero po zapisaniu, żeby cię nie kotwiczyły. Zapisanej odpowiedzi nie da się zmienić — tak liczy się uczciwy wynik.</p>
+        <p>Unikaj 0% i 100%. Zanim spojrzysz na liczbę Claude’a, spróbuj oszacować sam — cudza liczba łatwo „kotwiczy”.</p>
       </details>
       <div class="fc-summary" id="fc-summary"></div>
       <div id="fc-list"></div>
@@ -1186,10 +1196,11 @@
         if (!facts.length || !mids.length || !outcomes.length) return;
         const factX = Math.max(...facts.map((n) => n.x));
         const outX = Math.min(...outcomes.map((n) => n.x));
-        const b1 = (factX + Math.min(...mids.map((n) => n.x))) / 2;
-        const b2 = (Math.max(...mids.map((n) => n.x)) + outX) / 2;
+        // Hard band edges run exactly through the centres of the fact dots and the scenario dots
+        const b1 = factX;
+        const b2 = outX;
         const zoneAt = (x) => (x < b1 ? Z[0] : x < b2 ? Z[1] : Z[2]);
-        const FAR = 20000, BLEND = 48;
+        const FAR = 20000, BLEND = 0;
         const left = b1 - FAR, right = b2 + FAR;
         const off = (x) => (x - left) / (right - left);
         const grad = defs.append("linearGradient").attr("id", "zone-grad").attr("gradientUnits", "userSpaceOnUse")
@@ -1203,7 +1214,10 @@
         const cardRight = outX + CARD_GAP + CARD_W;
         [["FAKTY", (factLeft + b1) / 2], ["MECHANIZMY I WARUNKI", (b1 + b2) / 2], ["SCENARIUSZE", (b2 + cardRight) / 2]]
           .forEach(([t, x]) => zoneLayer.append("text").attr("class", "zone-label").attr("x", x).attr("y", labelY).text(t));
-        nodeSel.style("--zone", (d) => zoneAt(d.x));
+        // Dots sitting on an edge get a see-through fill, so the split runs visibly through their centre;
+        // their label halos keep the colour of the band the label sits in (fact labels left, scenarios right).
+        nodeSel.style("--zone", (d) => (d.role === "fact" ? Z[0] : d.role === "outcome" ? Z[2] : zoneAt(d.x)))
+          .style("--zone-fill", (d) => (d.role === "fact" || d.role === "outcome" ? "transparent" : null));
         edgeLayer.selectAll("g.edge-label-wrap").each(function () {
           const m = /translate\(([-\d.]+)/.exec(this.getAttribute("transform") || "");
           if (m) this.style.setProperty("--zone", zoneAt(parseFloat(m[1])));
@@ -1589,7 +1603,6 @@
         return e;
       }
       function fcMsg(t) { fcMsgEl.textContent = t; }
-      document.getElementById("fc-intro").textContent = (data.forecasts && data.forecasts.note) || "";
 
       function showNodeOnMap(id) {
         if (!nodeById.has(id)) return;
@@ -1599,11 +1612,31 @@
         ensureVisibleForDrawer("node", id);
       }
 
+      let fcMode = "claude"; // "claude" = Claude's forecasts first; "kalibruj" = your own, editable until resolution
+      const FC_INTRO = {
+        claude: "Prognozy Claude’a z 2026-12-13 i — gdzie istnieje — rynku. Każde pytanie ma datę i źródło rozstrzygnięcia; po rozstrzygnięciu pojawia się wynik Briera: (p − wynik)², 0 = idealnie, 0,25 = zawsze 50%.",
+        kalibruj: "Przesuń suwak, żeby zapisać swoją prognozę. Możesz ją zmieniać aż do terminu rozstrzygnięcia — liczy się ostatnia wersja. Wynik Briera pokaże, czyje liczby były lepsze."
+      };
+
+      function fcCell(k, v, cls) {
+        const c = el("div", "fc-cell" + (cls ? " " + cls : ""));
+        c.append(el("span", "fc-cell-k", k), el("span", "fc-cell-v", v));
+        return c;
+      }
+
       function renderFc() {
+        document.querySelectorAll(".fc-mode").forEach((b) => {
+          const on = b.dataset.mode === fcMode;
+          b.classList.toggle("is-on", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        document.getElementById("fc-intro").textContent = FC_INTRO[fcMode];
+        document.getElementById("fc-how").style.display = fcMode === "kalibruj" ? "" : "none";
         fcList.replaceChildren();
         FC.forEach((f, i) => {
           const a = fcAnswers[f.id];
           const done = isResolved(f);
+          const open = !done && todayIso < f.resolve.date;
           const card = el("div", "fc-item");
           const head = el("div", "fc-head");
           head.append(el("span", "fc-num", `P${i + 1}`), el("span", null, `rozstrzygnięcie ${f.resolve.date}`));
@@ -1615,82 +1648,96 @@
             head.append(b);
           }
           card.append(head, el("div", "fc-q", f.q), labeled("fc-now", "Stan dziś: ", f.now));
-          const hints = el("ul", "fc-hints");
-          [["Jak często: ", f.hintBase], ["Kierunek danych: ", f.hintTrend]].forEach(([k, v]) => {
-            const li = el("li");
-            li.append(el("b", null, k), document.createTextNode(v));
-            hints.append(li);
-          });
-          card.append(hints);
 
-          const open = !a && !done && todayIso < f.resolve.date;
-          if (open) {
-            const row = el("div", "fc-input");
-            const range = el("input");
-            Object.assign(range, { type: "range", min: 1, max: 99, step: 1, value: 50 });
-            range.setAttribute("aria-label", `Twoje prawdopodobieństwo, pytanie P${i + 1}`);
-            const out = el("span", "fc-val is-idle", "przesuń suwak");
-            const save = el("button", "btn fc-save", "Zapisz");
-            save.disabled = true;
-            range.oninput = () => { out.textContent = pctTxt(range.value); out.classList.remove("is-idle"); save.disabled = false; };
-            save.onclick = () => {
-              fcAnswers[f.id] = { p: Number(range.value), at: todayIso };
-              if (!fcStore()) fcMsg("Przeglądarka nie pozwala zapisać odpowiedzi (tryb prywatny?). Użyj eksportu.");
-              renderFc();
-            };
-            row.append(el("span", "fc-lbl", "NIE"), range, el("span", "fc-lbl", "TAK"), out, save);
-            card.append(row);
-          } else {
-            if (!a) card.append(el("div", "fc-locked", done ? "Pytanie już rozstrzygnięte — odpowiedź po fakcie nie liczy się do wyniku." : "Termin minął — pytanie czeka na rozliczenie."));
-            const cmp = el("div", "fc-cmp");
-            const cell = (k, v, cls) => {
-              const c = el("div", "fc-cell" + (cls ? " " + cls : ""));
-              c.append(el("span", "fc-cell-k", k), el("span", "fc-cell-v", v));
-              return c;
-            };
-            cmp.append(cell("Ty", a ? pctTxt(a.p) : "—", "is-you"), cell("Claude", pctTxt(f.claude)), cell("Rynek", f.market ? pctTxt(f.market.p) : "—"));
-            card.append(cmp, labeled("fc-why", "Claude: ", f.why));
-            if (f.market) card.append(labeled("fc-why", "Rynek: ", f.market.note));
-            if (done) {
-              const parts = [a ? `Ty ${fmtB(brier(a.p, f.outcome))}` : null, `Claude ${fmtB(brier(f.claude, f.outcome))}`, f.market ? `rynek ${fmtB(brier(f.market.p, f.outcome))}` : null].filter(Boolean);
-              card.append(labeled("fc-res", `Wynik: ${f.outcome ? "TAK" : "NIE"}. `, `Brier: ${parts.join(", ")} (niżej = lepiej).`));
+          if (fcMode === "kalibruj") {
+            const hints = el("ul", "fc-hints");
+            [["Jak często: ", f.hintBase], ["Kierunek danych: ", f.hintTrend]].forEach(([k, v]) => {
+              const li = el("li");
+              li.append(el("b", null, k), document.createTextNode(v));
+              hints.append(li);
+            });
+            card.append(hints);
+            if (open) {
+              const row = el("div", "fc-input");
+              const range = el("input");
+              Object.assign(range, { type: "range", min: 1, max: 99, step: 1, value: a ? a.p : 50 });
+              range.setAttribute("aria-label", `Twoje prawdopodobieństwo, pytanie P${i + 1}`);
+              const out = el("span", "fc-val" + (a ? "" : " is-idle"), a ? pctTxt(a.p) : "przesuń suwak");
+              range.oninput = () => { out.textContent = pctTxt(range.value); out.classList.remove("is-idle"); };
+              range.onchange = () => {
+                fcAnswers[f.id] = { p: Number(range.value), at: todayIso };
+                if (!fcStore()) fcMsg("Przeglądarka nie pozwala zapisać odpowiedzi (tryb prywatny?). Użyj eksportu.");
+                mine.textContent = `zapisano ${todayIso}`;
+                const yv = card.querySelector(".fc-cell.is-you .fc-cell-v");
+                if (yv) yv.textContent = pctTxt(range.value);
+                updateFcSummary();
+              };
+              row.append(el("span", "fc-lbl", "NIE"), range, el("span", "fc-lbl", "TAK"), out);
+              const mine = el("div", "fc-mine", a ? `zapisano ${a.at}` : "jeszcze bez twojej odpowiedzi");
+              card.append(row, mine);
+            } else {
+              card.append(el("div", "fc-locked", done ? "Pytanie rozstrzygnięte — odpowiedzi już się nie zmienia." : "Termin minął — pytanie czeka na rozliczenie."));
             }
-            const src = el("div", "fc-src", a ? `Zapisano ${a.at} · rozstrzyga: ` : "Rozstrzyga: ");
-            const ln = el("a", null, f.resolve.source);
-            Object.assign(ln, { href: f.resolve.url, target: "_blank", rel: "noopener" });
-            src.append(ln);
-            card.append(src);
           }
+
+          const cmp = el("div", "fc-cmp");
+          cmp.append(fcCell("Claude", pctTxt(f.claude)), fcCell("Rynek", f.market ? pctTxt(f.market.p) : "—"));
+          if (a || fcMode === "kalibruj") cmp.append(fcCell("Ty", a ? pctTxt(a.p) : "—", "is-you"));
+          card.append(cmp);
+          if (fcMode === "claude") {
+            card.append(labeled("fc-why", "Dlaczego: ", f.why));
+            if (f.market) card.append(labeled("fc-why", "Rynek: ", f.market.note));
+          }
+          if (done) {
+            const parts = [`Claude ${fmtB(brier(f.claude, f.outcome))}`, f.market ? `rynek ${fmtB(brier(f.market.p, f.outcome))}` : null, a ? `Ty ${fmtB(brier(a.p, f.outcome))}` : null].filter(Boolean);
+            card.append(labeled("fc-res", `Wynik: ${f.outcome ? "TAK" : "NIE"}. `, `Brier: ${parts.join(", ")} (niżej = lepiej).`));
+          }
+          const src = el("div", "fc-src", "Rozstrzyga: ");
+          const ln = el("a", null, f.resolve.source);
+          Object.assign(ln, { href: f.resolve.url, target: "_blank", rel: "noopener" });
+          src.append(ln);
+          card.append(src);
           fcList.append(card);
         });
+        updateFcSummary();
+      }
 
+      function updateFcSummary() {
         const answered = FC.filter((f) => fcAnswers[f.id]);
-        const scored = answered.filter(isResolved);
-        document.getElementById("fc-count").textContent = `${answered.length}/${FC.length}`;
-        let txt = `Odpowiedziano: ${answered.length} z ${FC.length}.`;
-        if (scored.length) {
-          const avg = (fn) => fmtB(scored.reduce((sum, f) => sum + fn(f), 0) / scored.length);
-          txt += ` Rozliczone: ${scored.length}. Średni Brier — Ty ${avg((f) => brier(fcAnswers[f.id].p, f.outcome))}, Claude ${avg((f) => brier(f.claude, f.outcome))} (niżej = lepiej; 0,25 = zawsze 50%).`;
+        const resolved = FC.filter(isResolved);
+        document.getElementById("fc-count").textContent = answered.length ? `· twoje ${answered.length}/${FC.length}` : "";
+        const avg = (list, fn) => fmtB(list.reduce((sum, f) => sum + fn(f), 0) / list.length);
+        let txt;
+        if (resolved.length) {
+          txt = `Rozliczone: ${resolved.length} z ${FC.length}. Średni Brier Claude’a: ${avg(resolved, (f) => brier(f.claude, f.outcome))}`;
+          const mine = resolved.filter((f) => fcAnswers[f.id]);
+          if (mine.length) txt += `; na pytaniach z twoją odpowiedzią (${mine.length}) — Ty ${avg(mine, (f) => brier(fcAnswers[f.id].p, f.outcome))}, Claude ${avg(mine, (f) => brier(f.claude, f.outcome))}`;
+          txt += " (niżej = lepiej; 0,25 = zawsze 50%).";
         } else {
-          const next = FC.filter((f) => !isResolved(f)).map((f) => f.resolve.date).sort()[0];
-          if (next) txt += ` Nic jeszcze nie rozliczone — pierwsze pytanie zamyka się ${next}.`;
+          const next = FC.map((f) => f.resolve.date).sort()[0];
+          txt = `Nic jeszcze nie rozliczone — pierwsze pytanie zamyka się ${next}.`;
         }
+        txt += ` Twoje odpowiedzi: ${answered.length} z ${FC.length}.`;
         document.getElementById("fc-summary").textContent = txt;
       }
 
-      function openFc() {
+      function openFc(mode = "claude") {
+        fcMode = mode;
         fcMsg("");
         renderFc();
         fcOverlay.classList.add("open");
         fcOverlay.setAttribute("aria-hidden", "false");
         document.getElementById("fc-close").focus();
       }
+      document.querySelectorAll(".fc-mode").forEach((b) => {
+        b.onclick = () => { fcMode = b.dataset.mode; fcMsg(""); renderFc(); document.getElementById("fc-panel").scrollIntoView({ block: "start" }); };
+      });
       function closeFc() {
         fcOverlay.classList.remove("open");
         fcOverlay.setAttribute("aria-hidden", "true");
       }
       const isFcOpen = () => fcOverlay.classList.contains("open");
-      document.getElementById("tab-fc").onclick = openFc;
+      document.getElementById("tab-fc").onclick = () => openFc("claude");
       document.getElementById("fc-close").onclick = closeFc;
       fcOverlay.addEventListener("click", (ev) => { if (ev.target === fcOverlay) closeFc(); });
       document.getElementById("fc-export").onclick = () => {

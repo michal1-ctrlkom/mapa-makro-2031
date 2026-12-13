@@ -2,6 +2,10 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Ostre granice pasów i okno prognoz „najpierw Claude”
+- **Pasy tła:** granice są ostre i biegną dokładnie przez środki kropek faktów i kropek scenariuszy; te kropki mają przezroczyste wnętrze, więc podział widać w ich środku (decyzja użytkownika).
+- **Okno prognoz:** otwiera się na liczbach Claude’a i rynku z uzasadnieniem; na górze przełącznik „Kalibruj”, w którym własne odpowiedzi zapisują się automatycznie i można je zmieniać do terminu rozstrzygnięcia (wcześniej: ukryte liczby Claude’a i odpowiedź bez zmian). Ryzyko: kotwiczenie na liczbie Claude’a — w podpowiedziach jest prośba, by najpierw oszacować samemu. Prywatny `DZIENNIK_PROGNOZ.md` dalej działa bez poprawek.
+
 ## 2026-12-14 — Okno „Twoje prognozy” na stronie
 - **Powód:** dziennik prognoz w pliku .md służy tylko autorowi; okno pozwala każdemu odwiedzającemu sprawdzić własną kalibrację wobec Claude’a i rynku. Przy wypełnianiu dziennika podpowiedzi pisane z pamięci rozjechały się z danymi (P3, P9), więc podpowiedzi muszą pochodzić z jednego źródła.
 - **Rozwiązanie:** pytania przeniesione do `data.js` (`forecasts`), panel w `index.html` (suwak 1–99, liczba Claude’a i rynek odsłaniane po zapisie, odpowiedzi bez możliwości zmiany, wynik Briera po rozstrzygnięciu, eksport/wczytanie pliku JSON). Odpowiedzi tylko w localStorage przeglądarki — bez serwera i danych osobowych. Walidator sprawdza kontrakt prognoz i ostrzega o pytaniach po terminie bez wyniku.

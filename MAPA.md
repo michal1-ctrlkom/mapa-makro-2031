@@ -11,6 +11,7 @@
 - **Dziennik prognoz założony:** [`DZIENNIK_PROGNOZ.md`](DZIENNIK_PROGNOZ.md) — 11 pytań TAK/NIE z datami i źródłami, prognozy rynku i Claude’a; **do uzupełnienia kolumna „Ty”**. Pierwsze rozliczenie: 2027-03-31.
 - **Twoje prognozy wpisane (2026-12-14)** w kolumnie „Ty”.
 - **Okno „Twoje prognozy” (na `main`, opublikowane 2026-12-14):** pytania z dziennika w `data.js` (`forecasts`), panel na stronie z suwakiem, odsłanianiem Claude’a i rynku po zapisie oraz wynikiem Briera.
+- **Okno prognoz „najpierw Claude” + ostre granice pasów (gałąź `wyglad/granice-i-kalibracja`, czeka na merge).**
 - **📍 Następny krok:** Etap 3 (ostrzeżenia walidatora o źródłach i etykietach). Otwarte pytanie: czy `spowolnienie` potrzebuje własnej bramki.
 
 ## Kolejka pozostałych tematów (otwieramy dopiero, gdy wynikną z grafu)

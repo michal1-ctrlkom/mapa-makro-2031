@@ -15,7 +15,7 @@ Interaktywna mapa przyczynowo-skutkowa makroekonomii i geopolityki (2026–2031)
 - **Jak czytać i nawigować:**
   - Kliknij dowolny scenariusz (kropkę `◎` lub kafelek po prawej) — podświetla się ścieżka napędzająca (`──→`), hamulce (`- -┤`) i zamknięte pętle zwrotne (`↺+`/`↺−`). Klik w puste tło lub `Esc` odznacza wszystko.
   - Ciemniejszy monochromatyczny kafelek = wyższa zgodność bieżących wskaźników (`FRED / Kalshi / Eurostat`, pomiar `2026-12-13`) ze scenariuszem — nie prognoza na 2031.
-  - Przycisk **`Twoje prognozy`** otwiera okno kalibracji: 11 pytań TAK/NIE z datą rozstrzygnięcia, suwak 1–99%, liczba Claude’a i rynek odsłaniane po zapisie, wynik Briera po rozstrzygnięciu. Odpowiedzi zostają w przeglądarce (eksport/wczytanie pliku JSON).
+  - Przycisk **`Prognozy`** otwiera okno z 11 pytaniami TAK/NIE: najpierw liczby Claude’a i rynku z uzasadnieniem, a w trybie **Kalibruj** własny suwak 1–99% (zmienialny do terminu rozstrzygnięcia) i wynik Briera po rozstrzygnięciu. Odpowiedzi zostają w przeglądarce (eksport/wczytanie pliku JSON).
   - Przycisk **`Trending News`** u góry podświetla radialnym gradientem TOP 10 tematów tygodnia wg wyświetleń Wikipedii (7 dni vs 4 tygodnie).
   - Kliknięcie aktywnego węzła, linii lub `Szczegóły efektu` otwiera prawą szufladę z opisem, metrykami, kontrargumentem i źródłami. Skróty: `1`–`6` (scenariusze), `0` (całość), `+`/`-` (zoom), `←`/`→` (przesuw), `Esc`, `R`.
 

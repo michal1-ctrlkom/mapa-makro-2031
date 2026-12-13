@@ -49,7 +49,7 @@ window.MAP_DATA = {
   },
   forecasts: {
     created: "2026-12-13",
-    note: "Pytania TAK/NIE z datą i źródłem rozstrzygnięcia. Liczba Claude’a i rynek odsłaniają się dopiero po zapisaniu twojej odpowiedzi. Wynik w skali Briera: (p − wynik)², 0 = idealnie, 0,25 = zawsze 50%.",
+    note: "Pytania TAK/NIE z datą i źródłem rozstrzygnięcia. Panel pokazuje najpierw liczby Claude’a i rynku; w trybie „Kalibruj” można zapisywać i zmieniać własne (do terminu rozstrzygnięcia). Wynik w skali Briera: (p − wynik)², 0 = idealnie, 0,25 = zawsze 50%.",
     items: [
       {
         id: "p1",
