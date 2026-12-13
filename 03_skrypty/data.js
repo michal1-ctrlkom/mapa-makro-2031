@@ -879,6 +879,13 @@ window.MAP_DATA = {
       logic: "Rosnący ciężar odsetek i deficyt 6,2% PKB podnoszą poprzeczkę wzrostu PKB potrzebnego do stabilizacji długu."
     },
     {
+      source: "pulapka_dlugu",
+      target: "plaska_dekada",
+      kind: "blocks",
+      label: "deficyt 6,2% PKB",
+      logic: "Nawet spokojny scenariusz środka (wzrost 1–2% bez krachu) jest podkopywany przez deficyt 6,2% PKB i rosnące odsetki USA."
+    },
+    {
       source: "demografia_klincz",
       target: "ai_splaca_dlug",
       kind: "blocks",
