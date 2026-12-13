@@ -480,7 +480,7 @@
     </div>
     <div class="hdr-actions">
       <button class="btn" id="btn-details" style="display:none;">Szczegóły efektu</button>
-      <span class="prob-legend" title="Im ciemniejsze monochromatyczne tło kafelka, tym wyższe szacowane prawdopodobieństwo scenariusza"><span class="prob-swatches"><span class="prob-sw s1"></span><span class="prob-sw s2"></span><span class="prob-sw s3"></span></span>Ciemniejszy kafelek = wyższe prawd.</span>
+      <span class="prob-legend" title="Im ciemniejsze tło kafelka, tym większa zgodność bieżących danych (FRED / Kalshi / Eurostat) ze scenariuszem — nie prognoza na 2031"><span class="prob-swatches"><span class="prob-sw s1"></span><span class="prob-sw s2"></span><span class="prob-sw s3"></span></span>Ciemniejszy kafelek = sygnały dziś</span>
     </div>
   </header>
 
@@ -695,6 +695,7 @@
       } else if (hlCfg.media && Array.isArray(hlCfg.media.nodeIds)) {
         hlCfg.media.nodeIds.forEach((id) => { if (nodeById.has(id)) mediaWeights.set(id, 0.7); });
       }
+      const mediaStats = (hlCfg.media && hlCfg.media.stats) || {};
       const hlMediaIds = new Set(mediaWeights.keys());
       const mediaRank = new Map();
       [...mediaWeights.entries()]
@@ -1014,7 +1015,11 @@
         }
       });
 
-      const probTag = (d) => (d.role === "outcome" && typeof d.prob === "number" ? ` · ~${Math.round(d.prob * 100)}% prawd.` : "");
+      const probTag = (d) => (
+        d.role === "outcome"
+          ? (typeof d.prob === "number" ? ` · ${Math.round(d.prob * 100)}% sygnałów dziś` : " · brak danych FRED")
+          : ""
+      );
 
       nodeSel
         .on("mouseenter", (ev, d) => showTip("node", d.id, `${ROLE_LABELS[d.role] || d.role} · ${d.domainLabel}${probTag(d)}`, d.label, d.hover))
@@ -1031,16 +1036,12 @@
       // Render rounded consequence cards ONCE to the right of outcomes (title header + divider + 3 bullets, wide monochrome scale = probability)
       const CARD_GAP = 20, CARD_W = 264, CARD_H = 82;
       const probFillScale = d3.interpolateRgb("#fcfbf7", "#64625a");
-      const probFill = (p) => {
-        const raw = typeof p === "number" ? p : 0.25;
-        const norm = Math.max(0, Math.min(1, (raw - 0.12) / 0.76));
-        return probFillScale(norm);
-      };
+      const probFill = (p) => (typeof p === "number" ? probFillScale(Math.max(0, Math.min(1, p))) : "#f4f3ee");
       const cardNodes = outcomes.filter((o) => Array.isArray(o.consequences) && o.consequences.length);
       const cardSel = cardLayer.selectAll("g.outcome-card")
         .data(cardNodes, (d) => d.id)
         .join("g")
-        .attr("class", (d) => `outcome-card${typeof d.prob === "number" && d.prob >= 0.80 ? " is-dark" : ""}`);
+        .attr("class", (d) => `outcome-card${typeof d.prob === "number" && d.prob >= 0.78 ? " is-dark" : ""}`);
 
       cardSel.each(function (d) {
         const gEl = d3.select(this);
@@ -1181,7 +1182,8 @@
         document.getElementById("tt-tag").textContent = tag || "";
         const mEl = document.getElementById("tt-media");
         if (state.hlMedia && kind === "node" && mediaRank.has(id)) {
-          mEl.textContent = `TOP ${mediaRank.get(id)} · TRENDING NEWS`;
+          const stat = mediaStats[id];
+          mEl.textContent = `TOP ${mediaRank.get(id)} · TRENDING NEWS${stat ? ` (${stat})` : ""}`;
           mEl.style.display = "block";
         } else {
           mEl.style.display = "none";

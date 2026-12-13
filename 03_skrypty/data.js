@@ -14,18 +14,30 @@ window.MAP_DATA = {
     highlights: {
       media: {
         label: "Trending News",
-        tag: "TRENDING NEWS · CAPEX AI, LĘK AGI, PRĄD",
+        tag: "TRENDING NEWS (WIKI 7D VS 4 TYG.) · TOP 1: FED / WARSH (3,0×)",
         weights: {
-          boom_gpu: 1.0,
-          lobbing_agi: 0.9,
-          krach_capex: 0.85,
-          gate_roi: 0.75,
-          bariera_energii: 0.7,
-          skok_produktywnosci: 0.55,
-          luka_roi: 0.5,
-          monopol_tsmc: 0.4,
-          blokada_asml: 0.35,
-          protesty_nimby: 0.3
+          gate_fed: 1.0,
+          nadwyzka_chin: 0.62,
+          wojna_open_weight: 0.59,
+          lobbing_agi: 0.58,
+          zbrojenia_ue: 0.54,
+          skok_produktywnosci: 0.50,
+          surowce_krytyczne: 0.45,
+          pulapka_dlugu: 0.43,
+          boom_gpu: 0.42,
+          plaska_dekada: 0.35
+        },
+        stats: {
+          gate_fed: "3,01× · 57,3 tys. (Warsh 6,29×)",
+          nadwyzka_chin: "1,20× · 10,6 tys.",
+          wojna_open_weight: "1,04× · 25,5 tys.",
+          lobbing_agi: "1,08× · 14,3 tys.",
+          zbrojenia_ue: "0,96× · 23,6 tys.",
+          skok_produktywnosci: "1,18× · 2,2 tys.",
+          surowce_krytyczne: "0,89× · 13,2 tys.",
+          pulapka_dlugu: "1,01× · 3,8 tys.",
+          boom_gpu: "0,72× · 91,5 tys. (max wolumen)",
+          plaska_dekada: "0,96× · 4,6 tys."
         }
       }
     }
@@ -445,7 +457,8 @@ window.MAP_DATA = {
       domain: "geopolityka",
       role: "outcome",
       horizon: "~2029",
-      prob: 0.30,
+      prob: null,
+      signalNote: "brak wskaźników makro w FRED (zależy od sieci i kontroli chipów)",
       consequences: [
         "Dłuższy cykl życia GPU",
         "Stabilne marże gigantów AI",
@@ -467,7 +480,8 @@ window.MAP_DATA = {
       domain: "rynek",
       role: "outcome",
       horizon: "~2031",
-      prob: 0.15,
+      prob: 0.33,
+      signalNote: "1/3 sygnały FRED (produktywność 2,4%, PKB kw/kw 4,3%, 10y 4,93%)",
       consequences: [
         "Skok produktywności i PKB",
         "Wyhamowanie wzrostu długu/PKB",
@@ -490,7 +504,8 @@ window.MAP_DATA = {
       domain: "rynek",
       role: "outcome",
       horizon: "~2031",
-      prob: 0.60,
+      prob: 0.80,
+      signalNote: "4/5 sygnały FRED (PKB +2,3%, bezrobocie 4,0%, HY 3,76%, CPI 3,7%)",
       consequences: [
         "Umiarkowany wzrost 1–2%/rok",
         "Niskie stopy zwrotu z CapEx",
@@ -512,7 +527,8 @@ window.MAP_DATA = {
       domain: "rynek",
       role: "outcome",
       horizon: "~2029",
-      prob: 0.40,
+      prob: 0.70,
+      signalNote: "3,5/5 sygnały FRED/Kalshi (77% podwyżka Fed, HY +1,06 pkt, USD +5,5%)",
       consequences: [
         "Głęboka korekta S&P 500 i SPV",
         "Obrona dolara kosztem bezrobocia",
@@ -534,7 +550,8 @@ window.MAP_DATA = {
       domain: "dlug",
       role: "outcome",
       horizon: "~2031",
-      prob: 0.85,
+      prob: 0.10,
+      signalNote: "0,5/5 sygnały FRED/Kalshi (tylko VIX 26,2; brak QE, 1% szans na obniżkę)",
       consequences: [
         "Faza I: squeeze USD → Faza II: QE",
         "Utrwalona inflacja i drogie życie",
@@ -558,7 +575,8 @@ window.MAP_DATA = {
       domain: "geopolityka",
       role: "outcome",
       horizon: "~2030",
-      prob: 0.75,
+      prob: 1.00,
+      signalNote: "3/3 sygnały Eurostat (DE -2,6% r/r, EA20 -0,9%, chemia 78,0)",
       consequences: [
         "Spadek przemysłu ciężkiego w UE",
         "Zależność od AI USA i towarów Chin",
