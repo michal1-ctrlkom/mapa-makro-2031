@@ -12,6 +12,7 @@
 - **Twoje prognozy wpisane (2026-12-14)** w kolumnie „Ty”.
 - **Okno „Twoje prognozy” (na `main`, opublikowane 2026-12-14):** pytania z dziennika w `data.js` (`forecasts`), panel na stronie z suwakiem, odsłanianiem Claude’a i rynku po zapisie oraz wynikiem Briera.
 - **Okno prognoz „najpierw Claude” + ostre granice pasów (na `main`, opublikowane 2026-12-14).**
+- **Audyt połączeń (2026-12-14):** [`audyt_polaczen_2026-12-14.md`](audyt_polaczen_2026-12-14.md) — niezależna recenzja (Gemini 4 Neon) + weryfikacja Claude’a: 6 błędów potwierdzonych (A1–A6), 6 decyzji do podjęcia (B1–B6). Nic jeszcze nie wdrożone.
 - **📍 Następny krok:** Etap 3 (ostrzeżenia walidatora o źródłach i etykietach). Otwarte pytanie: czy `spowolnienie` potrzebuje własnej bramki.
 
 ## Kolejka pozostałych tematów (otwieramy dopiero, gdy wynikną z grafu)

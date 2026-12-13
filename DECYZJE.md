@@ -2,6 +2,11 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Niezależny audyt połączeń zamiast pętli poprawek
+- **Powód:** chcemy sprawdzić rzetelność połączeń oczami, które nie znają naszych założeń; walidator łapie tylko błędy formalne.
+- **Rozwiązanie:** jedna runda recenzji innego dostawcy (Gemini 4 Neon XHigh w Antigravity, tylko do odczytu; Codex GPT-6 Astra był niedostępny na koncie), z limitem +3 węzłów netto. Claude zweryfikował tezy i podzielił je na błędy potwierdzone (A), decyzje dyskusyjne (B) i przesady recenzenta (C). Wynik: `audyt_polaczen_2026-12-14.md`.
+- **Najważniejsze odkrycie:** reguła z Etapu 2 „presje wchodzą do bramki” przesadziła — presje *kierunkowe* (dług, demografia) wspierają w widoku obie odpowiedzi bramki Fed, przez co scenariusze kryzysowe nie mają hamulców. Do poprawienia w jednej zmianie razem z resztą decyzji.
+
 ## 2026-12-14 — Ostre granice pasów i okno prognoz „najpierw Claude”
 - **Pasy tła:** granice są ostre i biegną dokładnie przez środki kropek faktów i kropek scenariuszy; te kropki mają przezroczyste wnętrze, więc podział widać w ich środku (decyzja użytkownika) Przy ostrych krawędziach wystarczy mniejszy kontrast: `--zone-1..3` = #dedcd7 → #d9d8d1 → #d3d2ca.
 - **Okno prognoz:** otwiera się na liczbach Claude’a i rynku z uzasadnieniem; na górze przełącznik „Kalibruj”, w którym własne odpowiedzi zapisują się automatycznie i można je zmieniać do terminu rozstrzygnięcia (wcześniej: ukryte liczby Claude’a i odpowiedź bez zmian). Ryzyko: kotwiczenie na liczbie Claude’a — w podpowiedziach jest prośba, by najpierw oszacować samemu. Prywatny `DZIENNIK_PROGNOZ.md` dalej działa bez poprawek.
