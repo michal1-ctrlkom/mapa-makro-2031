@@ -10,7 +10,7 @@
 - **Etap 2 zrobiony i opublikowany (merge do `main`, 2026-12-13):** dług, demografia i szok chipowy wchodzą do bramki `gate_fed` zamiast bezpośrednio do `dodruk_usd` → recesja i dodruk mają po 18 węzłów w stożku przyczyn (było 17 vs 18, a dodruk omijał bramkę). Usunięty dubel `protesty_nimby ┤ skok_produktywnosci` → **30 węzłów, 51 relacji**.
 - **Dziennik prognoz założony:** [`DZIENNIK_PROGNOZ.md`](DZIENNIK_PROGNOZ.md) — 11 pytań TAK/NIE z datami i źródłami, prognozy rynku i Claude’a; **do uzupełnienia kolumna „Ty”**. Pierwsze rozliczenie: 2027-03-31.
 - **Twoje prognozy wpisane (2026-12-14)** w kolumnie „Ty”.
-- **Okno „Twoje prognozy” (gałąź `funkcje/okno-prognoz`, czeka na merge):** pytania z dziennika w `data.js` (`forecasts`), panel na stronie z suwakiem, odsłanianiem Claude’a i rynku po zapisie oraz wynikiem Briera.
+- **Okno „Twoje prognozy” (na `main`, opublikowane 2026-12-14):** pytania z dziennika w `data.js` (`forecasts`), panel na stronie z suwakiem, odsłanianiem Claude’a i rynku po zapisie oraz wynikiem Briera.
 - **📍 Następny krok:** Etap 3 (ostrzeżenia walidatora o źródłach i etykietach). Otwarte pytanie: czy `spowolnienie` potrzebuje własnej bramki.
 
 ## Kolejka pozostałych tematów (otwieramy dopiero, gdy wynikną z grafu)
