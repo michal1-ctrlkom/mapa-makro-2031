@@ -13,8 +13,8 @@ window.MAP_DATA = {
     activeNodeId: "gate_fed",
     highlights: {
       media: {
-        label: "Temat mediów",
-        tag: "SZUM MEDIALNY · CAPEX AI, PRĄD, LĘK AGI",
+        label: "Trending News",
+        tag: "TRENDING NEWS · CAPEX AI, LĘK AGI, PRĄD",
         weights: {
           boom_gpu: 1.0,
           lobbing_agi: 0.9,

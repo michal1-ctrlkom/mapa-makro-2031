@@ -17,9 +17,9 @@
       --gray: #9a9992;
       --gray-line: #cac9c2;
       --gray-text: #8a8983;
-      --media: #9e5a44;
-      --media-fill: rgba(158, 90, 68, 0.09);
-      --media-stroke: rgba(158, 90, 68, 0.38);
+      --media: #b84426;
+      --media-fill: rgba(184, 68, 38, 0.12);
+      --media-stroke: rgba(184, 68, 38, 0.48);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,53 +37,29 @@
     }
 
     header {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       gap: 14px;
       padding: 10px 22px;
       border-bottom: 1px solid var(--border);
       z-index: 20;
-      flex-wrap: wrap;
     }
-    .hdr-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .hdr-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-self: start; }
+    .hdr-center { display: flex; align-items: center; justify-self: center; }
     header h1 { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
-    .legend-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .legend-title {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink);
-    }
-    .micro-legend {
-      font-size: 10.5px;
-      color: var(--half);
-      letter-spacing: 0.01em;
-    }
-    .legend-sep {
-      width: 1px;
-      height: 14px;
-      background: var(--border);
-      margin: 0 2px;
-    }
     .legend-tab {
       background: transparent;
       color: var(--half);
       border: 1px solid var(--border);
       border-radius: 4px;
-      padding: 2px 8px;
-      font-size: 10.5px;
+      padding: 3px 10px;
+      font-size: 11px;
       font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       transition: border-color 0.15s, color 0.15s, background 0.15s;
     }
     .legend-tab .swatch {
@@ -124,7 +100,7 @@
     .prob-sw.s1 { background: #f0efe9; }
     .prob-sw.s2 { background: #c7c5bc; }
     .prob-sw.s3 { background: #9c9a90; }
-    .hdr-actions { display: flex; align-items: center; gap: 8px; }
+    .hdr-actions { display: flex; align-items: center; gap: 8px; justify-self: end; }
     .hdr-updated {
       font-size: 10.5px;
       color: var(--half);
@@ -293,18 +269,16 @@
     .edge-group.is-focused .edge-label-wrap,
     .edge-group:hover .edge-label-wrap { opacity: 1; }
 
-    .edge-label-bg { fill: var(--bg); }
-    .edge-group.is-loop.is-support .edge-label-bg {
-      fill: var(--card);
-      stroke: var(--ink);
-      stroke-width: 0.65;
-    }
     .edge-label-text {
       fill: var(--half);
       font-size: 9.5px;
       font-weight: 500;
       text-anchor: middle;
       dominant-baseline: central;
+      paint-order: stroke;
+      stroke: var(--bg);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
     }
     .edge-group.is-support .edge-label-text,
     .edge-group.is-focused .edge-label-text,
@@ -474,18 +448,13 @@
   <header>
     <div class="hdr-left">
       <h1 id="map-title">Mapa Makro 2026–2031</h1>
-      <div class="legend-bar" aria-label="Legenda">
-        <span class="legend-title">Legenda:</span>
-        <span class="micro-legend">● Fakt · ○ Mechanizm · ◇ Warunek · ──→ Napędza · - -┤ Hamuje · ↺ Pętla</span>
-        <span class="legend-sep"></span>
-        <span class="prob-legend" title="Im ciemniejsze monochromatyczne tło kafelka, tym wyższe szacowane prawdopodobieństwo scenariusza"><span class="prob-swatches"><span class="prob-sw s1"></span><span class="prob-sw s2"></span><span class="prob-sw s3"></span></span>Ciemniejszy kafelek = wyższe prawd.</span>
-        <span class="legend-sep"></span>
-        <button class="legend-tab tab-media" id="tab-media" title="Podświetl obszar największego szumu medialnego"><span class="swatch"></span><span id="tab-media-lbl">Temat mediów</span></button>
-      </div>
+      <span class="prob-legend" title="Im ciemniejsze monochromatyczne tło kafelka, tym wyższe szacowane prawdopodobieństwo scenariusza"><span class="prob-swatches"><span class="prob-sw s1"></span><span class="prob-sw s2"></span><span class="prob-sw s3"></span></span>Ciemniejszy kafelek = wyższe prawd.</span>
+    </div>
+    <div class="hdr-center">
+      <button class="legend-tab tab-media" id="tab-media" title="Podświetl obszary największego szumu w wielkich mediach"><span class="swatch"></span><span id="tab-media-lbl">Trending News</span></button>
     </div>
     <div class="hdr-actions">
       <button class="btn" id="btn-details" style="display:none;">Szczegóły efektu</button>
-      <button class="btn" id="btn-clear" style="display:none;">Wyczyść wybór</button>
       <button class="btn" id="btn-reload" title="Przeładuj dane (R)">↻ Odśwież</button>
       <span class="hdr-updated" id="meta-updated"></span>
     </div>
@@ -704,13 +673,14 @@
       const svg = d3.select("#stage");
       const defs = svg.append("defs");
 
-      // Soft radial gradient around individual media-hype nodes (scaled in radius & intensity by media weight)
+      // Soft radial gradient around individual media-hype nodes (high contrast between top headlines and minor mentions)
       const mediaGrad = defs.append("radialGradient")
         .attr("id", "media-glow")
         .attr("cx", "50%").attr("cy", "50%").attr("r", "50%");
-      mediaGrad.append("stop").attr("offset", "0%").attr("stop-color", "#9e5a44").attr("stop-opacity", 0.24);
-      mediaGrad.append("stop").attr("offset", "45%").attr("stop-color", "#9e5a44").attr("stop-opacity", 0.10);
-      mediaGrad.append("stop").attr("offset", "100%").attr("stop-color", "#9e5a44").attr("stop-opacity", 0);
+      mediaGrad.append("stop").attr("offset", "0%").attr("stop-color", "#b84426").attr("stop-opacity", 0.44);
+      mediaGrad.append("stop").attr("offset", "38%").attr("stop-color", "#b84426").attr("stop-opacity", 0.20);
+      mediaGrad.append("stop").attr("offset", "72%").attr("stop-color", "#b84426").attr("stop-opacity", 0.05);
+      mediaGrad.append("stop").attr("offset", "100%").attr("stop-color", "#b84426").attr("stop-opacity", 0);
 
       // Open arrowheads (drives / branch / feedback)
       [["arr-gray", "--gray-line"], ["arr-half", "--half"], ["arr-ink", "--ink"]].forEach(([id, col]) => {
@@ -939,7 +909,6 @@
           });
         }
         const lw = gEl.append("g").attr("class", "edge-label-wrap").attr("transform", `translate(${pos.x}, ${pos.y})`);
-        lw.append("rect").attr("class", "edge-label-bg").attr("rx", e.kind === "feedback" ? 8 : 2).attr("x", -w / 2).attr("y", -7.5).attr("width", w).attr("height", 15);
         lw.append("text").attr("class", "edge-label-text").text(label);
       });
 
@@ -1066,8 +1035,8 @@
         let sumW = 0, sumWX = 0, sumWY = 0;
         mediaNodes.forEach((n) => {
           const w = mediaWeights.get(n.id) || 0.5;
-          const r = 74 + w * 54; // minimum 74px, up to 128px for the loudest media topics
-          const op = 0.35 + w * 0.65; // lighter for minor topics, deeper for major media headlines
+          const r = 74 + Math.pow(w, 1.4) * 54; // minimum 74px, clearly larger for top headlines
+          const op = 0.14 + Math.pow(w, 2.0) * 0.86; // strong visual separation between TOP and secondary topics
           mediaRegion.append("circle")
             .attr("cx", n.x)
             .attr("cy", n.y)
@@ -1102,7 +1071,6 @@
 
         svg.classed("has-selection", hasSel);
         document.getElementById("btn-details").style.display = hasSel ? "inline-block" : "none";
-        document.getElementById("btn-clear").style.display = hasSel ? "inline-block" : "none";
         document.getElementById("tab-media").classList.toggle("is-on", showMedia);
         mediaRegion.classed("is-on", showMedia);
 
@@ -1370,7 +1338,6 @@
         updateStyles();
       };
       document.getElementById("btn-details").onclick = () => { if (state.selectedOutcome) toggleDrawer("node", state.selectedOutcome); };
-      document.getElementById("btn-clear").onclick = () => selectOutcome(null);
       document.getElementById("btn-reload").onclick = () => window.location.reload();
       document.getElementById("btn-close").onclick = () => { state.drawer = null; updateStyles(); };
       document.getElementById("btn-zin").onclick = () => zoomBy(1.22);
