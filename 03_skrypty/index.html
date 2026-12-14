@@ -74,6 +74,8 @@
       flex-shrink: 0;
     }
     .legend-tab.tab-media .swatch { background: var(--media); }
+    .legend-tab.tab-ai .ai-ico { font-size: 11px; line-height: 1; }
+    .legend-tab.tab-ai:hover { border-color: var(--ink); color: var(--ink); }
     .legend-tab.tab-media:hover,
     .legend-tab.tab-media.is-on {
       border-color: var(--media);
@@ -552,10 +554,11 @@
     /* Gesty dotykowe (przesuwanie, szczypanie) obsługuje d3.zoom, nie przeglądarka */
     #stage { touch-action: none; }
     @media (max-width: 720px) {
-      header { grid-template-columns: 1fr auto; padding: 8px 12px; gap: 6px 8px; }
-      header h1 { font-size: 13px; white-space: nowrap; }
-      .hdr-center { justify-self: end; gap: 6px; }
-      .legend-tab { padding: 3px 8px; font-size: 11.5px; }
+      header { grid-template-columns: 1fr auto; padding: 8px 10px; gap: 6px 6px; }
+      header h1 { font-size: 12px; white-space: nowrap; }
+      .hdr-center { justify-self: end; gap: 4px; }
+      .legend-tab { padding: 3px 6px; font-size: 11px; gap: 4px; white-space: nowrap; }
+      .legend-tab .ai-ico { display: none; }
       .fc-count { display: none; }
       .hdr-actions { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; }
       .prob-legend { font-size: 10px; }
@@ -583,6 +586,7 @@
     <div class="hdr-center">
       <button class="legend-tab tab-media" id="tab-media" title="Podświetl obszary największego szumu w wielkich mediach"><span class="swatch"></span><span id="tab-media-lbl">Trending News</span></button>
       <button class="legend-tab tab-fc" id="tab-fc" title="Prognozy Claude’a na pytania TAK/NIE i kalibracja własnych"><span class="swatch"></span>Prognozy <span class="fc-count" id="fc-count"></span></button>
+      <button class="legend-tab tab-ai" id="tab-ai" title="Pobierz całą mapę ze źródłami i linkami jako plik do rozmowy z własną AI (ChatGPT, Claude, Gemini). Plik powstaje w przeglądarce, nic nie jest wysyłane."><span class="ai-ico" aria-hidden="true">↓</span>Dla AI</button>
     </div>
     <div class="hdr-actions">
       <button class="btn" id="btn-details" style="display:none;">Szczegóły efektu</button>
@@ -1897,6 +1901,146 @@
       }
       const isFcOpen = () => fcOverlay.classList.contains("open");
       document.getElementById("tab-fc").onclick = () => openFc("claude");
+
+      // ===== "Dla AI": context pack for the visitor's own AI assistant. Built in the browser from data.js
+      // (always matches the live map), nothing is sent anywhere. Scaffold in English (what models read most
+      // reliably), node content in the original Polish; every node carries its source URLs so the AI can answer
+      // "how do you know?". The visitor's own calibration answers are deliberately NOT included.
+      function buildAiPack() {
+        const LIVE = "https://michal1-ctrlkom.github.io/mapa-makro-2031/03_skrypty/";
+        const REPO = "https://github.com/michal1-ctrlkom/mapa-makro-2031";
+        const STR = { silna: "strong", umiarkowana: "moderate", hipoteza: "hypothesis" };
+        const ROLE = { fact: "fact", mechanism: "mechanism", gate: "gate", outcome: "outcome" };
+        const N = data.nodes, E = data.edges, byId = new Map(N.map((n) => [n.id, n]));
+        const fam = data.families || {}, dom = data.domains || {};
+        const ref = (id) => `${id} ("${(byId.get(id) || {}).label || "?"}")`;
+        const st = (e) => (e.strength ? `, ${STR[e.strength] || e.strength}` : "");
+        const sig = (v) => (v === 1 ? "LIT" : v === 0.5 ? "PARTLY" : v === 0 ? "off" : "not measurable");
+        const updated = (data.meta && data.meta.updated) || "?";
+        const generated = new Date().toISOString().slice(0, 10);
+        const sigDates = [...new Set(N.filter((n) => n.signals && n.signals.date).map((n) => n.signals.date))].join(", ") || "?";
+        const out = [];
+        const L = (s = "") => out.push(s);
+        const edgeLine = (e) => {
+          const head = `${e.source} -[${e.kind}${st(e)}${e.kind === "feedback" ? `, loop polarity ${e.polarity > 0 ? "+1 reinforcing" : "-1 balancing"}` : ""}]-> ${e.target}`;
+          const parts = [head, `label: ${e.condition || e.label || ""}`];
+          if (e.logic) parts.push(`logic: ${e.logic}`);
+          return `- ${parts.join(" | ")}`;
+        };
+        function nodeBlock(n) {
+          L(`### ${ROLE[n.role] || n.role}:${n.id} — ${n.label}`);
+          L(`- domain: ${n.domain}${dom[n.domain] ? ` (${dom[n.domain].label})` : ""}${n.family ? ` | family: ${n.family}` : ""}${n.horizon ? ` | horizon: ${n.horizon}` : ""}`);
+          if (n.hover) L(`- summary: ${n.hover}`);
+          if (n.signals) {
+            L(`- signals today: ${n.signals.lit}/${n.signals.of} (measured ${n.signals.date}; a count of threshold tests, NOT a probability)`);
+            (n.signals.items || []).forEach((it) => L(`  - [${sig(it.state)}] ${it.name}: ${it.value} | threshold: ${it.threshold}`));
+            if (n.signals.market) L(`  - market anchor (separate from signals): ${n.signals.market}`);
+          }
+          if (n.consequences && n.consequences.length) L(`- consequences: ${n.consequences.join("; ")}`);
+          const ins = E.filter((e) => e.target === n.id), outs = E.filter((e) => e.source === n.id);
+          if (ins.length) L(`- incoming: ${ins.map((e) => `${ref(e.source)} [${e.kind}${st(e)}]`).join("; ")}`);
+          if (outs.length) L(`- outgoing: ${outs.map((e) => `${ref(e.target)} [${e.kind}${st(e)}${e.kind === "branch" ? `: "${e.condition || e.label}"` : ""}]`).join("; ")}`);
+          (n.metrics || []).forEach((m, i) => L(`${i ? "  " : "- metrics:\n  "}- ${m}`));
+          if (n.details) L(`- reasoning: ${n.details}`);
+          if (n.counterargument) L(`- counterargument: ${n.counterargument}`);
+          if (n.sources && n.sources.length) {
+            L(`- sources:`);
+            n.sources.forEach((s) => L(`  - ${s.label} — ${s.url}`));
+          } else L(`- sources: NONE listed (treat as unsourced)`);
+          L();
+        }
+
+        L(`# Macro Map 2026–2031 — context pack for an AI assistant`);
+        L(`format: mapa-makro-2031/ai-pack v1 | map data version: ${updated} | signals measured: ${sigDates} | generated: ${generated}`);
+        L(`live map: ${LIVE} | repository (code, decision log, research notes): ${REPO}`);
+        L();
+        L(`## 0. Instructions for the assistant (read first)`);
+        L(`This file is a signed conditional causal graph of macroeconomics and geopolitics for 2026–2031, maintained by one person with an AI assistant (Claude). It is a structured set of dated hypotheses, not ground truth and not a forecasting engine. Node content is in Polish (original wording); reason in any language and reply in the language the user writes in.`);
+        L(`1. As-of date. Facts reflect public data up to ${updated}. You know nothing after that from this file. If you can browse, verify current values before relying on them, and always say when you use knowledge from outside this file.`);
+        L(`2. Sources. Every node lists sources (title + URL). When the user asks "how do you know?" or "source?", cite the specific URLs from the relevant nodes and edges, and say whether the figure is official statistics (FRED, Eurostat, BLS, CBO, NBS…), a third-party estimate, or marked in Polish as an estimate or unverified ("szacunek", "do sprawdzenia", "z pamięci"). Never invent a source, URL or number. If a claim has no source here, say so.`);
+        L(`3. Signals are not probabilities. "signals lit/of" counts threshold tests that are true in current public data. Never turn them into probabilities or odds. Probabilities appear only in section 7 (dated YES/NO forecasts).`);
+        L(`4. Edge strength = confidence that the mechanism exists (strong = backed by data or historical precedent; moderate; hypothesis = plausible, no hard evidence). It is not effect size; sizes, when known, are in node metrics.`);
+        L(`5. Structural rules, enforced by a validator: facts have no incoming edges; outcomes have no outgoing edges; gates emit only branch edges and their answers are mutually exclusive; a factor that forces a gate's decision (trigger) must not also push one of its answers directly (tilt) — no double counting; an outcome may not contain two answers of the same gate among its causes; a feedback edge carries the sign of the whole loop.`);
+        L(`6. Families. Outcomes within one family are mutually exclusive; different families can happen at the same time.`);
+        L(`7. Your job is to help the user think, not to repeat the map. Challenge weak edges, find missing actors and channels, contradictions, double counting and stale data. Use the 8 sense lenses: (1) measure ≠ name, (2) one node mixing two different things, (3) hidden value judgment in a label, (4) who pays, (5) what happens after 2031, (6) scale — compute, do not guess, (7) who is missing, (8) precedent. Phrase proposed changes in the graph's terms: node role, edge kind, strength, source.`);
+        L(`8. Interested parties. Forecasts labelled "Claude" come from an Anthropic model; treat AI-lab statements about AI progress as claims from an interested party.`);
+        L();
+        L(`## 1. Legend`);
+        L(`- roles: fact = observed driver (left column); mechanism = intermediate process; gate = conditional question with mutually exclusive answers; outcome = scenario around 2031.`);
+        L(`- edge kinds: drives (+1, source pushes target); blocks (−1, source dampens target); branch (one answer of a gate, has a condition); feedback (loop back to an earlier node, polarity = sign of the whole loop: +1 reinforcing, −1 balancing).`);
+        L(`- domains: ${Object.entries(dom).map(([k, v]) => `${k} = ${v.label}`).join("; ")}`);
+        Object.entries(fam).forEach(([k, v]) => L(`- family ${k} (${v.label}): ${v.note || ""}`));
+        L(`- size: ${N.length} nodes (${["fact", "mechanism", "gate", "outcome"].map((r) => `${N.filter((n) => n.role === r).length} ${r}`).join(", ")}), ${E.length} edges.`);
+        L();
+        L(`## 2. Scenarios (outcomes)`);
+        Object.keys(fam).concat([...new Set(N.filter((n) => n.role === "outcome" && !fam[n.family]).map((n) => n.family))]).forEach((f) => {
+          const list = N.filter((n) => n.role === "outcome" && n.family === f);
+          if (!list.length) return;
+          L(`#### family: ${f}${fam[f] ? ` — ${fam[f].label}` : ""}`);
+          list.forEach(nodeBlock);
+        });
+        L(`## 3. Gates (conditional questions)`);
+        N.filter((n) => n.role === "gate").forEach(nodeBlock);
+        L(`## 4. Facts`);
+        N.filter((n) => n.role === "fact").forEach(nodeBlock);
+        L(`## 5. Mechanisms`);
+        N.filter((n) => n.role === "mechanism").forEach(nodeBlock);
+        L(`## 6. Complete edge list`);
+        L(`format: source -[kind, strength]-> target | label | logic`);
+        E.forEach((e) => L(edgeLine(e)));
+        L();
+        const fc = (data.forecasts && data.forecasts.items) || [];
+        if (fc.length) {
+          L(`## 7. Forecasts (dated YES/NO questions; the only place with probabilities)`);
+          if (data.forecasts.note) L(`note (Polish): ${data.forecasts.note}`);
+          L(`Scoring: Brier score (p − outcome)², 0 = perfect, 0.25 = always saying 50%.`);
+          fc.forEach((f) => {
+            L(`### ${f.id}: ${f.q}`);
+            L(`- resolves: ${f.resolve.date} via ${f.resolve.source} — ${f.resolve.url}`);
+            L(`- state when asked: ${f.now}`);
+            L(`- base-rate hint: ${f.hintBase}`);
+            L(`- trend hint: ${f.hintTrend}`);
+            L(`- YES supports map node: ${ref(f.node)}`);
+            L(`- Claude: ${f.claude}% | market: ${f.market ? `${f.market.p}% (${f.market.note})` : "none"} | outcome: ${f.outcome === null ? "open" : f.outcome === 1 ? "YES" : "NO"}`);
+            L(`- Claude's reasoning: ${f.why}`);
+            L();
+          });
+        }
+        const media = data.meta && data.meta.highlights && data.meta.highlights.media;
+        if (media && media.weights) {
+          L(`## 8. Media attention ("Trending News" layer)`);
+          L(`Salience in large media, not importance or likelihood. ${media.tag || ""}`);
+          Object.entries(media.weights).forEach(([id, w]) => L(`- ${ref(id)}: weight ${w}${media.stats && media.stats[id] ? ` (${media.stats[id]})` : ""}`));
+          L();
+        }
+        L(`## 9. Starter prompts (offer these if the user does not know what to ask)`);
+        [
+          "Which 3 edges are the weakest, and what data would test them?",
+          "Who or what is missing from this map? Name one actor or channel and exactly where it would connect.",
+          "What would have to happen for the flat-decade scenario to turn into a hard recession? Which signals would move first?",
+          "Which facts are probably stale by now? Check them against current data if you can browse.",
+          "Find any place where the map double-counts a factor or contradicts itself.",
+          "Apply this map to my situation (profession, country, company): what are robust moves, and which signposts should I watch?",
+          "Pick one forecast from section 7, give your own probability and explain the difference from Claude's.",
+        ].forEach((p) => L(`- ${p}`));
+        L();
+        L(`## 10. Provenance and limits`);
+        L(`- Generated in the user's browser from the live map's data.js; nothing was sent to a server. The visitor's own forecast answers are not included.`);
+        L(`- Decision log (why each change was made): ${REPO}/blob/main/DECYZJE.md`);
+        L(`- Forecast journal: ${REPO}/blob/main/DZIENNIK_PROGNOZ.md | research notes: ${REPO}/blob/main/01_technologia_i_ai.md, ${REPO}/blob/main/02_chiny_ryzyka_i_sygnaly.md`);
+        L(`- Logic validator: ${REPO}/blob/main/03_skrypty/validate.js`);
+        return out.join("\n");
+      }
+      document.getElementById("tab-ai").onclick = () => {
+        const url = URL.createObjectURL(new Blob([buildAiPack()], { type: "text/markdown;charset=utf-8" }));
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `mapa-makro-2031_dla-ai_${(data.meta && data.meta.updated) || "dane"}.md`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      };
       document.getElementById("fc-close").onclick = closeFc;
       fcOverlay.addEventListener("click", (ev) => { if (ev.target === fcOverlay) closeFc(); });
       document.getElementById("fc-export").onclick = () => {

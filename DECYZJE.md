@@ -2,6 +2,12 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Przycisk „Dla AI”: mapa jako plik do rozmowy z własną AI
+- **Prośba użytkownika:** plik do pobrania ze strony, który można podłączyć pod własną AI i z nią rozmawiać; musi mieć źródła z linkami (pytanie „skąd to wiesz?”), ma być pisany dla AI, nie dla człowieka.
+- **Decyzja:** generator w `index.html` (`buildAiPack`) składa Markdown w przeglądarce z `data.js` — jedno źródło prawdy, więc plik nigdy się nie rozjedzie z mapą. Szkielet i instrukcje po angielsku (modele czytają go najpewniej), treść węzłów w oryginale po polsku (bez tłumaczenia, które mogłoby zniekształcić liczby).
+- **Zawartość:** instrukcja dla AI (data stanu, cytuj konkretne URL-e, nie wymyślaj źródeł, sygnały ≠ prawdopodobieństwo, siła strzałki ≠ wielkość efektu, zasady walidatora, 8 soczewek, AI-laby jako strona zainteresowana) → legenda → scenariusze, bramki, fakty, mechanizmy (każdy z wejściami/wyjściami, danymi, kontrargumentem i źródłami) → pełna lista strzałek z logiką → prognozy P1–P12 → warstwa mediów → pytania na start → pochodzenie pliku. Pomiar 2026-12-14: ok. 102 tys. znaków, 129 linków, 0 węzłów bez źródeł.
+- **Prywatność:** odpowiedzi odwiedzającego z trybu Kalibruj nie są dołączane (zostają w jego przeglądarce).
+
 ## 2026-12-14 — Chiny jako bramka „Dokąd trafi nadmiar Chin?” (K10)
 - **Decyzja użytkownika:** droga A (bramka) zamiast osobnej rodziny wyników. Powód: wyniki w grafie są końcowe (niezmiennik 4), więc rodzina „Chiny” nie mogłaby pokazać skutków dla Europy — a to one są dla mapy najważniejsze.
 - **Zmiana:** fakt `slabosc_chin` „Kryzys nieruchomości i samorządów Chin” → bramka `gate_chiny` (wyzwalacz, silna) z trzema odpowiedziami: EKSPORT → `nadwyzka_chin` (dawny fakt, teraz mechanizm „Eksport nadwyżek z Chin”), ZAMKNIĘCIE → `twarde_ladowanie_chin` (┤ adaptacja UE, hipoteza), KONSUMPCJA → `konsumpcja_chin` (→ adaptacja UE, hipoteza).
