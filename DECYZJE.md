@@ -2,6 +2,10 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Sygnały: tylko dwa stany kropek
+- **Uwaga użytkownika:** oznaczenia niejasne — nie wiadomo, co znaczy pełna, pół i pusta kropka; do tego czcionka rysowała ● i ○ w różnych rozmiarach.
+- **Decyzja:** sygnał jest zapalony albo nie (pełna / pusta kropka rysowana jako jednakowe kółko SVG), obok liczba „3/5”. Dawny stan częściowy (0,5) to teraz tylko uwaga „blisko progu” w panelu i w pliku „Dla AI”; nie liczy się do wyniku ani do historii. Skutek dziś: twarda recesja 2/4 → 1/4, AI stabilizuje dług 0,5/4 → 0/4.
+
 ## 2026-12-14 — Sygnały: jeden skrypt w repo, historia od 2000 r., kropki zamiast ciemnego kafelka
 - **Problem (pytanie użytkownika „skąd są sygnały i jak to wytłumaczyć”):** sygnały policzono raz (13 XII) skryptem spoza gita i wklejono ręcznie do `data.js`; progów nie sprawdzono na historii, więc „3 z 5” nic nie mówiło; ciemny kafelek wyglądał jak prawdopodobieństwo.
 - **Decyzja (wariant B, bez automatu — użytkownik woli ręczną aktualizację raz na jakiś czas):** `03_skrypty/sygnaly.py` pobiera FRED / Eurostat / Kalshi, liczy sygnały na dziś i co miesiąc od 2000 r., zapisuje `signals.js` (PL + EN, z linkiem do serii). `data.js` nie ma już pola `signals`. Dwuklik `aktualizuj_sygnaly.bat`.

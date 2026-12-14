@@ -366,7 +366,16 @@ def t_chem(up):
 
 
 def T(fn, kind, name, thr, src):
+    # Dwa stany na stronie: zapalony albo nie. Dawny stan "czesciowy" (0.5) to teraz tylko uwaga "blisko progu",
+    # nie liczy sie do wyniku — polowki byly dla czytelnika niejasne (decyzja 2026-12-14).
+    thr = {"pl": thr["pl"].replace(" (pełny) / ", "; blisko progu: ").replace(" (częściowy)", ""),
+           "en": thr["en"].replace(" (full) / ", "; near threshold: ").replace(" (partial)", "")}
     return {"fn": fn, "kind": kind, "name": name, "thr": thr, "src": src}
+
+
+def binary(st):
+    """(stan 0/1/None, blisko progu?) z wyniku testu 0 / 0.5 / 1 / None"""
+    return (None, False) if st is None else (1 if st == 1 else 0, st == 0.5)
 
 
 K, TR = "koniunktura", "trend"
@@ -469,12 +478,13 @@ def main():
         items, hist_states = [], []
         for t in tests:
             st, val = t["fn"](S, asof, True)
-            hs = [t["fn"](S, m, False)[0] for m in months]
+            st, near = binary(st)
+            hs = [binary(t["fn"](S, m, False)[0])[0] for m in months]
             hist_states.append(hs)
             meas = [(m, s) for m, s in zip(months, hs) if s is not None]
             base = round(sum(1 for _, s in meas if s > 0) / len(meas), 3) if meas else None
             it = {"name": t["name"]["pl"], "value": val["pl"] if val else "brak odczytu", "threshold": t["thr"]["pl"],
-                  "state": st, "kind": t["kind"], "src": t["src"],
+                  "state": st, "near": near, "kind": t["kind"], "src": t["src"],
                   "base": base, "since": meas[0][0].strftime("%Y-%m") if meas else None, "months": len(meas),
                   "en": {"name": t["name"]["en"], "value": val["en"] if val else "no reading", "threshold": t["thr"]["en"]}}
             items.append(it)
@@ -504,7 +514,7 @@ def main():
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write("// WYGENEROWANE przez 03_skrypty/sygnaly.py — nie edytuj recznie. Aktualizacja: python 03_skrypty/sygnaly.py\n")
         f.write("// Sygnaly = testy progowe na publicznych danych (FRED, Eurostat, Kalshi). To NIE jest prawdopodobienstwo.\n")
-        f.write("// base = odsetek miesiecy od `since`, w ktorych sygnal sie swiecil (choc czesciowo); hist = scenariusz jako calosc.\n")
+        f.write("// base = odsetek miesiecy od `since`, w ktorych sygnal sie swiecil; near = blisko progu (nie liczy sie); hist = scenariusz jako calosc.\n")
         f.write("window.MAP_SIGNALS = " + json.dumps(out, ensure_ascii=False, indent=1) + ";\n")
 
     fmt = lambda x: f"{x:g}".replace(".", ",")
@@ -516,7 +526,7 @@ def main():
         print(f"\n{oid}: {fmt(o['lit'])}/{o['of']}{ch}{h}")
         for it in o["items"]:
             b = f"{it['base']:.0%} mies. od {it['since']}" if it["base"] is not None else "brak historii"
-            print(f"   [{fmt(it['state'])}] {it['name']}: {it['value']}  | próg: {it['threshold']} | w historii: {b}")
+            print(f"   [{'●' if it['state'] else ('○ blisko' if it['near'] else '○')}] {it['name']}: {it['value']}  | próg: {it['threshold']} | w historii: {b}")
         if "market" in o:
             print("   " + o["market"]["pl"])
     print(f"\nZapisano {OUT}. Dalej: node 03_skrypty/validate.js")

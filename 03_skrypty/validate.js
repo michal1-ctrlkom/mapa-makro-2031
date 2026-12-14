@@ -158,8 +158,8 @@ for (const o of outcomes) {
   if (sg !== null && sg !== undefined) {
     const ok = typeof sg.lit === "number" && Number.isInteger(sg.of) && sg.of > 0 && sg.lit >= 0 && sg.lit <= sg.of && Array.isArray(sg.items) && sg.items.length === sg.of && /^\d{4}-\d{2}-\d{2}$/.test(sg.date || "")
       && Math.abs(sg.items.reduce((a, it) => a + it.state, 0) - sg.lit) < 1e-9
-      && sg.items.every((it) => [0, 0.5, 1].includes(it.state) && it.name && it.threshold && it.en && it.en.name && (it.kind === "trend" || it.kind === "koniunktura"));
-    if (!ok) errors.push(`Kontrakt wyniku: '${o.id}' ma niepoprawne sygnaly w signals.js (lit = suma stanow, items.length === of, date rrrr-mm-dd, kazdy sygnal z name, threshold, kind i en).`);
+      && Number.isInteger(sg.lit) && sg.items.every((it) => [0, 1].includes(it.state) && typeof it.near === "boolean" && it.name && it.threshold && it.en && it.en.name && (it.kind === "trend" || it.kind === "koniunktura"));
+    if (!ok) errors.push(`Kontrakt wyniku: '${o.id}' ma niepoprawne sygnaly w signals.js (stany tylko 0 lub 1, lit = suma stanow, items.length === of, date rrrr-mm-dd, kazdy sygnal z name, threshold, kind i en).`);
   }
 }
 
