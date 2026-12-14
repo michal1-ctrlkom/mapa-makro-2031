@@ -340,8 +340,7 @@ window.MAP_DATA = {
       role: "fact",
       hover: "Tajwańskie TSMC produkuje ~90% najbardziej zaawansowanych chipów AI i pakowania CoWoS; fabryki w Arizonie pokryją do 2030 r. tylko ułamek popytu.",
       metrics: [
-        "TSMC (Tajwan, dane BCG/SIA i analizy 2025–26): ~90–95% rynku najbardziej zaawansowanych akceleratorów AI i pakowania CoWoS",
-        "Wojny celne USA–Chiny: już dziś podbijają koszty sprzętu, serwerów i dywersyfikacji łańcuchów dostaw"
+        "TSMC (Tajwan, dane BCG/SIA i analizy 2025–26): ~90–95% rynku najbardziej zaawansowanych akceleratorów AI i pakowania CoWoS"
       ],
       details: "Cały amerykański boom AI wisi na jednym geograficznym punkcie awarii na Tajwanie. Mimo budowy fabryk w Arizonie pełna niezależność sprzętowa USA nie nastąpi przed końcem dekady.",
       counterargument: "Wzajemna zależność („tarcza krzemowa”) oraz ogromny koszt gospodarczy i militarny blokady Tajwanu dla samych Chin nadal silnie odstraszają Pekin.",
@@ -442,11 +441,11 @@ window.MAP_DATA = {
       label: "Luka ROI i drogie hale",
       domain: "rynek",
       role: "mechanism",
-      hover: "Drogie obejścia sieci, miedź, blokady NIMBY i wojna cenowa API nie pokrywają szybkiej amortyzacji kupionych GPU.",
+      hover: "Drogie obejścia sieci i wojna cenowa API nie pokrywają szybkiej amortyzacji kupionych GPU.",
       metrics: [
         "Amortyzacja księgowa: 5–6 lat vs szybkie starzenie sprzętu i presja cenowa modeli open-weight"
       ],
-      details: "Gdy klastry Blackwell generują miliardowe odpisy, a przyłącza, własny gaz, miedź i lokalne protesty podbijają koszty budowy, marże czystych laboratoriów AI pękają.",
+      details: "Gdy klastry Blackwell generują miliardowe odpisy, a przyłącza i własny gaz podbijają koszty budowy, marże czystych laboratoriów AI pękają.",
       counterargument: "Chmury (AWS, Azure, GCP) zarabiają na rosnącym wolumenie zapytań agentowych (paradoks Jevonsa), a po oczyszczeniu fizyczne hale zostają za ułamek ceny.",
       sources: [
         { label: "SEC EDGAR – Big Tech 10-K Filings", url: "https://www.sec.gov/edgar/searchedgar/companysearch" },
@@ -724,7 +723,7 @@ window.MAP_DATA = {
         "Horyzont ~2029: bolesne 2–3 lata oczyszczenia bilansów przy wyższych stopach i silnym dolarze"
       ],
       details: "Jeśli wysoka inflacja lub niezależność Fed zablokują szybkie QE, rynek przechodzi twarde oczyszczenie. Inwestorzy w SPV i akcje AI ponoszą ciężkie straty, ale fizyczne hale i sieci zostają w gospodarce za ułamek ceny.",
-      counterargument: "Automatyczne stabilizatory (spadek podatków i wyższe zasiłki w recesji) gwałtownie powiększają deficyt USA, tworząc pętlę powrotną ku pułapce długu.",
+      counterargument: "Automatyczne stabilizatory (spadek podatków i wyższe zasiłki w recesji) gwałtownie powiększają deficyt USA — rośnie presja polityczna na Fed, by przerwać recesję dodrukiem.",
       sources: [
         { label: "Bank for International Settlements (BIS)", url: "https://www.bis.org/" }
       ]
