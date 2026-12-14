@@ -131,6 +131,12 @@ window.MAP_MEDIA = {
    "top": "Technological unemployment",
    "top_ratio": 1.06
   },
+  "opor_wobec_hal": {
+   "ratio": 0.91,
+   "views": 1857,
+   "top": "NIMBY",
+   "top_ratio": 0.91
+  },
   "luka_roi": {
    "ratio": 0.47,
    "views": 8123,
