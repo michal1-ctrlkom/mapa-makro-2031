@@ -18,3 +18,7 @@
 
 ## Kolejka pozostałych tematów (otwieramy dopiero, gdy wynikną z grafu)
 - **Polityka wewnętrzna** *(granice możliwych reform w USA i UE)*
+- **Chiny jako wynik** *(dziś tylko źródło szoków; czy potrzebna własna rodzina scenariuszy — przegląd soczewek K10)*
+- **Ropa i Bliski Wschód** *(historycznie główne źródło szoków inflacyjnych; na mapie brak)*
+- **Rynek pracy i gospodarstwa domowe** *(bezrobocie i płace są tylko w sygnałach, nie jako węzeł)*
+- **Polska i warstwa „Architekt 2031”** *(osobna mała mapa: kanały makro → rynek architektoniczny; pomysł z rozmowy 2026-12-14)*

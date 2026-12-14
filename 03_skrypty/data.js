@@ -253,7 +253,7 @@ window.MAP_DATA = {
         "Dług USA (FY 2026): ~32,1 bln USD w rękach publicznych (CBO, ~100,6% PKB); dług brutto >40 bln USD (Treasury, ~120–125% PKB)",
         "U.S. Treasury TIC (2026): wartość rynkowa portfela obligacji USA w Japonii spadła z 1,185 bln (XII'25) / 1,239 bln (II'26) do 1,068 bln (VIII'26; IX'26 ~1,063 — do sprawdzenia) — wycena rynkowa + interwencje"
       ],
-      details: "Dług USA rośnie nawet bez recesji. Japonia (nr 1 wierzyciel zagraniczny USA) działa jak podwójny zawór płynności: słaby jen (okresowo >160/USD) wymusza interwencje walutowe, a normalizacja stóp Banku Japonii zachęca do repatriacji kapitału i zwijania yen carry trade.",
+      details: "Węzeł łączy dwa kanały. Budżetowy: dług USA rośnie nawet bez recesji, a odsetki zjadają przestrzeń fiskalną — to pcha Fed ku dodrukowi i hamuje scenariusze bez kryzysu (AI stabilizuje dług, płaska dekada). Popytu zagranicznego: Japonia (nr 1 wierzyciel zagraniczny USA) działa jak zawór płynności — słaby jen (okresowo >160/USD) wymusza interwencje walutowe, a normalizacja stóp Banku Japonii zachęca do repatriacji kapitału i zwijania yen carry trade, co podnosi koszt kapitału i karmi strzałkę do private credit.",
       counterargument: "Większość długu USA (ok. 3/4 długu brutto, ok. 70% długu w rękach publicznych) trzymają podmioty krajowe i Fed; brak równie płynnej alternatywy dla dolara sprawia, że w pierwszej fazie paniki globalny kapitał wciąż ucieka do amerykańskich obligacji.",
       sources: [
         { label: "CBO – Monthly Budget Review, podsumowanie FY 2026", url: "https://www.cbo.gov/publication/61986" },
@@ -602,7 +602,7 @@ window.MAP_DATA = {
       consequences: [
         "Skok produktywności i PKB",
         "Wyhamowanie wzrostu długu/PKB",
-        "Przewaga USA i silny dolar"
+        "Mniej etatów biurowych"
       ],
       hover: "Realny skok produktywności (wsparty ciągłością dostaw chipów i tanim open-weight) pozwala USA ustabilizować trajektorię długu.",
       metrics: [
@@ -668,7 +668,7 @@ window.MAP_DATA = {
       metrics: [
         "Wariant pośredni między boomem a krachem: realne stopy zwrotu z giełdy bliskie zeru przez lata (szacunek)"
       ],
-      details: "Zamiast spektakularnego załamania albo rewolucji PKB, firmy powoli trawią nakłady na infrastrukturę AI. Dług USA rośnie dalej w umiarkowanym tempie, ale bez ostrego szoku płynnościowego.",
+      details: "Zamiast spektakularnego załamania albo rewolucji PKB, firmy powoli trawią nakłady na infrastrukturę AI. Dług USA rośnie dalej w umiarkowanym tempie, ale bez ostrego szoku płynnościowego. Uwaga do sygnałów: to scenariusz domyślny — jego sygnały zapalają się w każdym roku bez szoków, więc mówią „nic się nie łamie”, a nie „AI wdraża się powoli”.",
       counterargument: "Przy deficycie ~6,2% PKB i wyczerpaniu funduszu Social Security (~2032) długotrwała stagnacja może ostatecznie i tak wymusić kryzys fiskalny po 2031 r.",
       sources: [
         { label: "IMF – World Economic Outlook", url: "https://www.imf.org/en/Publications/WEO" }
@@ -676,7 +676,7 @@ window.MAP_DATA = {
     },
     {
       id: "recesja_oczyszczenie",
-      label: "Twarda recesja i oczyszczenie",
+      label: "Twarda recesja i delewarowanie",
       domain: "rynek",
       role: "outcome",
       horizon: "~2029",
@@ -720,9 +720,9 @@ window.MAP_DATA = {
       ],
       hover: "Fed nie ulega panice (jak w 2000 r.) — pozwala na falę odpisów CapEx i delewarowanie private credit, broniąc wiarygodności dolara.",
       metrics: [
-        "Horyzont ~2029: bolesne 2–3 lata oczyszczenia bilansów przy wyższych stopach i silnym dolarze"
+        "Horyzont ~2029: bolesne 2–3 lata spłacania i odpisywania długów (delewarowanie) przy wyższych stopach, silnym dolarze i rosnącym bezrobociu"
       ],
-      details: "Jeśli wysoka inflacja lub niezależność Fed zablokują szybkie QE, rynek przechodzi twarde oczyszczenie. Inwestorzy w SPV i akcje AI ponoszą ciężkie straty, ale fizyczne hale i sieci zostają w gospodarce za ułamek ceny.",
+      details: "Jeśli wysoka inflacja lub niezależność Fed zablokują szybkie QE, rynek przechodzi twarde delewarowanie — „oczyszczenie” dla bilansów, ale dla pracowników fala zwolnień. Inwestorzy w SPV i akcje AI ponoszą ciężkie straty, ale fizyczne hale i sieci zostają w gospodarce za ułamek ceny.",
       counterargument: "Automatyczne stabilizatory (spadek podatków i wyższe zasiłki w recesji) gwałtownie powiększają deficyt USA — rośnie presja polityczna na Fed, by przerwać recesję dodrukiem.",
       sources: [
         { label: "Bank for International Settlements (BIS)", url: "https://www.bis.org/" }
@@ -782,11 +782,13 @@ window.MAP_DATA = {
         "Faza I (miesiące): dollar squeeze i spadek aktywów → Faza II (lata do ~2031): represja finansowa, ujemne realne stopy i erozja USD",
         "CBO / Treasury (FY 2026): odsetki ~1,05–1,10 bln USD, deficyt 6,2% PKB, dług publiczny ~100,6% PKB (brutto >120%)"
       ],
-      details: "Przy deficycie 6,2% PKB, sztywnych emeryturach i kryzysie kredytowym Fed uruchamia interwencję na rynku obligacji (QE / kontrola krzywej dochodowości). Politycznie cichy podatek inflacyjny jest łatwiejszy niż cięcie emerytur czy głęboka recesja.",
+      details: "Przy deficycie 6,2% PKB, sztywnych emeryturach i kryzysie kredytowym Fed uruchamia interwencję na rynku obligacji (QE / kontrola krzywej dochodowości). Politycznie cichy podatek inflacyjny jest łatwiejszy niż cięcie emerytur czy głęboka recesja. Precedensy: w latach 1942–1951 Fed na prośbę Skarbu utrzymywał niskie rentowności obligacji (do porozumienia Treasury–Fed z III 1951 r.), a powojenny dług USA topniał m.in. dzięki inflacji i ujemnym stopom realnym; w latach 70. presja polityczna na Fed przyczyniła się do Wielkiej Inflacji.",
       counterargument: "Globalny brak równie płynnej alternatywy dla dolara oraz wysoki popyt na amerykańskie bony skarbowe mogą wydłużyć czas, zanim rynek wymusi premię inflacyjną.",
       sources: [
         { label: "Congressional Budget Office (CBO)", url: "https://www.cbo.gov/" },
-        { label: "U.S. Treasury TIC Data", url: "https://home.treasury.gov/data/treasury-international-capital-tic-system" }
+        { label: "U.S. Treasury TIC Data", url: "https://home.treasury.gov/data/treasury-international-capital-tic-system" },
+        { label: "Federal Reserve History – Treasury–Fed Accord (1951)", url: "https://www.federalreservehistory.org/essays/treasury-fed-accord" },
+        { label: "Federal Reserve History – The Great Inflation", url: "https://www.federalreservehistory.org/essays/great-inflation" }
       ]
     },
     {
@@ -1128,7 +1130,7 @@ window.MAP_DATA = {
       target: "recesja_oczyszczenie",
       kind: "branch",
       condition: "RECESJA: obrona dolara",
-      label: "RECESJA: twarde oczyszczenie",
+      label: "RECESJA: delewarowanie",
       logic: "JEŚLI wysoka inflacja lub niezależność Fed zablokują QE → gospodarka przechodzi bolesną recesję i delewarowanie (jak w 2000 r.)."
     },
 

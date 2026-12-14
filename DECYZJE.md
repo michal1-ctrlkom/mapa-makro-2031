@@ -2,6 +2,14 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Przegląd soczewkami: teksty K5, K6, K7, K9 i kolejka K10
+- **K5 ukryta ocena:** „Twarda recesja i oczyszczenie” → „…i delewarowanie” (oczyszczenie to język inwestora, dla pracownika to zwolnienia); w konsekwencjach „AI stabilizuje dług” zamiast „Przewaga USA i silny dolar” → „Mniej etatów biurowych”.
+- **K6 precedens dodruku:** USA 1942–1951 (Treasury–Fed Accord) i presja polityczna w latach 70., ze źródłami Federal Reserve History.
+- **K7:** opis pułapki długu rozdziela kanał budżetowy i popytu zagranicznego (Japonia).
+- **K9:** płaska dekada opisana uczciwie jako scenariusz domyślny („nic się nie łamie”).
+- **K10:** Chiny jako wynik, ropa, rynek pracy i Polska / „Architekt 2031” wpisane do kolejki w `MAPA.md`, bez nowych węzłów (reguła 4).
+- **Czekają:** K1, K4 (pomiar), K3, K8 (skala), K2 (presja polityczna na Fed po weryfikacji faktów).
+
 ## 2026-12-14 — Produkcja ≠ dobrobyt: rozdzielone wojsko i infrastruktura, lista 8 soczewek
 - **Powód:** użytkownik zauważył, że scenariusz „Adaptacja przemysłu UE” wygląda na dobry, choć sprzęt wojskowy finansowany długiem nie zarabia („jak fajerwerki”). Audyt sprawdzał logikę, nie sens — tej luki nie wyłapał.
 - **Zmiana (tylko teksty):** węzeł zbrojeń → „Wojsko i infrastruktura UE”, opis rozdziela konsumpcję bezpieczeństwa (sprzęt = składka ubezpieczeniowa, wartością jest odstraszanie) od inwestycji (sieci, kolej); kontrargument Adaptacji UE: sygnały mierzą produkcję, nie dobrobyt.

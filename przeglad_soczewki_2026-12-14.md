@@ -2,7 +2,7 @@
 
 Przegląd całej mapy (27 węzłów, 44 relacje) przez listę kontrolną z reguły 6 w `AGENTS.md`. Audyt A/B sprawdzał logikę; ten przegląd sprawdza **sens**: czy etykiety, sygnały i scenariusze mówią to, co sugerują.
 
-> **Status:** porządki zrobione; kandydaci K1–K10 czekają na wspólną decyzję. Nic poza porządkami nie zmienione w `data.js`.
+> **Status:** porządki zrobione; teksty K5, K6, K7, K9 wdrożone, K10 wpisane do kolejki w `MAPA.md`. Czekają: K1, K4 (pomiar), K3, K8 (skala), K2 (nowy węzeł po weryfikacji faktów).
 
 ## Porządki (zrobione, bez decyzji — resztki po audytach)
 - [x] `luka_roi`: opis wciąż wymieniał miedź i NIMBY (strzałki usunięte w B3).
@@ -29,6 +29,6 @@ Przegląd całej mapy (27 węzłów, 44 relacje) przez listę kontrolną z regu�
 - **Co potem:** recesja („tanie hale na kolejną falę”), płaska dekada („kryzys fiskalny po 2031”) i adaptacja UE (dług) już mówią, co zostaje po 2031.
 
 ## Proponowana kolejność
-1. **Tanie teksty od razu:** K5, K6, K9, K7, K10 (jedna zmiana, bez nowych węzłów).
+1. ✅ **Tanie teksty od razu:** K5, K6, K9, K7, K10 (jedna zmiana, bez nowych węzłów).
 2. **Pomiar:** K1 i K4 (skrypt sygnałów + `data.js`), K3 i K8 (liczenie skali ze źródłami).
 3. **Nowy węzeł:** K2 po weryfikacji faktów o Fed.
