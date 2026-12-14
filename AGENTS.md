@@ -35,3 +35,13 @@ Interaktywna, publikowalna mapa przyczynowo-skutkowa makroekonomii i geopolityki
    - Pełne uzasadnienie, liczby, kontrargument i klikalne źródła: wyłącznie w panelu bocznym po kliknięciu (`details`, `metrics`, `counterargument`, `sources`).
 4. **Zakaz pustych plików i przedwczesnych scenariuszy:** nowe węzły dopisujemy dopiero wtedy, gdy wynikną ze wspólnej analizy.
 5. **Weryfikacja źródeł:** każda twarda liczba w `metrics` musi pochodzić ze sprawdzonego źródła (z linkiem w `sources`) albo być jawnie oznaczona jako szacunek / do sprawdzenia.
+6. **Lista kontrolna sensu (8 soczewek, 2026-12-14):** walidator sprawdza logikę, nie sens. Przy każdym nowym lub zmienianym węźle i strzałce zadaj pytania:
+   1. **Miara ≠ nazwa:** co sygnał naprawdę mierzy, a co sugeruje etykieta (np. produkcja ≠ dobrobyt)?
+   2. **Worek:** czy węzeł nie łączy dwóch różnych rzeczy (np. wojsko + infrastruktura)?
+   3. **Ukryta ocena:** czy nazwa nie sugeruje „dobrze” / „źle” bez uzasadnienia?
+   4. **Kto płaci:** skąd pieniądze (dług, podatki, inflacja, import) i kto traci?
+   5. **Co potem:** co zostaje po 2031, czy efekt się odwraca?
+   6. **Skala:** czy efekt jest dość duży, żeby miał znaczenie (policz, nie zgaduj)?
+   7. **Kogo brakuje:** jaki aktor lub region jest pominięty?
+   8. **Precedens:** czy to już się zdarzyło i jak się skończyło?
+   Wynik soczewki trafia do `details` lub `counterargument`; nowy węzeł dopiero po wspólnej decyzji (reguła 4).

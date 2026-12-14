@@ -2,6 +2,11 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Produkcja ≠ dobrobyt: rozdzielone wojsko i infrastruktura, lista 8 soczewek
+- **Powód:** użytkownik zauważył, że scenariusz „Adaptacja przemysłu UE” wygląda na dobry, choć sprzęt wojskowy finansowany długiem nie zarabia („jak fajerwerki”). Audyt sprawdzał logikę, nie sens — tej luki nie wyłapał.
+- **Zmiana (tylko teksty):** węzeł zbrojeń → „Wojsko i infrastruktura UE”, opis rozdziela konsumpcję bezpieczeństwa (sprzęt = składka ubezpieczeniowa, wartością jest odstraszanie) od inwestycji (sieci, kolej); kontrargument Adaptacji UE: sygnały mierzą produkcję, nie dobrobyt.
+- **Nowa reguła 6 w `AGENTS.md`:** lista kontrolna sensu — 8 soczewek (miara ≠ nazwa, worek, ukryta ocena, kto płaci, co potem, skala, kogo brakuje, precedens). Przegląd całej mapy soczewkami jako osobny krok.
+
 ## 2026-12-14 — Audyt B1–B6: mniej węzłów, drugi scenariusz UE, siła strzałek
 - **B1 oś Tempo usunięta** (`spowolnienie`, `lobbing_agi`, `gate_chiny`): opis był sprzeczny, scenariusz dublował „Płaską dekadę”, nie miał pomiaru i stał na hipotezie lobbingu. `blokada_asml → wojna_open_weight` zastępuje bramkę Chin.
 - **B2 drugi scenariusz UE** `adaptacja_ue` bez bramki (UE nie ma neutralnego wyzwalacza; reguła „wyzwalacz albo przechył”); tautologiczny `ucieczka_kapitalu_ue` usunięty. Sygnały: te same serie produkcji co deindustrializacja, czytane odwrotnie (dziś 0/3). Karty scenariuszy grupują się po rodzinie.

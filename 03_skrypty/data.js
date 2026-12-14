@@ -386,17 +386,18 @@ window.MAP_DATA = {
     },
     {
       id: "zbrojenia_ue",
-      label: "Fiskalny zwrot zbrojeniowy UE",
+      label: "Wojsko i infrastruktura UE",
       domain: "polityka",
       role: "fact",
-      hover: "Niemcy poluzowały hamulec długu (500 mld EUR funduszu), NATO przyjęło cel 5% PKB, a UE uruchomiła 150 mld EUR pożyczek SAFE.",
+      hover: "Niemcy wyłączyły obronność z hamulca długu i dodały 500 mld EUR na infrastrukturę, NATO przyjęło cel 5% PKB, a UE uruchomiła 150 mld EUR pożyczek SAFE na zbrojenia.",
       metrics: [
         "Niemcy (III 2025): wydatki obronne >1% PKB wyłączone z hamulca długu + 500 mld EUR funduszu infrastrukturalnego na 12 lat",
         "Szczyt NATO w Hadze (VI 2025): cel 5% PKB do 2035 r. (3,5% rdzeń wojskowy + 1,5% infrastruktura i bezpieczeństwo)",
-        "UE SAFE (V 2025): 150 mld EUR unijnych pożyczek na wspólne zakupy zbrojeniowe (EDTIB)"
+        "UE SAFE (V 2025): 150 mld EUR unijnych pożyczek na wspólne zakupy zbrojeniowe (EDTIB)",
+        "Dwa różne strumienie (ocena, nie pomiar): infrastruktura (fundusz 500 mld EUR, 1,5 pkt celu NATO) to inwestycja, która zostaje na dekady; sprzęt wojskowy (3,5 pkt) to konsumpcja bezpieczeństwa — składka ubezpieczeniowa, nie źródło przyszłych dochodów"
       ],
-      details: "Szok bezpieczeństwa przełamał wieloletni paraliż fiskalny Europy. Setki miliardów euro kierowane w przemysł obronny, sieci i infrastrukturę krytyczną stanowią realny kontrimpuls popytowy wobec deindustrializacji UE.",
-      counterargument: "Fragmentacja długu strefy euro (wysokie spready Francji i Włoch) oraz wąskie gardła surowcowe (REE) mogą spowolnić realną absorpcję tych środków.",
+      details: "Szok bezpieczeństwa przełamał wieloletni paraliż fiskalny Europy. Pieniądze płyną dwoma strumieniami: w sprzęt wojskowy (popyt dla fabryk, ale produkt nie zarabia — jego wartością jest odstraszanie, czyli wojna, do której nie dochodzi) oraz w sieci, kolej i infrastrukturę krytyczną (inwestycja podnosząca przyszłą produktywność). Oba podtrzymują przemysł UE, ale tylko drugi czyni Europę trwale bogatszą.",
+      counterargument: "Wydatki są w dużej części pożyczone: jeśli nie podniosą produktywności, zostanie dług, a część wycieknie na import sprzętu spoza UE. Fragmentacja długu strefy euro (spready Francji i Włoch) i wąskie gardła surowcowe (REE) mogą też spowolnić absorpcję.",
       sources: [
         { label: "Bruegel – European Fiscal & Defense Analysis", url: "https://www.bruegel.org/" },
         { label: "European Commission – SAFE Instrument", url: "https://commission.europa.eu/" }
@@ -828,11 +829,11 @@ window.MAP_DATA = {
       ],
       hover: "Zbrojenia, inwestycje w sieci i tanie AI pozwalają przemysłowi UE zmienić profil zamiast zniknąć — mimo drogiego prądu i chińskiego dumpingu.",
       metrics: [
-        "Impuls fiskalny: Niemcy 500 mld EUR na 12 lat + obronność >1% PKB poza hamulcem długu; UE SAFE 150 mld EUR (źródła w węźle „Fiskalny zwrot zbrojeniowy UE”)",
+        "Impuls fiskalny: Niemcy 500 mld EUR na 12 lat + obronność >1% PKB poza hamulcem długu; UE SAFE 150 mld EUR (źródła w węźle „Wojsko i infrastruktura UE”)",
         "Sygnały to kierunek produkcji przemysłowej — te same serie co w deindustrializacji, czytane odwrotnie (wzrost r/r zamiast spadku)"
       ],
       details: "Scenariusz przeciwny do deindustrializacji: przemysł UE nie znika, tylko zmienia profil. Część energochłonnej produkcji odchodzi, ale popyt zbrojeniowy, modernizacja sieci i tanie modele AI podtrzymują przemysł obronny, maszynowy i automatykę. Oba scenariusze UE wykluczają się — o tym, który się spełnia, mówi kierunek produkcji przemysłowej.",
-      counterargument: "Pieniądze zbrojeniowe mogą wyciec do importu spoza UE, a bez taniego prądu odbicie obejmie tylko wąskie nisze.",
+      counterargument: "Przemysł może przetrwać, a Europa nie stać się bogatsza: sygnały mierzą produkcję, nie dobrobyt, a sprzęt wojskowy to w dużej części konsumpcja bezpieczeństwa finansowana długiem. Część pieniędzy może też wyciec na import spoza UE, a bez taniego prądu odbicie obejmie tylko wąskie nisze.",
       sources: [
         { label: "European Commission – SAFE Instrument", url: "https://commission.europa.eu/" },
         { label: "Bruegel – European Competitiveness", url: "https://www.bruegel.org/" }
