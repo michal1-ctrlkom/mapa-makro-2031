@@ -749,6 +749,72 @@
       // Place outcome column directly after the last mechanism/gate (removes empty Dagre rank)
       distributeColumn(outcomes, maxNonOutcomeX + 165, 104, (n) => n.family);
 
+      // Barycentric crossing reduction (2026-12-14). Dagre's y is only a starting point: after pinning the fact and
+      // outcome columns, the middle sat in the lower half (Dagre kept the top for long fact→outcome dummy lanes) and
+      // column orders ignored where arrows go. Each sweep moves every node towards the mean height of its neighbours
+      // (facts/outcomes keep their even rhythm, middle columns keep a minimum gap); the layout with the fewest
+      // crossings (straight-segment count) wins, so it can never get worse than Dagre's.
+      (function reduceCrossings() {
+        const fwd = edges.filter((e) => e.kind !== "feedback");
+        const nbr = new Map(nodes.map((n) => [n.id, { ins: [], outs: [] }]));
+        fwd.forEach((e) => { nbr.get(e.target).ins.push(nodeById.get(e.source)); nbr.get(e.source).outs.push(nodeById.get(e.target)); });
+        const colMap = new Map();
+        nodes.filter((n) => n.role !== "fact" && n.role !== "outcome").forEach((n) => {
+          const k = Math.round(n.x);
+          if (!colMap.has(k)) colMap.set(k, []);
+          colMap.get(k).push(n);
+        });
+        const midCols = [...colMap.entries()].sort((a, b) => a[0] - b[0]).map(([, l]) => l);
+        const mean = (list, fallback) => (list.length ? list.reduce((a, n) => a + n.y, 0) / list.length : fallback);
+        const MID_GAP = 70;
+        function placeMid(col) {
+          const want = new Map(col.map((n) => [n.id, mean([...nbr.get(n.id).ins, ...nbr.get(n.id).outs], n.y)]));
+          col.sort((a, b) => want.get(a.id) - want.get(b.id));
+          const ys = col.map((n) => want.get(n.id));
+          for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + MID_GAP);
+          const shift = (col.reduce((a, n) => a + want.get(n.id), 0) - ys.reduce((a, y) => a + y, 0)) / ys.length;
+          col.forEach((n, i) => { n.y = ys[i] + shift; });
+        }
+        function placeEnd(list, side, x, gap, groupBy) {
+          list.forEach((n) => { n._want = mean(nbr.get(n.id)[side], n.y); });
+          list.forEach((n) => { n.y = n._want; delete n._want; });
+          distributeColumn(list, x, gap, groupBy);
+        }
+        function crossings() {
+          const seg = fwd.map((e) => [nodeById.get(e.source), nodeById.get(e.target), e]);
+          const o = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
+          let c = 0;
+          for (let i = 0; i < seg.length; i++) for (let j = i + 1; j < seg.length; j++) {
+            const [a, b, e1] = seg[i], [p, q, e2] = seg[j];
+            if (e1.source === e2.source || e1.target === e2.target || e1.source === e2.target || e1.target === e2.source) continue;
+            if (o(a, b, p) * o(a, b, q) < 0 && o(p, q, a) * o(p, q, b) < 0) c++;
+          }
+          return c;
+        }
+        const factX = facts.length ? facts[0].x : minX, outX = outcomes.length ? outcomes[0].x : 0;
+        const snap = () => new Map(nodes.map((n) => [n.id, n.y]));
+        let best = { c: crossings(), ys: snap() };
+        for (let it = 0; it < 8; it++) {
+          midCols.forEach(placeMid);
+          placeEnd(outcomes, "ins", outX, 104, (n) => n.family);
+          midCols.slice().reverse().forEach(placeMid);
+          placeEnd(facts, "outs", factX, 68);
+          const c = crossings();
+          if (c < best.c) best = { c, ys: snap() };
+        }
+        nodes.forEach((n) => { n.y = best.ys.get(n.id); });
+        // Barycentres pull the middle towards the centre; stretch it vertically (largest factor that adds at most
+        // 2 crossings), so mechanisms get air and use the height the fact column already takes
+        const mids = midCols.flat();
+        const base = new Map(mids.map((n) => [n.id, n.y]));
+        const cy = mean(mids, rawMidY);
+        for (const s of [2.2, 2.0, 1.8, 1.6, 1.4, 1.2]) {
+          mids.forEach((n) => { n.y = cy + (base.get(n.id) - cy) * s; });
+          if (crossings() <= best.c + 2) return;
+        }
+        mids.forEach((n) => { n.y = base.get(n.id); });
+      })();
+
       const minY = Math.min(...nodes.map((n) => n.y));
       const maxY = Math.max(...nodes.map((n) => n.y));
       const midY = (minY + maxY) / 2;
