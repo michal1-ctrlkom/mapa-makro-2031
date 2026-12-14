@@ -2,6 +2,12 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Soczewka K2: presja polityczna na Fed
+- **Powód:** bramkę Fed przechylały koszt długu, demografia i inflacja, ale nie polityka — choć to temat TOP 1 w Trending News (soczewka „kogo brakuje”).
+- **Fakty sprawdzone przed wpisem:** Warsh szefem Fed od 22 V 2026 (CNBC, Al Jazeera); Sąd Najwyższy, Trump v. Cook (29 VI 2026, 5:4) — odwołanie gubernator nieważne bez przyczyny i wysłuchania (SCOTUSblog); FOMC 9 XII 2026 podniósł stopy do 4,00–4,25% głosami 12:0 (oficjalny komunikat Fed, sprawdzony na federalreserve.gov).
+- **Zmiana:** nowy fakt `presja_na_fed` → `dodruk_usd` (`drives`, siła `umiarkowana`: presja realna i z precedensem z lat 70., ale na razie instytucje trzymają — podwyżka 12:0, wyrok w sprawie Cook). Nie wchodzi do bramki (reguła „wyzwalacz albo przechył”). Opis `gate_fed` uzupełniony.
+- **Stan:** 28 węzłów, 45 relacji; 7/7. Przegląd soczewkami zamknięty.
+
 ## 2026-12-14 — Soczewki K3 i K8: policzona skala zbrojeń i erozji podatków
 - **K3 (zbrojenia → Adaptacja UE):** przemysł obronny UE ~148 mld EUR obrotu i ~500 tys. miejsc pracy (EPRS, 2024) = ~1,7% zatrudnienia w przetwórstwie (~30 mln, Eurostat). Wydatki obronne 343 → ~454 mld EUR (2024 → 2026, EDA); ~1/3 to inwestycje, czyli ~35 mld EUR/rok dodatkowego popytu na sprzęt, część z importu. Luka strukturalna (−0,84 pkt udziału przetwórstwa w strefie euro) to ~120 mld EUR/rok. **Wniosek:** zbrojenia pokryją najwyżej ~1/4–1/3 luki → strzałka `zbrojenia → adaptacja` obniżona z `umiarkowana` do `hipoteza`; hamulec `zbrojenia ┤ deindustrializacja` zostaje `umiarkowana` (podtrzymuje część przemysłu). Porównanie łączy dane UE-27 i strefy euro — rząd wielkości, nie dokładna liczba.
 - **K8 (erozja podatków od płac):** PIT + składki = ~82% wpływów (CBO, FY 2026: 2 751 + 1 826 z 5 596 mld USD; poprawione z „~85%”). Goldman Sachs: 6–7% pracowników wypchniętych w ~10 lat adopcji, większość wraca do pracy; Yale Budget Lab (IV 2026): brak śladu AI w strukturze zatrudnienia. Szacunek ubytku do 2031: rząd 50–100 mld USD/rok, kilka procent deficytu. **Wniosek:** strzałki zostają `hipoteza`, opis mówi wprost, że efekt jest realny raczej po 2031 r.

@@ -316,6 +316,26 @@ window.MAP_DATA = {
       ]
     },
     {
+      id: "presja_na_fed",
+      label: "Presja polityczna na Fed",
+      domain: "polityka",
+      role: "fact",
+      hover: "Biały Dom naciska na niższe stopy, prezydent mianował Kevina Warsha szefem Fed (V 2026) i próbował odwołać gubernator Lisę Cook — Sąd Najwyższy to zablokował (VI 2026).",
+      metrics: [
+        "Kevin Warsh zaprzysiężony na szefa Fed 22 V 2026 (Senat zatwierdził go 13 V głosami partyjnymi), następca Jerome’a Powella",
+        "Sąd Najwyższy, Trump v. Cook (29 VI 2026, 5:4): odwołanie gubernator Cook nieważne bez podania przyczyny i możliwości odpowiedzi; sądy mogą badać, czy przyczyna odwołania jest wystarczająca",
+        "Mimo nacisku na obniżki Fed pod Warshem podniósł stopy 9 XII 2026 do 4,00–4,25% (głosowanie 12:0)"
+      ],
+      details: "Presja polityczna to kierunkowy przechył ku dodrukowi: Biały Dom chce tańszej obsługi długu i niższych stóp, a wpływ na skład Rady Gubernatorów to najkrótsza droga. Na razie instytucje trzymają — Sąd Najwyższy chroni gubernatorów przed odwołaniem bez przyczyny, a Fed pod nowym szefem podnosi stopy. Presja działa najmocniej w kryzysie, gdy recesja i rosnący deficyt dają argument za ratunkiem (precedens: lata 70.).",
+      counterargument: "Grudniowa podwyżka pod Warshem i wyrok w sprawie Cook pokazują, że niezależność Fed na razie się utrzymuje; rynek obligacji karze sygnały politycznego sterowania wyższymi rentownościami, co samo hamuje presję.",
+      sources: [
+        { label: "Federal Reserve – komunikat FOMC (9 XII 2026)", url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" },
+        { label: "SCOTUSblog – Trump v. Cook (VI 2026)", url: "https://www.scotusblog.com/2026/06/court-prevents-trump-from-firing-fed-governor/" },
+        { label: "Al Jazeera – Warsh zaprzysiężony na szefa Fed (V 2026)", url: "https://www.aljazeera.com/economy/2026/5/22/kevin-warsh-sworn-in-as-new-us-fed-chair" },
+        { label: "Federal Reserve History – The Great Inflation", url: "https://www.federalreservehistory.org/essays/great-inflation" }
+      ]
+    },
+    {
       id: "drogi_prad_ue",
       label: "Drogi prąd i przeregulowanie UE",
       domain: "energia",
@@ -566,7 +586,7 @@ window.MAP_DATA = {
       metrics: [
         "Dylemat mandatu Fed: wysoka inflacja i niezależność banku centralnego vs presja polityczna i ryzyko kryzysu długu"
       ],
-      details: "Decyzję wymuszają nagłe szoki: krach CapEx i ewentualna blokada Tajwanu. Kierunek przechylają presje spoza bramki: koszt długu pcha ku dodrukowi (dominacja fiskalna), sztywny budżet emerytalny utrudnia przeczekanie recesji, a lepka inflacja zmusza Fed do obrony dolara. W 2000 r. Fed pozwolił na oczyszczenie — ani krach, ani wysoki dług nie wymuszają dodruku automatycznie.",
+      details: "Decyzję wymuszają nagłe szoki: krach CapEx i ewentualna blokada Tajwanu. Kierunek przechylają presje spoza bramki: koszt długu i presja polityczna Białego Domu pchają ku dodrukowi (dominacja fiskalna), sztywny budżet emerytalny utrudnia przeczekanie recesji, a lepka inflacja zmusza Fed do obrony dolara. W 2000 r. Fed pozwolił na oczyszczenie — ani krach, ani wysoki dług nie wymuszają dodruku automatycznie.",
       counterargument: "W praktyce często występuje sekwencja: najpierw krótki szok deflacyjny (silny USD), a po kilku miesiącach zwrot Fed w stronę łagodzenia.",
       sources: [
         { label: "Bank for International Settlements (BIS)", url: "https://www.bis.org/" }
@@ -1000,6 +1020,14 @@ window.MAP_DATA = {
       strength: "umiarkowana",
       label: "dominacja fiskalna",
       logic: "Przyjmując, że odsetki sięgają ~1,05–1,10 bln USD, a popyt zagraniczny na obligacje słabnie → Fed jest pchany do skupu obligacji, zamiast pozwolić na recesję."
+    },
+    {
+      source: "presja_na_fed",
+      target: "dodruk_usd",
+      kind: "drives",
+      strength: "umiarkowana",
+      label: "nacisk na obniżki",
+      logic: "Przyjmując, że Biały Dom naciska na niższe stopy i wpływa na skład Fed → w kryzysie rośnie szansa, że Fed wybierze dodruk zamiast recesji."
     },
     {
       source: "lepka_inflacja",

@@ -2,7 +2,7 @@
 
 Przegląd całej mapy (27 węzłów, 44 relacje) przez listę kontrolną z reguły 6 w `AGENTS.md`. Audyt A/B sprawdzał logikę; ten przegląd sprawdza **sens**: czy etykiety, sygnały i scenariusze mówią to, co sugerują.
 
-> **Status:** porządki zrobione; teksty K5, K6, K7, K9 wdrożone, K10 wpisane do kolejki w `MAPA.md`; K1 i K4 wdrożone (nowe sygnały, 2026-12-14); K3 i K8 policzone (zbrojenia → Adaptacja UE obniżone do `hipoteza`, erozja podatków: efekt raczej po 2031). Czeka: K2 (nowy węzeł po weryfikacji faktów).
+> **Status:** porządki zrobione; teksty K5, K6, K7, K9 wdrożone, K10 wpisane do kolejki w `MAPA.md`; K1 i K4 wdrożone (nowe sygnały, 2026-12-14); K3 i K8 policzone (zbrojenia → Adaptacja UE obniżone do `hipoteza`, erozja podatków: efekt raczej po 2031). K2 wdrożone (fakt `presja_na_fed`, fakty sprawdzone w źródłach). **Przegląd zamknięty.**
 
 ## Porządki (zrobione, bez decyzji — resztki po audytach)
 - [x] `luka_roi`: opis wciąż wymieniał miedź i NIMBY (strzałki usunięte w B3).
