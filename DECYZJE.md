@@ -2,6 +2,11 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Trending News odświeżone i liczone skryptem w repo
+- **Prośba użytkownika:** zrewidować newsy, żeby były aktualne. Stare wagi pochodziły z jednorazowego pomiaru 13 XII (prototyp w `02_robocze`), obejmowały węzły już usunięte i pomijały nowe (presja na Fed, stres kredytowy, Chiny).
+- **Decyzja:** `03_skrypty/media.py` → `media.js` (jak sygnały): czytania angielskiej Wikipedii, 7 dni vs średnia z 4 tygodni, mediana po hasłach węzła, każde hasło w jednym węźle; podświetlamy tylko tematy ≥ 1,15× zwykłej uwagi (do 8). `data.js` nie ma już `meta.highlights`. Dwuklik `aktualizuj_dane.bat` odświeża sygnały i newsy.
+- **Wynik (7–13 XII 2026):** rosną tylko 4 tematy — presja na Fed (Kevin Warsh 6,4×), bramka Fed (stopy 2,9×), eksport nadwyżek Chin (1,3×), produktywność (1,16×). AI jest chłodniejsza niż zwykle (AI bubble 0,47×, Nvidia/centra danych ~0,7×). Dawne węzły „marketing lęku AGI” (`lobbing_agi`) i `protesty_nimby` usunięto wcześniej (audyt B1/B3, wpis niżej) — nie są mierzone.
+
 ## 2026-12-14 — Kliknięcie scenariusza od razu otwiera szczegóły
 - **Uwaga użytkownika:** osobny przycisk „Szczegóły efektu” był bez sensu — inne węzły otwierają panel od kliknięcia.
 - **Decyzja:** kliknięcie scenariusza (kafelka, kropki albo klawisza 1–6) podświetla jego drogi i od razu otwiera panel z boku; przycisk usunięty. Ponowne kliknięcie lub klik w tło zamyka wszystko; Esc zamyka najpierw panel.
