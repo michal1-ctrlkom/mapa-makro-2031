@@ -220,7 +220,7 @@ window.MAP_DATA = {
         "NERC (2024): czas oczekiwania na duży transformator 80–210 tyg. (średnio ~120 tyg.); kolejki przyłączeniowe 4–7 lat (szacunek)",
         "Asymetria: Chiny mają ~60% światowych mocy produkcji transformatorów (szacunek przypisywany IEA, podawany przez źródła chińskie — do potwierdzenia) i sieci UHV"
       ],
-      details: "Zegar krzemu (nowa generacja GPU co 1–2 lata) zderza się z zegarem miedzi i stali. Megaklastry treningowe uciekają na tani gaz (Teksas, Zatoka Perska — co dodatkowo konkuruje o amerykański LNG z Europą), ale w gęstych hubach USA i UE (gdzie kluczowa jest suwerenność danych i przepisy) przesył i transformatory stanowią twarde wąskie gardło. Niedobór mocy podnosi koszty nowych projektów (stąd strzałka do luki ROI), a wyższe rachunki za prąd, pobór wody i hałas wywołują lokalne protesty (NIMBY), które blokują pozwolenia na hale i linie przesyłowe w USA i UE.",
+      details: "Zegar krzemu (nowa generacja GPU co 1–2 lata) zderza się z zegarem miedzi i stali. Megaklastry treningowe uciekają na tani gaz (Teksas, Zatoka Perska — co dodatkowo konkuruje o amerykański LNG z Europą), ale w gęstych hubach USA i UE (gdzie kluczowa jest suwerenność danych i przepisy) przesył i transformatory stanowią twarde wąskie gardło. Niedobór mocy podnosi koszty nowych projektów (stąd strzałka do luki ROI). Polityczny sprzeciw wobec hal (rachunki, woda, hałas, moratoria) niesie osobny węzeł „Opór wobec centrów danych”.",
       counterargument: "Sieci, transformatory i elektrownie pracują 30–50 lat; ekspansja wydajnych ASIC/TPU, optymalizacja modeli oraz szybkie OZE z magazynami bateryjnymi (BESS) i kapitał Zatoki (ZEA/Arabia Saudyjska) częściowo omijają kolejkę sieciową.",
       sources: [
         { label: "IEA – Energy and AI", url: "https://www.iea.org/reports/energy-and-ai" },
@@ -534,6 +534,29 @@ window.MAP_DATA = {
         { label: "Manila Times – IBPAP: przychody szybciej niż etaty (IX 2026)", url: "https://www.manilatimes.net/2026/09/25/business/top-business/it-bpm-revenue-growth-seen-outpacing-job-creation/2432761" },
         { label: "ABSL – sektor usług biznesowych w liczbach", url: "https://absl.pl/en/sector-in-numbers/" },
         { label: "Randstad – raport ABSL o talentach 2026", url: "https://www.randstadenterprise.com/insights/randstad-enterprise-insights/3-trends-for-business-services-companies-in-poland/" }
+      ]
+    },
+    {
+      id: "opor_wobec_hal",
+      label: "Opór wobec centrów danych",
+      domain: "polityka",
+      role: "mechanism",
+      hover: "W I kw. 2026 r. lokalny sprzeciw zablokował lub opóźnił w USA co najmniej 75 projektów centrów danych wartych ok. 130 mld USD — tyle, ile w całym 2025 r.",
+      metrics: [
+        "Data Center Watch (I kw. 2026): co najmniej 75 projektów za ok. 130 mld USD zablokowanych lub opóźnionych; ponad 300 stanowych projektów ustaw w pierwszych 6 tygodniach roku; propozycje stanowych moratoriów w 14 stanach (wartość zadeklarowana projektów, nie straty; dane jednej organizacji, lista projektów niepublikowana)",
+        "Data Center Watch (II kw. 2026, wg omówienia raportu): 45 projektów za ok. 68 mld USD (do sprawdzenia w raporcie źródłowym)",
+        "Reuters/Ipsos (cyt. Brookings): 77% Amerykanów obawia się, że centra danych podniosą im rachunki za prąd",
+        "Pew (VI 2026): 52% dorosłych w USA bardziej obawia się AI, niż się nią cieszy (2021: 37%); 71% spodziewa się, że przez AI będzie mniej miejsc pracy (2024: 64%)"
+      ],
+      details: "Węzeł opisuje kanał polityczny i prawny: pozwolenia, moratoria, podatki i zasadę „kto płaci za prąd”. Fizyczny brak transformatorów i przyłączy niesie osobny węzeł „Bariera sieci i transformatorów”. Opór łączy obie partie: lokalnie chodzi o rachunki, wodę i hałas, a w skali kraju rośnie lęk o pracę (Pew) — to realne obawy wyborców, a nie straszenie „buntem AI”. Gdy stan każe inwestorowi płacić za własne zasilanie albo znosi ulgi podatkowe, hala kosztuje więcej i zarabia później, stąd strzałka do luki ROI. Kto płaci: gospodarstwa domowe przez wyższe opłaty za moc w rachunkach albo inwestor, jeśli prawo przerzuci na niego koszt zasilania. Precedens: sprzeciw wobec elektrowni jądrowych w USA w latach 70. i 80. (np. Shoreham, ukończona i nigdy nie uruchomiona komercyjnie) — razem z kosztami i awarią Three Mile Island zatrzymał budowę nowych reaktorów na dekady.",
+      counterargument: "Branża energetyczna i administracja USA twierdzą, że centra danych nie podnoszą rachunków, bo trafiają głównie do stanów ze stabilnymi stawkami; zablokowany projekt często przenosi się do innego hrabstwa zamiast przepaść, a mniejsza liczba sporów w II kw. może znaczyć, że opór słabnie.",
+      sources: [
+        { label: "Data Center Watch – raport za I kw. 2026", url: "https://www.datacenterwatch.org/q1-2026" },
+        { label: "Control Plane – raport Data Center Watch za II kw. 2026", url: "https://controlplane.news/article/us-data-center-projects-blocked-delayed-q2-2026/" },
+        { label: "Brookings – centra danych jako temat wyborów 2026", url: "https://www.brookings.edu/articles/why-data-centers-are-a-top-issue-in-the-2026-midterms/" },
+        { label: "Pew Research (VIII 2026) – młodzi dorośli coraz ostrożniejsi wobec AI", url: "https://www.pewresearch.org/short-reads/2026/08/18/young-adults-in-the-us-are-increasingly-wary-of-ai-concerned-it-will-take-jobs/" },
+        { label: "Pew Research (IX 2026) – obawy o AI i pracę według partii", url: "https://www.pewresearch.org/short-reads/2026/09/16/democrats-are-now-more-worried-than-republicans-about-ai-and-its-impact-on-jobs/" },
+        { label: "Fortune (II 2026) – spór o wpływ centrów danych na rachunki", url: "https://www.fortune.com/2026/02/13/data-center-affordability-utility-electricity-bill" }
       ]
     },
     {
@@ -979,6 +1002,22 @@ window.MAP_DATA = {
       strength: "umiarkowana",
       label: "droższe obejścia sieci",
       logic: "Brak transformatorów (2,5–3+ lata) zmusza Big Tech do drogiego własnego gazu, co ściska marże hal."
+    },
+    {
+      source: "boom_gpu",
+      target: "opor_wobec_hal",
+      kind: "drives",
+      strength: "umiarkowana",
+      label: "więcej hal",
+      logic: "Przyjmując, że fala inwestycji w GPU wymaga setek nowych hal, rośnie liczba gmin i stanów, które się im sprzeciwiają."
+    },
+    {
+      source: "opor_wobec_hal",
+      target: "luka_roi",
+      kind: "drives",
+      strength: "umiarkowana",
+      label: "moratoria i opłaty",
+      logic: "Przyjmując, że moratoria, opóźnione pozwolenia i obowiązek płacenia za własny prąd podnoszą koszt hal → zwrot z inwestycji w AI przychodzi później."
     },
     {
       source: "skok_produktywnosci",

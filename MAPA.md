@@ -20,6 +20,7 @@
 - **Okno prognoz „najpierw Claude” + ostre granice pasów (na `main`, opublikowane 2026-12-14).**
 - **Audyt połączeń (2026-12-14):** [`audyt_polaczen_2026-12-14.md`](audyt_polaczen_2026-12-14.md) — niezależna recenzja (Gemini 4 Neon) + weryfikacja Claude’a: 6 błędów potwierdzonych (A1–A6, **wdrożone**) i 6 decyzji (B1–B6, **wdrożone**).
 - **Przegląd soczewkami sensu (2026-12-14):** [`przeglad_soczewki_2026-12-14.md`](przeglad_soczewki_2026-12-14.md) — porządki po audytach zrobione; 10 kandydatów (K1–K10) do wspólnej decyzji.
+- **Opór wobec centrów danych (2026-12-14):** nowy mechanizm między boomem GPU a luką ROI (moratoria, kto płaci za prąd); zastępuje usunięte „protesty NIMBY” w sprawdzalnej formie.
 - **Sygnały przebudowane (2026-12-14):** `03_skrypty/sygnaly.py` → `signals.js`, historia od 2000 r. przy każdym sygnale, kropki zamiast ciemnego kafelka; aktualizacja: dwuklik `03_skrypty/aktualizuj_dane.bat` (sygnały + Trending News).
 - **Wersja do pokazania (2026-12-14):** okno „Jak czytać tę mapę” przy pierwszej wizycie, Senat jako hamulec presji na Fed. Link do wysłania: https://michal1-ctrlkom.github.io/mapa-makro-2031/03_skrypty/
 - **Research luk z audytu (2026-12-14):** [`03_luki_polska_ets2_ukraina_usa.md`](03_luki_polska_ets2_ukraina_usa.md) — Demokraci przejęli Kongres (hamulec presji na Fed), klif po KPO, ETS2 od 2028 pod presją przesunięcia, odbudowa Ukrainy ~588 mld USD.

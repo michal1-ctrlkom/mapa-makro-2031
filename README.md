@@ -4,7 +4,7 @@ Interaktywna mapa przyczynowo-skutkowa makroekonomii i geopolityki (2026–2031)
 
 **👉 Zobacz mapę:** https://michal1-ctrlkom.github.io/mapa-makro-2031/03_skrypty/ (działa w przeglądarce na komputerze i telefonie; przy pierwszej wizycie otwiera się krótka instrukcja „Jak czytać tę mapę”, później pod przyciskiem `?`).
 
-- **Stan na 2026-12-14:** 38 węzłów (12 faktów, 16 mechanizmów, 4 bramki `◇`, 6 scenariuszy), 63 relacje, 3 pętle zwrotne, 12 prognoz TAK/NIE (`validate.js` 7/7 OK).
+- **Stan na 2026-12-14:** 39 węzłów (12 faktów, 17 mechanizmów, 4 bramki `◇`, 6 scenariuszy), 65 relacji, 3 pętle zwrotne, 12 prognoz TAK/NIE (`validate.js` 7/7 OK).
 
 ## Uruchomienie, testy i publikacja
 - **Lokalnie:** otwórz dwuklikiem `03_skrypty\index.html` w przeglądarce (działa z `file://`, bez serwera; przycisk `↻ Odśwież` lub klawisz `R` przeładowuje dane).

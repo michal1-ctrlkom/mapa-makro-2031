@@ -2,6 +2,12 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Nowy węzeł „Opór wobec centrów danych” (wariant A)
+- **Pytanie użytkownika:** gdzie zniknęły węzły o strachu ludzi i „rekursywnej AI”? Odpowiedź: `lobbing_agi` (audyt B1: hipoteza o intencjach, źródło nie wspierało tezy) i `protesty_nimby` (B3: dublowały barierę sieci).
+- **Decyzja (wspólna, wariant A z dwóch):** jeden wąski mechanizm `opor_wobec_hal` w domenie polityka: `boom_gpu → opór` („więcej hal”) i `opór → luka_roi` („moratoria i opłaty”), obie umiarkowane. Kanał polityczny i prawny (pozwolenia, moratoria, kto płaci za prąd), nie fizyczny — fizyczny niesie `bariera_energii`, z której opisu usunięto zdanie o NIMBY. Odrzucony wariant B (osobny „lęk o pracę”) — groził powrotem worka „opór i lęk”; dane Pew są w metrykach.
+- **Dane:** Data Center Watch I kw. 2026: ≥ 75 projektów / ok. 130 mld USD zablokowanych lub opóźnionych (jedna organizacja, wartość zadeklarowana, lista niepublikowana); Reuters/Ipsos 77% obawia się wyższych rachunków; Pew VI 2026: 52% bardziej obawia się AI, 71% spodziewa się mniej pracy.
+- **Do pilnowania:** `luka_roi` ma teraz 5 wejść (ostrzeżenie gęstości walidatora).
+
 ## 2026-12-14 — Trending News odświeżone i liczone skryptem w repo
 - **Prośba użytkownika:** zrewidować newsy, żeby były aktualne. Stare wagi pochodziły z jednorazowego pomiaru 13 XII (prototyp w `02_robocze`), obejmowały węzły już usunięte i pomijały nowe (presja na Fed, stres kredytowy, Chiny).
 - **Decyzja:** `03_skrypty/media.py` → `media.js` (jak sygnały): czytania angielskiej Wikipedii, 7 dni vs średnia z 4 tygodni, mediana po hasłach węzła, każde hasło w jednym węźle; podświetlamy tylko tematy ≥ 1,15× zwykłej uwagi (do 8). `data.js` nie ma już `meta.highlights`. Dwuklik `aktualizuj_dane.bat` odświeża sygnały i newsy.

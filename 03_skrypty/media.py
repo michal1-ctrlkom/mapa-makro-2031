@@ -40,6 +40,7 @@ H = {
     "skok_produktywnosci": ["Productivity_paradox", "Productivity"],
     "erozja_podatkow_pracy": ["Payroll_tax"],
     "utrata_etatow_biurowych": ["Technological_unemployment"],
+    "opor_wobec_hal": ["NIMBY"],
     "luka_roi": ["AI_bubble"],
     "kredyt_prywatny": ["Private_credit"],
     "stres_kredytowy": ["High-yield_debt"],
