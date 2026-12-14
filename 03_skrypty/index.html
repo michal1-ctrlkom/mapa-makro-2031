@@ -500,6 +500,17 @@
     .legend-tab.tab-fc .swatch { background: var(--ink); border-radius: 1px; }
     .legend-tab.tab-fc:hover { border-color: var(--ink); color: var(--ink); }
     .fc-count { font-variant-numeric: tabular-nums; color: var(--gray-text); }
+    /* "Jak czytać" — first-visit help for people who see the map for the first time */
+    #help-overlay { position: fixed; inset: 0; background: rgba(22, 22, 21, 0.26); z-index: 70; display: none; align-items: flex-start; justify-content: center; padding: 28px 12px; overflow-y: auto; }
+    #help-overlay.open { display: flex; }
+    #help-panel { width: min(600px, 100%); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 18px 22px 16px; display: flex; flex-direction: column; gap: 10px; user-select: text; }
+    #help-panel h2 { font-size: 16px; font-weight: 600; line-height: 1.25; }
+    #help-panel ul { margin: 0 0 0 16px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.5; }
+    #help-panel .help-note { font-size: 11.5px; line-height: 1.5; color: var(--half); border-top: 1px solid var(--border); padding-top: 8px; }
+    #help-panel .help-go { align-self: flex-start; }
+    .hdr-left { display: flex; align-items: center; gap: 8px; }
+    #btn-help { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--half); font-size: 11px; font-weight: 600; cursor: pointer; line-height: 1; padding: 0; flex-shrink: 0; }
+    #btn-help:hover { border-color: var(--ink); color: var(--ink); }
     #fc-overlay { position: fixed; inset: 0; background: rgba(22, 22, 21, 0.26); z-index: 60; display: none; align-items: flex-start; justify-content: center; padding: 28px 12px; overflow-y: auto; }
     #fc-overlay.open { display: flex; }
     #fc-panel { width: min(720px, 100%); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 18px 22px 16px; display: flex; flex-direction: column; gap: 12px; user-select: text; }
@@ -559,6 +570,8 @@
       .hdr-center { justify-self: end; gap: 4px; }
       .legend-tab { padding: 3px 6px; font-size: 11px; gap: 4px; white-space: nowrap; }
       .legend-tab .ai-ico { display: none; }
+      header { position: relative; }
+      #btn-help { position: absolute; right: 10px; bottom: 7px; }
       .fc-count { display: none; }
       .hdr-actions { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; }
       .prob-legend { font-size: 10px; }
@@ -582,6 +595,7 @@
   <header>
     <div class="hdr-left">
       <h1 id="map-title">Mapa Makro 2026–2031</h1>
+      <button id="btn-help" title="Jak czytać tę mapę" aria-label="Jak czytać tę mapę">?</button>
     </div>
     <div class="hdr-center">
       <button class="legend-tab tab-media" id="tab-media" title="Podświetl obszary największego szumu w wielkich mediach"><span class="swatch"></span><span id="tab-media-lbl">Trending News</span></button>
@@ -633,6 +647,25 @@
       <div id="d-sources-wrap"><div class="sec">Źródła</div><div class="sources" id="d-sources"></div></div>
     </aside>
   </main>
+
+  <div id="help-overlay" aria-hidden="true">
+    <section id="help-panel" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="drawer-top">
+        <div><div class="badge">Pierwszy raz tutaj?</div><h2 id="help-title">Jak czytać tę mapę</h2></div>
+        <button class="btn" id="help-close" title="Zamknij (Esc)">✕</button>
+      </div>
+      <ul>
+        <li><b>Od lewej do prawej:</b> dzisiejsze fakty (lewa kolumna) przez mechanizmy i pytania warunkowe prowadzą do scenariuszy na około 2031 r. (prawa kolumna).</li>
+        <li><b>Strzałki:</b> zwykła strzałka pcha, zakończenie w kształcie litery T hamuje. Cienka, włoskowata linia to hipoteza; grubsza — mechanizm potwierdzony danymi lub historią.</li>
+        <li><b>Romb ◇ to pytanie warunkowe</b> (np. „Czy firmy zarobią na AI?”). Jego odpowiedzi się wykluczają — każda prowadzi inną drogą.</li>
+        <li><b>Scenariusze:</b> cztery scenariusze USA wykluczają się nawzajem, dwa scenariusze UE też; obie grupy mogą zajść równolegle. Ciemniejszy kafelek = więcej sygnałów w dzisiejszych danych. <b>To nie jest prawdopodobieństwo.</b></li>
+        <li><b>Klikaj:</b> scenariusz podświetla drogi, które do niego prowadzą; węzeł otwiera liczby, kontrargument i klikalne źródła. Klawisz Esc albo klik w tło wraca do całości.</li>
+        <li><b>Przyciski u góry:</b> „Prognozy” to pytania TAK/NIE z datą i źródłem rozstrzygnięcia (możesz dodać własne liczby); „Dla AI” pobiera całą mapę jako plik do rozmowy z własną AI.</li>
+      </ul>
+      <p class="help-note" id="help-note"></p>
+      <button class="btn help-go" id="help-go">Rozumiem, pokaż mapę</button>
+    </section>
+  </div>
 
   <div id="fc-overlay" aria-hidden="true">
     <section id="fc-panel" role="dialog" aria-modal="true" aria-labelledby="fc-title">
@@ -1902,6 +1935,36 @@
       const isFcOpen = () => fcOverlay.classList.contains("open");
       document.getElementById("tab-fc").onclick = () => openFc("claude");
 
+      // <main> has overflow:hidden but the browser can still scroll it (focus or scrollIntoView on the
+      // off-screen drawer), which shifts the whole map sideways and reveals the closed drawer. Keep it pinned.
+      const mainEl = document.querySelector("main");
+      mainEl.addEventListener("scroll", () => { if (mainEl.scrollLeft || mainEl.scrollTop) { mainEl.scrollLeft = 0; mainEl.scrollTop = 0; } });
+
+      // ===== "Jak czytać": opens by itself on the first visit (flag in localStorage), later via the "?" button.
+      const helpOverlay = document.getElementById("help-overlay");
+      const HELP_KEY = "mapa-makro-2031:help-seen";
+      document.getElementById("help-note").textContent =
+        `Mapa to zestaw hipotez ze źródłami, nie prognoza ani porada inwestycyjna. Stan danych: ${(data.meta && data.meta.updated) || "?"}. ` +
+        "Robi ją jedna osoba z pomocą AI (Claude); każdy węzeł ma kontrargument, żeby łatwiej było ją podważyć.";
+      const isHelpOpen = () => helpOverlay.classList.contains("open");
+      function openHelp() {
+        helpOverlay.classList.add("open");
+        helpOverlay.setAttribute("aria-hidden", "false");
+        document.getElementById("help-go").focus();
+      }
+      function closeHelp() {
+        helpOverlay.classList.remove("open");
+        helpOverlay.setAttribute("aria-hidden", "true");
+        try { localStorage.setItem(HELP_KEY, "1"); } catch (e) { /* private mode: show again next time */ }
+      }
+      document.getElementById("btn-help").onclick = openHelp;
+      document.getElementById("help-close").onclick = closeHelp;
+      document.getElementById("help-go").onclick = closeHelp;
+      helpOverlay.addEventListener("click", (ev) => { if (ev.target === helpOverlay) closeHelp(); });
+      let helpSeen = false;
+      try { helpSeen = localStorage.getItem(HELP_KEY) === "1"; } catch (e) { helpSeen = false; }
+      if (!helpSeen) openHelp();
+
       // ===== "Dla AI": context pack for the visitor's own AI assistant (ChatGPT, Claude, Gemini…).
       // Built in the browser from data.js + data_en.js (English translations keyed by the exact Polish text,
       // maintained with en_sync.js), so it always matches the live map; nothing is sent anywhere.
@@ -2190,6 +2253,7 @@
       });
       svg.on("dblclick", () => fitView(true));
       window.addEventListener("keydown", (ev) => {
+        if (isHelpOpen()) { if (ev.key === "Escape") closeHelp(); return; }
         if (isFcOpen()) { if (ev.key === "Escape") closeFc(); return; }
         if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
         if (ev.key === "Escape") {

@@ -2,8 +2,9 @@
 
 Interaktywna mapa przyczynowo-skutkowa makroekonomii i geopolityki (2026–2031) w estetyce minimalistycznego e-ink. Typ: kod.
 
-- **Wersja live (GitHub Pages, z `main`):** https://michal1-ctrlkom.github.io/mapa-makro-2031/03_skrypty/
-- **Stan na 2026-12-13 (v2.0):** 30 węzłów (10 faktów, 10 mechanizmów, 4 bramki `◇`, 6 scenariuszy), 52 relacje, 5 zamkniętych pętli zwrotnych (`validate.js` 7/7 OK).
+**👉 Zobacz mapę:** https://michal1-ctrlkom.github.io/mapa-makro-2031/03_skrypty/ (działa w przeglądarce na komputerze i telefonie; przy pierwszej wizycie otwiera się krótka instrukcja „Jak czytać tę mapę”, później pod przyciskiem `?`).
+
+- **Stan na 2026-12-14:** 38 węzłów (12 faktów, 16 mechanizmów, 4 bramki `◇`, 6 scenariuszy), 63 relacje, 3 pętle zwrotne, 12 prognoz TAK/NIE (`validate.js` 7/7 OK).
 
 ## Uruchomienie, testy i publikacja
 - **Lokalnie:** otwórz dwuklikiem `03_skrypty\index.html` w przeglądarce (działa z `file://`, bez serwera; przycisk `↻ Odśwież` lub klawisz `R` przeładowuje dane).
@@ -16,6 +17,7 @@ Interaktywna mapa przyczynowo-skutkowa makroekonomii i geopolityki (2026–2031)
   - Kliknij dowolny scenariusz (kropkę `◎` lub kafelek po prawej) — podświetla się ścieżka napędzająca (`──→`), hamulce (`- -┤`) i zamknięte pętle zwrotne (`↺+`/`↺−`). Klik w puste tło lub `Esc` odznacza wszystko.
   - Ciemniejszy monochromatyczny kafelek = wyższa zgodność bieżących wskaźników (`FRED / Kalshi / Eurostat`, pomiar `2026-12-13`) ze scenariuszem — nie prognoza na 2031.
   - Przycisk **`Prognozy`** otwiera okno z pytaniami TAK/NIE (liczba z `data.js`): najpierw liczby Claude’a i rynku z uzasadnieniem, a w trybie **Kalibruj** własny suwak 1–99% (zmienialny do terminu rozstrzygnięcia) i wynik Briera po rozstrzygnięciu. Odpowiedzi zostają w przeglądarce (eksport/wczytanie pliku JSON).
+  - Przycisk **`?`** otwiera „Jak czytać tę mapę” (otwiera się sam przy pierwszej wizycie; flaga w localStorage).
   - Przycisk **`Dla AI`** pobiera plik `.md` z całą mapą do rozmowy z własną AI (ChatGPT, Claude, Gemini): cały po angielsku (język, który modele czytają najpewniej): streszczenie projektu, instrukcja dla modelu (jak cytować źródła, czym są sygnały), obraz całości, łańcuchy przyczyn do każdego scenariusza, wszystkie węzły z danymi, kontrargumentami i linkami do źródeł, prognozy, pełna lista strzałek i pytania na start. Plik powstaje w przeglądarce z `data.js` + `data_en.js` (tłumaczenia pilnowane przez `en_sync.js` i walidator), nic nie jest wysyłane; własne odpowiedzi z trybu Kalibruj nie są dołączane.
   - Przycisk **`Trending News`** u góry podświetla radialnym gradientem TOP 10 tematów tygodnia wg wyświetleń Wikipedii (7 dni vs 4 tygodnie).
   - Kliknięcie aktywnego węzła, linii lub `Szczegóły efektu` otwiera prawą szufladę z opisem, metrykami, kontrargumentem i źródłami. Skróty: `1`–`6` (scenariusze), `0` (całość), `+`/`-` (zoom), `←`/`→` (przesuw), `Esc`, `R`.

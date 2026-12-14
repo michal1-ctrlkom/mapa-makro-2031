@@ -341,14 +341,16 @@ window.MAP_DATA = {
       metrics: [
         "Kevin Warsh zaprzysiężony na szefa Fed 22 V 2026 (Senat zatwierdził go 13 V głosami partyjnymi), następca Jerome’a Powella",
         "Sąd Najwyższy, Trump v. Cook (29 VI 2026, 5:4): odwołanie gubernator Cook nieważne bez podania przyczyny i możliwości odpowiedzi; sądy mogą badać, czy przyczyna odwołania jest wystarczająca",
-        "Mimo nacisku na obniżki Fed pod Warshem podniósł stopy 9 XII 2026 do 4,00–4,25% (głosowanie 12:0)"
+        "Mimo nacisku na obniżki Fed pod Warshem podniósł stopy 9 XII 2026 do 4,00–4,25% (głosowanie 12:0)",
+        "Wybory 3 XI 2026 (wyniki wstępne, do sprawdzenia w oficjalnych): Demokraci zdobyli Izbę Reprezentantów i Senat (ok. 54 mandaty); od I 2027 Senat z większością opozycji zatwierdza kandydatów do Rady Gubernatorów Fed"
       ],
       details: "Presja polityczna to kierunkowy przechył ku dodrukowi: Biały Dom chce tańszej obsługi długu i niższych stóp, a wpływ na skład Rady Gubernatorów to najkrótsza droga. Na razie instytucje trzymają — Sąd Najwyższy chroni gubernatorów przed odwołaniem bez przyczyny, a Fed pod nowym szefem podnosi stopy. Źródłem presji jest m.in. koszt obsługi długu (węzeł „Pułapka odsetek”) — dlatego dług działa na dodruk przez ten węzeł, a nie drugą, równoległą strzałką. Presja działa najmocniej w kryzysie, gdy recesja i rosnący deficyt dają argument za ratunkiem (precedens: lata 70.).",
-      counterargument: "Grudniowa podwyżka pod Warshem i wyrok w sprawie Cook pokazują, że niezależność Fed na razie się utrzymuje; rynek obligacji karze sygnały politycznego sterowania wyższymi rentownościami, co samo hamuje presję.",
+      counterargument: "Grudniowa podwyżka pod Warshem i wyrok w sprawie Cook pokazują, że niezależność Fed na razie się utrzymuje; rynek obligacji karze sygnały politycznego sterowania wyższymi rentownościami, co samo hamuje presję. Od 2027 r. trzeci hamulec: Senat z większością Demokratów może blokować nominacje do Fed.",
       sources: [
         { label: "Federal Reserve – komunikat FOMC (9 XII 2026)", url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" },
         { label: "SCOTUSblog – Trump v. Cook (VI 2026)", url: "https://www.scotusblog.com/2026/06/court-prevents-trump-from-firing-fed-governor/" },
         { label: "Al Jazeera – Warsh zaprzysiężony na szefa Fed (V 2026)", url: "https://www.aljazeera.com/economy/2026/5/22/kevin-warsh-sworn-in-as-new-us-fed-chair" },
+        { label: "NPR (przez KUT) – Demokraci przejmują Kongres (XI 2026)", url: "https://www.kut.org/politics/2026-11-04/democrats-win-full-control-of-congress-ushering-in-a-new-era-of-divided-government" },
         { label: "Federal Reserve History – The Great Inflation", url: "https://www.federalreservehistory.org/essays/great-inflation" }
       ]
     },

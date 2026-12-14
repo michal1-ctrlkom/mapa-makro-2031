@@ -2,6 +2,12 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Wersja do pokazania innym
+- **Prośba użytkownika:** wersja, którą można bezpiecznie wysłać komuś linkiem; najważniejsze zmiany, merge od razu, sprawdzić czytelność.
+- **Zmiany:** okno „Jak czytać tę mapę” (sześć punktów + zastrzeżenie „hipotezy, nie porada inwestycyjna”) otwiera się samo przy pierwszej wizycie, później pod `?`; na telefonie `?` siedzi w drugim rzędzie nagłówka. Węzeł „Presja polityczna na Fed”: Senat z większością Demokratów od 2027 r. jako trzeci hamulec (z notatki 03). Zabezpieczenie: `<main>` nie daje się przewinąć w bok (inaczej fokus na ukrytym panelu przesuwał mapę i odsłaniał pusty panel).
+- **Bezpieczeństwo linku:** strona to statyczne GitHub Pages; nic nie jest wysyłane, odpowiedzi odwiedzających zostają w ich przeglądarce. Sprawdzone: w opublikowanych plikach nie ma danych osobowych (jedyny ślad to nazwa konta Windows w ścieżce w starym planie).
+- **Nie zrobione:** prognozy P13 (ETS2) i P14 (zawieszenie broni) — w mapie nie ma węzła, który wspierałby odpowiedź TAK; dodamy je razem z węzłami.
+
 ## 2026-12-14 — Audyt błędów, część 2: szara strefa Tajwanu i podział kredytu prywatnego
 - **Decyzja użytkownika (pytania do klikania):** robimy teraz „szarą strefę” i podział kredytu prywatnego; EBC i przeliczenie sygnałów UE na razie nie. Do kolejki researchu: Polska i fundusze UE, ETS2, Rosja i Ukraina, wybory w USA 2028.
 - **Tajwan:** nowa odpowiedź bramki „SZARA STREFA” → mechanizm `szara_strefa_tajwan` „Przewlekła szara strefa wokół Tajwanu” → płaska dekada (hipoteza, „droższe chipy”). Dane: Taiwan Security Monitor (66 wtargnięć straży przybrzeżnej Chin w I–X 2026, 232 loty w X, szczyt 274 w V), Asia Society (loty o połowę rzadziej niż w 2025, aktywność morska podobna). Bez strzałki do inflacji ani luki ROI: obie prowadzą (przez bramkę Fed) do wyników, które już zawierają odpowiedź „blokada” — walidator zgłosiłby sprzeczność (niezmiennik 6).

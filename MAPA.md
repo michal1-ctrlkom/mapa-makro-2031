@@ -20,8 +20,9 @@
 - **Okno prognoz „najpierw Claude” + ostre granice pasów (na `main`, opublikowane 2026-12-14).**
 - **Audyt połączeń (2026-12-14):** [`audyt_polaczen_2026-12-14.md`](audyt_polaczen_2026-12-14.md) — niezależna recenzja (Gemini 4 Neon) + weryfikacja Claude’a: 6 błędów potwierdzonych (A1–A6, **wdrożone**) i 6 decyzji (B1–B6, **wdrożone**).
 - **Przegląd soczewkami sensu (2026-12-14):** [`przeglad_soczewki_2026-12-14.md`](przeglad_soczewki_2026-12-14.md) — porządki po audytach zrobione; 10 kandydatów (K1–K10) do wspólnej decyzji.
+- **Wersja do pokazania (2026-12-14):** okno „Jak czytać tę mapę” przy pierwszej wizycie, Senat jako hamulec presji na Fed. Link do wysłania: https://michal1-ctrlkom.github.io/mapa-makro-2031/03_skrypty/
 - **Research luk z audytu (2026-12-14):** [`03_luki_polska_ets2_ukraina_usa.md`](03_luki_polska_ets2_ukraina_usa.md) — Demokraci przejęli Kongres (hamulec presji na Fed), klif po KPO, ETS2 od 2028 pod presją przesunięcia, odbudowa Ukrainy ~588 mld USD.
-- **📍 Następny krok:** decyzje z notatki 03 — Senat jako hamulec w węźle „Presja polityczna na Fed”, prognozy P13 (ETS2) i P14 (zawieszenie broni); odłożone z audytu: fakt „EBC i koszt kapitału”, przeliczenie sygnałów UE (strukturalne decydują). Potem prognozy dla „Płaskiej dekady”, „Adaptacji UE” i otwarcia cieśniny Ormuz; ewentualne pogrupowanie nacisków na deindustrializację UE (7 wejść). Etap 3 zrobiony w audycie holistycznym. (Pytanie o bramkę dla `spowolnienie` zamknięte: oś Tempo usunięta w B1.)
+- **📍 Następny krok:** decyzje z notatki 03 — prognozy P13 (ETS2) i P14 (zawieszenie broni) razem z węzłami, które je wspierają; odłożone z audytu: fakt „EBC i koszt kapitału”, przeliczenie sygnałów UE (strukturalne decydują). Potem prognozy dla „Płaskiej dekady”, „Adaptacji UE” i otwarcia cieśniny Ormuz; ewentualne pogrupowanie nacisków na deindustrializację UE (7 wejść). Etap 3 zrobiony w audycie holistycznym. (Pytanie o bramkę dla `spowolnienie` zamknięte: oś Tempo usunięta w B1.)
 
 ## Kolejka pozostałych tematów (otwieramy dopiero, gdy wynikną z grafu)
 - **Polityka wewnętrzna** *(granice możliwych reform w USA i UE)*
