@@ -10,35 +10,7 @@ window.MAP_DATA = {
     title: "Mapa Makro 2026–2031",
     subtitle: "Znakowany graf przyczynowo-skutkowy (v2.0)",
     updated: "2026-12-14",
-    activeNodeId: "gate_fed",
-    highlights: {
-      media: {
-        label: "Trending News",
-        tag: "TRENDING NEWS · TOP 1: FED / WARSH",
-        weights: {
-          gate_fed: 1.0,
-          nadwyzka_chin: 0.62,
-          wojna_open_weight: 0.59,
-          zbrojenia_ue: 0.54,
-          skok_produktywnosci: 0.50,
-          surowce_krytyczne: 0.45,
-          pulapka_dlugu: 0.43,
-          boom_gpu: 0.42,
-          plaska_dekada: 0.35
-        },
-        stats: {
-          gate_fed: "3,01× · 57,3 tys. (Warsh 6,29×)",
-          nadwyzka_chin: "1,20× · 10,6 tys.",
-          wojna_open_weight: "1,04× · 25,5 tys.",
-          zbrojenia_ue: "0,96× · 23,6 tys.",
-          skok_produktywnosci: "1,18× · 2,2 tys.",
-          surowce_krytyczne: "0,89× · 13,2 tys.",
-          pulapka_dlugu: "1,01× · 3,8 tys.",
-          boom_gpu: "0,72× · 91,5 tys. (max wolumen)",
-          plaska_dekada: "0,96× · 4,6 tys."
-        }
-      }
-    }
+    activeNodeId: "gate_fed"
   },
   families: {
     usa_ai: { label: "USA: AI i dług", short: "USA", note: "Cztery scenariusze tej rodziny opisują stan około 2031 r. i wykluczają się — spełni się najwyżej jeden. Po drodze możliwe są sekwencje (np. recesja ok. 2028 r., a potem płaska dekada); liczy się stan końcowy. Rodzina nie jest wyczerpująca: brak np. boomu AI z inflacją i kryzysu fiskalnego przed 2031 r." },

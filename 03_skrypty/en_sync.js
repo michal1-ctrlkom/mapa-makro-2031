@@ -26,7 +26,7 @@ function extract(d) {
   const add = (k, v) => { if (typeof v === "string" && v.trim()) out.push([k, v]); };
   add("meta.title", d.meta.title); add("meta.subtitle", d.meta.subtitle);
   const m = d.meta.highlights && d.meta.highlights.media;
-  if (m) { add("media.tag", m.tag); Object.entries(m.stats || {}).forEach(([k, v]) => add(`media.stat.${k}`, v)); }
+  // media: not here — media.js (media.py) carries its own English text
   Object.entries(d.families || {}).forEach(([k, v]) => { add(`fam.${k}.label`, v.label); add(`fam.${k}.note`, v.note); });
   Object.entries(d.domains || {}).forEach(([k, v]) => add(`dom.${k}`, v.label));
   if (d.forecasts) add("fc.note", d.forecasts.note);
