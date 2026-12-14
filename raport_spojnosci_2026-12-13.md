@@ -143,8 +143,8 @@ Mierzy uwagę (wyświetlenia Wikipedii), nie wagę przyczynową — to uczciwe, 
 - [x] 2.4 Zdefiniować `polarity` w `AGENTS.md` (proponuję: znak całej pętli). *Wszystkie 5 pętli jest zgodnych z tą definicją; panel boczny pisze „pętla wzmacniająca / równoważąca”.*
 
 ### Etap 3 — Walidator jako strażnik jakości (`validate.js`, tylko ostrzeżenia)
-- [ ] 3.1 Ostrzeżenie: etykieta węzła z nawiasem lub >5 słów; krawędź >3 słów.
-- [ ] 3.2 Ostrzeżenie: źródło będące stroną główną; metryka z liczbą bez źródła i bez „(szacunek)”.
+- [x] 3.1 Ostrzeżenie: etykieta węzła z nawiasem lub >5 słów; krawędź >3 słów. *Zrobione 2026-12-14 (audyt holistyczny).*
+- [x] 3.2 Ostrzeżenie: źródło będące stroną główną; metryka z liczbą bez źródła i bez „(szacunek)”. *Zrobione 2026-12-14 dla stron głównych; metryk bez źródła obecnie brak (sprawdzone skryptem).*
 - [x] 3.3 Błąd: wynik bez `family`; ostrzeżenie: wynik ma bezpośredni napęd, który omija bramkę tej samej rodziny. *Zrobione przy Etapach 1–2. Ostrzeżenie zostaje dla `spowolnienie` (`bariera_energii`, `lobbing_agi` → bez bramki) — do decyzji, czy to niezależne drogi (LUB), czy potrzebna bramka tempa.*
 - [ ] 3.4 (później) audyt P2-1: niezmiennik 6 dopuszczający wynik odporny na bramkę.
 

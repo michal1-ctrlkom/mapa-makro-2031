@@ -287,8 +287,8 @@ window.MAP_DATA = {
       details: "Litografia EUV ASML (łańcuch ~5000 dostawców, optyka Zeiss) pozostaje głównym wąskim gardłem Chin w oknie 2026–2029, ale Pekin buduje własne prototypy (prototyp EUV w Shenzhen, akademicki projekt SSMB-EUV), a Waszyngton cyklicznie luzuje i zaostrza limity sprzedaży chipów inferencyjnych.",
       counterargument: "Mimo niższego uzysku Huawei i SMIC skalują krajowe wolumeny wspierane przez państwo oraz łączenie chipletów (3D stacking).",
       sources: [
-        { label: "RAND – Semiconductor Export Controls", url: "https://www.rand.org/" },
-        { label: "U.S. Bureau of Industry and Security (BIS)", url: "https://www.bis.gov/" }
+        { label: "Federal Register – przegląd licencji na chipy AI do Chin (15 I 2026)", url: "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm" },
+        { label: "U.S. BIS – zmiana zasad licencji na półprzewodniki do Chin (I 2026)", url: "https://bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china" }
       ]
     },
     {
@@ -300,13 +300,15 @@ window.MAP_DATA = {
       metrics: [
         "Raport Powierników SSA 2026: fundusz OASI wyczerpuje się w IV kw. 2032 (potem ~78% świadczeń); łącznie OASDI: III kw. 2034",
         "CBO: wydatki obowiązkowe (Social Security, Medicare) + odsetki sięgają ~75% budżetu i rosną ku ~80%",
-        "ONZ / Bruegel / CSIS: równoległe starzenie UE i spadek liczby pracowników w Chinach („starzeją się przed wzbogaceniem”)"
+        "ONZ / Bruegel / CSIS: równoległe starzenie UE i spadek liczby pracowników w Chinach („starzeją się przed wzbogaceniem”)",
+        "CBO (II 2026): aktywność zawodowa spada z 62,5% (2025) do 61,9% (2036); od 2030 r. zgonów jest więcej niż urodzeń, a cały wzrost ludności daje imigracja — siła robocza rośnie bardzo wolno"
       ],
       details: "Starzenie społeczeństwa jednocześnie spowalnia naturalny popyt konsumpcyjny (emeryci wydają mniej na dobra trwałe i kredyt) oraz usztywnia wydatki państwa. Ponieważ najstarsi wyborcy mają w USA najwyższą frekwencję, żadna z partii nie chce ciąć świadczeń przed wyborami.",
       counterargument: "Historycznie Kongres USA potrafił uchwalić ponadpartyjną reformę emerytalną na krawędzi kryzysu (jak w 1983 r.), a niedobór rąk do pracy przyspiesza automatyzację.",
       sources: [
         { label: "SSA – Raport Powierników 2026", url: "https://www.ssa.gov/oact/TR/2026/II_A_highlights.html" },
-        { label: "UN World Population Prospects", url: "https://population.un.org/wpp/" }
+        { label: "UN World Population Prospects", url: "https://population.un.org/wpp/" },
+        { label: "CBO – The Budget and Economic Outlook: 2026 to 2036", url: "https://www.cbo.gov/publication/61882" }
       ]
     },
     {
@@ -320,7 +322,7 @@ window.MAP_DATA = {
         "FRED DFEDTARU: górna granica stóp Fed 4,25%, +0,50 pkt w 12 mies. (pomiar 2026-12-13)",
         "FRED T10YIE: 10-letnie oczekiwania inflacyjne rynku 2,09%, −0,27 pkt w 3 mies. (pomiar 2026-12-13)"
       ],
-      details: "Inflacja powyżej celu działa jak kotwica: dopóki Fed broni wiarygodności, skup obligacji i tolerowanie wyższej inflacji są kosztowne politycznie i rynkowo. To przechyla decyzję Fed ku obronie dolara, nawet kosztem recesji.",
+      details: "Dużą część tej inflacji tworzy energia: ceny energii w CPI rosną o 14,1% r/r po szoku naftowym (osobny węzeł), a inflacja bazowa 2,9% jest bliżej celu. Inflacja powyżej celu działa jak kotwica: dopóki Fed broni wiarygodności, skup obligacji i tolerowanie wyższej inflacji są kosztowne politycznie i rynkowo. To przechyla decyzję Fed ku obronie dolara, nawet kosztem recesji.",
       counterargument: "Rynkowe oczekiwania inflacyjne spadają (2,09%), a inflacja bazowa 2,9% jest bliżej celu niż CPI — jeśli inflacja szybko opadnie, kotwica przestanie wiązać Fed.",
       sources: [
         { label: "FRED – CPI (CPIAUCSL)", url: "https://fred.stlouisfed.org/series/CPIAUCSL" },
@@ -363,12 +365,38 @@ window.MAP_DATA = {
       sources: [
         { label: "IEA – Electricity 2026: ceny", url: "https://iea.org/reports/electricity-2026/prices" },
         { label: "BloombergNEF – ceny prądu USA vs Europa", url: "https://about.bnef.com/insights/finance/us-consumers-still-pay-less-for-power-than-europe-despite-price-hike-headlines/" },
-        { label: "European Commission – Draghi Report (2024)", url: "https://commission.europa.eu/" }
+        { label: "Komisja Europejska – Raport Draghiego (IX 2024)", url: "https://commission.europa.eu/topics/eu-competitiveness/draghi-report_en" }
+      ]
+    },
+    {
+      id: "szok_naftowy",
+      label: "Szok naftowy i cieśnina Ormuz",
+      domain: "energia",
+      role: "fact",
+      hover: "Od wojny USA i Izraela z Iranem (28 II 2026) cieśnina Ormuz jest zablokowana lub mocno ograniczona, a ropa Brent kosztuje ok. 100 USD wobec 63 USD rok wcześniej.",
+      metrics: [
+        "FRED DCOILBRENTEU (pomiar 2026-12-14): Brent 101,4 USD (8 XII 2026) wobec 63,3 USD rok wcześniej; szczyt 138,2 USD (7 IV 2026), druga fala we IX–X (średnia X: 124 USD)",
+        "USA: ceny energii w CPI +14,1% r/r (XI 2026, FRED CPIENGSL) — stąd różnica między inflacją CPI 3,7% a bazową 2,9%",
+        "UE: gaz ziemny 28,6 USD/MMBtu w X 2026 wobec 10,9 rok wcześniej, czyli 2,6× (MFW, FRED PNGASEUUSDM); w III 2026 zaatakowany katarski terminal LNG Ras Laffan",
+        "Przed wojną przez Ormuz płynęło ok. 20% światowego zużycia ropy i ok. 1/5 światowego handlu LNG, głównie z Kataru (EIA)",
+        "Stan XII 2026: ruch statków nadal jest ułamkiem normy — źródła podają od kilku do ok. 20% przedwojennego ruchu (do sprawdzenia w IMF PortWatch); rozejmy z IV, VI i VII 2026 nie przywróciły żeglugi",
+        "Precedens: szoki naftowe 1973, 1979, 1990 i 2008 poprzedzały recesje w USA (Hamilton, Brookings 2009)"
+      ],
+      details: "Klasyczny szok stagflacyjny: droga ropa jednocześnie podnosi inflację i hamuje wzrost, więc wymusza decyzję Fed — walczyć z inflacją kosztem recesji albo ratować gospodarkę kosztem inflacji. Tak było w 1973, 1979 i 2008 r. W Europie uderza mocniej, bo przez Ormuz płynie też katarski LNG: gaz zdrożał 2,6×, a przemysł energochłonny znów traci konkurencyjność jak w 2022 r. Na mapie tłumaczy to dużą część „lepkiej inflacji” w USA (energia +14% r/r przy inflacji bazowej 2,9%).",
+      counterargument: "Szoki naftowe zwykle wygasają: po otwarciu cieśniny ropa może spaść o 10–20 USD (Rory Johnston w CNBC, IV 2026), a USA są eksporterem netto ropy, więc wyższe ceny podnoszą też wydobycie i dochody w części kraju. Rezerwy strategiczne państw IEA i rurociągi omijające cieśninę (Arabia Saudyjska, ZEA) łagodzą niedobór.",
+      sources: [
+        { label: "FRED – ropa Brent (DCOILBRENTEU)", url: "https://fred.stlouisfed.org/series/DCOILBRENTEU" },
+        { label: "FRED – ceny energii w CPI (CPIENGSL)", url: "https://fred.stlouisfed.org/series/CPIENGSL" },
+        { label: "FRED – cena gazu w Europie, MFW (PNGASEUUSDM)", url: "https://fred.stlouisfed.org/series/PNGASEUUSDM" },
+        { label: "EIA – cieśnina Ormuz jako kluczowy szlak ropy", url: "https://www.eia.gov/todayinenergy/detail.php?id=65504" },
+        { label: "CNBC – jak wojna z Iranem wstrząsnęła cenami ropy (IV 2026)", url: "https://www.cnbc.com/2026/04/21/oil-price-iran-war-middle-east.html" },
+        { label: "Wikipedia – kronika rynku ropy od 2026 r.", url: "https://en.wikipedia.org/wiki/2026%E2%80%93present_world_oil_market_chronology" },
+        { label: "Brookings – Hamilton: przyczyny i skutki szoku naftowego 2007–08", url: "https://www.brookings.edu/articles/causes-and-consequences-of-the-oil-shock-of-2007-08/" }
       ]
     },
     {
       id: "cla_usa_ue",
-      label: "Cła USA na towary z UE",
+      label: "Cła USA na towary UE",
       domain: "geopolityka",
       role: "fact",
       hover: "Od 2025 r. towary z UE wjeżdżają do USA z cłem (stal i aluminium do 50%), a 25 XI 2026 USA zaproponowały nowe 15–20% — na rynek, który odbiera 21% eksportu UE.",
@@ -402,7 +430,7 @@ window.MAP_DATA = {
       details: "Cały amerykański boom AI wisi na jednym geograficznym punkcie awarii na Tajwanie. Mimo budowy fabryk w Arizonie pełna niezależność sprzętowa USA nie nastąpi przed końcem dekady.",
       counterargument: "Wzajemna zależność („tarcza krzemowa”) oraz ogromny koszt gospodarczy i militarny blokady Tajwanu dla samych Chin nadal silnie odstraszają Pekin.",
       sources: [
-        { label: "RAND – Semiconductor Supply Chain", url: "https://www.rand.org/" }
+        { label: "SIA/BCG – Emerging Resilience in the Semiconductor Supply Chain (2024)", url: "https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf" }
       ]
     },
     {
@@ -456,8 +484,8 @@ window.MAP_DATA = {
       details: "Szok bezpieczeństwa przełamał wieloletni paraliż fiskalny Europy. Pieniądze płyną dwoma strumieniami: w sprzęt wojskowy (popyt dla fabryk, ale produkt nie zarabia — jego wartością jest odstraszanie, czyli wojna, do której nie dochodzi) oraz w sieci, kolej i infrastrukturę krytyczną (inwestycja podnosząca przyszłą produktywność). Oba podtrzymują przemysł UE, ale tylko drugi czyni Europę trwale bogatszą.",
       counterargument: "Wydatki są w dużej części pożyczone: jeśli nie podniosą produktywności, zostanie dług, a część wycieknie na import sprzętu spoza UE. Fragmentacja długu strefy euro (spready Francji i Włoch) i wąskie gardła surowcowe (REE) mogą też spowolnić absorpcję.",
       sources: [
-        { label: "Bruegel – European Fiscal & Defense Analysis", url: "https://www.bruegel.org/" },
-        { label: "European Commission – SAFE Instrument", url: "https://commission.europa.eu/" },
+        { label: "Bruegel – Obrona Europy bez USA: pierwsze szacunki (2025)", url: "https://www.bruegel.org/analysis/defending-europe-without-us-first-estimates-what-needed" },
+        { label: "Komisja Europejska – instrument SAFE (pożyczki na zbrojenia)", url: "https://defence-industry-space.ec.europa.eu/eu-defence-industry/safe-security-action-europe_en" },
         { label: "EDA – wydatki obronne UE: 418 mld EUR w 2025, 454 mld w 2026 (VII 2026)", url: "https://eda.europa.eu/news-and-events/news/2026/07/16/eu-defence-spending---418-billion-in-2025--projected-to--454-billion-in-2026" },
         { label: "EPRS – European defence industry (II 2026)", url: "https://eprs.europarl.europa.eu/contents/publications/EPRS/2026/02/EPRS_ATA(2026)782647.html" },
         { label: "Eurostat – przedsiębiorstwa w przetwórstwie (zatrudnienie)", url: "https://ec.europa.eu/eurostat/statistics-explained/index.php/Businesses_in_the_manufacturing_sector" }
@@ -478,7 +506,7 @@ window.MAP_DATA = {
       counterargument: "Historycznie (paradoks Solowa) między przełomem a szerokim skokiem produktywności mijały dekady: elektryfikacja ok. 30 lat (P. David), komputery ok. 20 lat.",
       sources: [
         { label: "IMF – AI and Productivity Analysis", url: "https://www.imf.org/en/Topics/Artificial-Intelligence" },
-        { label: "NBER – Economics of AI", url: "https://www.nber.org/" },
+        { label: "NBER – Generative AI at Work (Brynjolfsson, Li, Raymond)", url: "https://www.nber.org/papers/w31161" },
         { label: "P. David (1990) – The Dynamo and the Computer (PDF)", url: "https://www.gwern.net/doc/economics/automation/1990-david.pdf" }
       ]
     },
@@ -536,7 +564,7 @@ window.MAP_DATA = {
       counterargument: "Chmury (AWS, Azure, GCP) zarabiają na rosnącym wolumenie zapytań agentowych (paradoks Jevonsa), a po oczyszczeniu fizyczne hale zostają za ułamek ceny.",
       sources: [
         { label: "SEC EDGAR – Big Tech 10-K Filings", url: "https://www.sec.gov/edgar/searchedgar/companysearch" },
-        { label: "BIS – AI and Financial Stability", url: "https://www.bis.org/" }
+        { label: "BIS – Raport roczny 2024, rozdz. III: AI a gospodarka", url: "https://www.bis.org/publ/arpdf/ar2024e3.htm" }
       ]
     },
     {
@@ -570,7 +598,6 @@ window.MAP_DATA = {
       details: "Analogia do bańki dot-com (2000), ale przy znacznie większej roli długu pozabilansowego (SPV) i długu publicznego >100% PKB. W pierwszej fazie krachu globalny głód płynności umacnia dolara (dollar squeeze).",
       counterargument: "Wysokie rezerwy gotówkowe i zyskowne biznesy bazowe głównych spółek Big Tech (reklama, oprogramowanie) amortyzują skalę upadłości.",
       sources: [
-        { label: "Bank for International Settlements (BIS)", url: "https://www.bis.org/" },
         { label: "IMF – Global Financial Stability Report", url: "https://www.imf.org/en/Publications/GFSR" }
       ]
     },
@@ -587,7 +614,8 @@ window.MAP_DATA = {
       details: "Zamiast przegrywać na amerykańskich zasadach w chipach 2nm, Chiny zamieniają „inteligencję modelu” w tani towar. Uderza to w biznesplan zamkniętych laboratoriów USA, ale jednocześnie obniża barierę wejścia dla korporacji wdrażających AI.",
       counterargument: "Paradoks Jevonsa: tańsze tokeny zwiększają łączny wolumen zapytań agentowych w chmurach, ratując wykorzystanie serwerów.",
       sources: [
-        { label: "OpenRouter – LLM Market Data", url: "https://openrouter.ai/" }
+        { label: "OpenRouter – ranking modeli wg wolumenu", url: "https://openrouter.ai/rankings" },
+        { label: "Epoch AI – trendy cen inferencji modeli językowych", url: "https://epoch.ai/data-insights/llm-inference-price-trends" }
       ]
     },
     {
@@ -624,7 +652,7 @@ window.MAP_DATA = {
       details: "Nawet częściowa blokada cieśniny tajwańskiej paraliżuje globalny łańcuch dostaw półprzewodników. W USA zamraża budowę hal AI i wywołuje skok wydatków zbrojeniowych oraz inflacji; w UE dodatkowo dławi przemysł motoryzacyjny i maszynowy.",
       counterargument: "Pierwsze linie TSMC w Arizonie i Japonii oraz zapasy buforowe zapewniłyby minimalne dostawy dla wojska i infrastruktury krytycznej.",
       sources: [
-        { label: "RAND – Taiwan & Semiconductor Risk", url: "https://www.rand.org/" }
+        { label: "SIA/BCG – Emerging Resilience in the Semiconductor Supply Chain (2024)", url: "https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf" }
       ]
     },
 
@@ -656,7 +684,7 @@ window.MAP_DATA = {
       details: "Ciągłość dostaw z TSMC jest warunkiem koniecznym skalowania AI. Blokada lub ostra kwarantanna natychmiast uruchamia globalny szok podażowy i inflacyjny.",
       counterargument: "Najbardziej prawdopodobny wariant pośredni to przewlekła szara strefa (cła, wyższe ubezpieczenia morskie, incydenty bez pełnej blokady).",
       sources: [
-        { label: "RAND – Taiwan & Semiconductor Risk", url: "https://www.rand.org/" }
+        { label: "CSIS – The First Battle of the Next War: symulacja inwazji na Tajwan (2023)", url: "https://www.csis.org/analysis/first-battle-next-war-wargaming-chinese-invasion-taiwan" }
       ]
     },
     {
@@ -668,10 +696,10 @@ window.MAP_DATA = {
       metrics: [
         "Dylemat mandatu Fed: wysoka inflacja i niezależność banku centralnego vs presja polityczna i ryzyko kryzysu długu"
       ],
-      details: "Decyzję wymuszają nagłe szoki: krach CapEx i ewentualna blokada Tajwanu. Kierunek przechylają presje spoza bramki: koszt długu i presja polityczna Białego Domu pchają ku dodrukowi (dominacja fiskalna), sztywny budżet emerytalny utrudnia przeczekanie recesji, a lepka inflacja zmusza Fed do obrony dolara. W 2000 r. Fed pozwolił na oczyszczenie — ani krach, ani wysoki dług nie wymuszają dodruku automatycznie.",
+      details: "Decyzję wymuszają nagłe szoki: krach CapEx, szok naftowy (cieśnina Ormuz, od III 2026) i ewentualna blokada Tajwanu. Kierunek przechylają presje spoza bramki: koszt długu i presja polityczna Białego Domu pchają ku dodrukowi (dominacja fiskalna), sztywny budżet emerytalny utrudnia przeczekanie recesji, a lepka inflacja zmusza Fed do obrony dolara. W 2000 r. Fed pozwolił na oczyszczenie — ani krach, ani wysoki dług nie wymuszają dodruku automatycznie.",
       counterargument: "W praktyce często występuje sekwencja: najpierw krótki szok deflacyjny (silny USD), a po kilku miesiącach zwrot Fed w stronę łagodzenia.",
       sources: [
-        { label: "Bank for International Settlements (BIS)", url: "https://www.bis.org/" }
+        { label: "Fed – komunikat FOMC z 9 XII 2026", url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" }
       ]
     },
 
@@ -728,7 +756,7 @@ window.MAP_DATA = {
       counterargument: "Na drodze stoją 4 hamulce: korek w sieciach, odsetki 1,05–1,10 bln USD, demografia oraz kurczenie bazy podatku od płac przy zwolnieniach biurowych; do tego warunek, że nie dojdzie do blokady Tajwanu.",
       sources: [
         { label: "IMF – Artificial Intelligence & Growth", url: "https://www.imf.org/en/Topics/Artificial-Intelligence" },
-        { label: "Congressional Budget Office (CBO)", url: "https://www.cbo.gov/" },
+        { label: "CBO – The Budget and Economic Outlook: 2026 to 2036", url: "https://www.cbo.gov/publication/61882" },
         { label: "FRED – dług federalny w rękach publicznych / PKB (FYGFGDQ188S)", url: "https://fred.stlouisfed.org/series/FYGFGDQ188S" }
       ]
     },
@@ -783,12 +811,14 @@ window.MAP_DATA = {
       ],
       hover: "Scenariusz środka (muddle-through): AI daje umiarkowane zyski (ROI ≈ koszt kapitału) — bez krachu jak w 2000 r., ale też bez cudownej spłaty długu.",
       metrics: [
-        "Wariant pośredni między boomem a krachem: realne stopy zwrotu z giełdy bliskie zeru przez lata (szacunek)"
+        "Wariant pośredni między boomem a krachem: realne stopy zwrotu z giełdy bliskie zeru przez lata (szacunek)",
+        "CBO (II 2026): realny PKB USA rośnie średnio o 1,8% rocznie w latach 2027–2036, a wzrost potencjalny spada z 2,1% (2026–2030) do 1,8% (2031–2036) — prognoza bazowa CBO sama wygląda jak płaska dekada"
       ],
       details: "Zamiast spektakularnego załamania albo rewolucji PKB, firmy powoli trawią nakłady na infrastrukturę AI. Dług USA rośnie dalej w umiarkowanym tempie, ale bez ostrego szoku płynnościowego. Uwaga do sygnałów: to scenariusz domyślny — jego sygnały zapalają się w każdym roku bez szoków, więc mówią „nic się nie łamie”, a nie „AI wdraża się powoli”.",
       counterargument: "Przy deficycie ~6,2% PKB i wyczerpaniu funduszu Social Security (~2032) długotrwała stagnacja może ostatecznie i tak wymusić kryzys fiskalny po 2031 r.",
       sources: [
-        { label: "IMF – World Economic Outlook", url: "https://www.imf.org/en/Publications/WEO" }
+        { label: "IMF – World Economic Outlook", url: "https://www.imf.org/en/Publications/WEO" },
+        { label: "CBO – The Budget and Economic Outlook: 2026 to 2036", url: "https://www.cbo.gov/publication/61882" }
       ]
     },
     {
@@ -842,7 +872,7 @@ window.MAP_DATA = {
       details: "Jeśli wysoka inflacja lub niezależność Fed zablokują szybkie QE, rynek przechodzi twarde delewarowanie — „oczyszczenie” dla bilansów, ale dla pracowników fala zwolnień. Inwestorzy w SPV i akcje AI ponoszą ciężkie straty, ale fizyczne hale i sieci zostają w gospodarce za ułamek ceny.",
       counterargument: "Automatyczne stabilizatory (spadek podatków i wyższe zasiłki w recesji) gwałtownie powiększają deficyt USA — rośnie presja polityczna na Fed, by przerwać recesję dodrukiem.",
       sources: [
-        { label: "Bank for International Settlements (BIS)", url: "https://www.bis.org/" }
+        { label: "Federal Reserve History – recesja 1981–82 (Fed Volckera)", url: "https://www.federalreservehistory.org/essays/recession-of-1981-82" }
       ]
     },
     {
@@ -902,7 +932,7 @@ window.MAP_DATA = {
       details: "Przy deficycie 6,2% PKB, sztywnych emeryturach i kryzysie kredytowym Fed uruchamia interwencję na rynku obligacji (QE / kontrola krzywej dochodowości). Politycznie cichy podatek inflacyjny jest łatwiejszy niż cięcie emerytur czy głęboka recesja. Precedensy: w latach 1942–1951 Fed na prośbę Skarbu utrzymywał niskie rentowności obligacji (do porozumienia Treasury–Fed z III 1951 r.), a powojenny dług USA topniał m.in. dzięki inflacji i ujemnym stopom realnym; w latach 70. presja polityczna na Fed przyczyniła się do Wielkiej Inflacji.",
       counterargument: "Globalny brak równie płynnej alternatywy dla dolara oraz wysoki popyt na amerykańskie bony skarbowe mogą wydłużyć czas, zanim rynek wymusi premię inflacyjną.",
       sources: [
-        { label: "Congressional Budget Office (CBO)", url: "https://www.cbo.gov/" },
+        { label: "CBO – The Budget and Economic Outlook: 2026 to 2036", url: "https://www.cbo.gov/publication/61882" },
         { label: "U.S. Treasury TIC Data", url: "https://home.treasury.gov/data/treasury-international-capital-tic-system" },
         { label: "Federal Reserve History – Treasury–Fed Accord (1951)", url: "https://www.federalreservehistory.org/essays/treasury-fed-accord" },
         { label: "Federal Reserve History – The Great Inflation", url: "https://www.federalreservehistory.org/essays/great-inflation" }
@@ -960,8 +990,8 @@ window.MAP_DATA = {
       details: "Scenariusz przeciwny do deindustrializacji: przemysł UE nie znika, tylko zmienia profil. Część energochłonnej produkcji odchodzi, ale popyt zbrojeniowy, modernizacja sieci i tanie modele AI podtrzymują przemysł obronny, maszynowy i automatykę. Słabszy eksport do USA utrudnia tę zmianę, a mocny dolar (jastrzębi Fed) ją ułatwia. Oba scenariusze UE wykluczają się — o tym, który się spełnia, mówi kierunek produkcji przemysłowej.",
       counterargument: "Przemysł może przetrwać, a Europa nie stać się bogatsza: sygnały mierzą produkcję, nie dobrobyt, a sprzęt wojskowy to w dużej części konsumpcja bezpieczeństwa finansowana długiem. Część pieniędzy może też wyciec na import spoza UE, a bez taniego prądu odbicie obejmie tylko wąskie nisze.",
       sources: [
-        { label: "European Commission – SAFE Instrument", url: "https://commission.europa.eu/" },
-        { label: "Bruegel – European Competitiveness", url: "https://www.bruegel.org/" }
+        { label: "Komisja Europejska – instrument SAFE (pożyczki na zbrojenia)", url: "https://defence-industry-space.ec.europa.eu/eu-defence-industry/safe-security-action-europe_en" },
+        { label: "Komisja Europejska – Raport Draghiego (IX 2024)", url: "https://commission.europa.eu/topics/eu-competitiveness/draghi-report_en" }
       ]
     },
     {
@@ -1012,11 +1042,10 @@ window.MAP_DATA = {
         "Raport Draghiego (IX 2024): bez obniżki cen prądu i skali inwestycji UE grozi trwała utrata konkurencyjności (oś regionalna — może zajść równolegle ze scenariuszami USA)",
         "Eurostat namq_10_a10 (pomiar 2026-12-14): udział przetwórstwa w wartości dodanej strefy euro 15,6% (średnia 4 kw. do III kw. 2026) wobec 16,4% pięć lat wcześniej — to sygnał strukturalny; spadek produkcji r/r to koniunktura. Udział liczony w cenach bieżących, więc zależy też od cen (np. tańsza energia obniża wartość produkcji chemii)"
       ],
-      details: "Uderzenie dwóch młotów (prąd 2–2,5× droższy niż w USA + subsydiowany eksport z deflacyjnych Chin + licencje REE) wypycha przemysł ciężki i podwykonawstwo poza UE, zamieniając Europę w rynek zbytu. Trzeci nacisk idzie z USA: cła, recesja albo słabszy dolar zmniejszają eksport na największy rynek UE — tędy scenariusze USA sięgają do europejskiego przemysłu.",
+      details: "Uderzenie dwóch młotów (prąd 2–2,5× droższy niż w USA + subsydiowany eksport z deflacyjnych Chin + licencje REE) wypycha przemysł ciężki i podwykonawstwo poza UE, zamieniając Europę w rynek zbytu. Od 2026 r. dochodzi szok gazowy: blokada cieśniny Ormuz odcięła część katarskiego LNG, a gaz w UE zdrożał 2,6×. Kolejny nacisk idzie z USA: cła, recesja albo słabszy dolar zmniejszają eksport na największy rynek UE — tędy scenariusze USA sięgają do europejskiego przemysłu.",
       counterargument: "Historyczny zwrot fiskalny (niemiecki fundusz 500 mld EUR, cel NATO 5%, pożyczki SAFE 150 mld EUR) oraz wbudowanie taniego open-weight w europejskie nisze (ASML, automatyka, Airbus) bezpośrednio hamują ten scenariusz.",
       sources: [
-        { label: "European Commission – Draghi Report (2024)", url: "https://commission.europa.eu/" },
-        { label: "Bruegel – European Competitiveness", url: "https://www.bruegel.org/" },
+        { label: "Komisja Europejska – Raport Draghiego (IX 2024)", url: "https://commission.europa.eu/topics/eu-competitiveness/draghi-report_en" },
         { label: "Eurostat – wartość dodana wg sekcji (namq_10_a10)", url: "https://ec.europa.eu/eurostat/databrowser/view/namq_10_a10/default/table" }
       ]
     }
@@ -1172,7 +1201,7 @@ window.MAP_DATA = {
       target: "adaptacja_ue",
       kind: "drives",
       strength: "hipoteza",
-      label: "tanie AI w niszach",
+      label: "AI w niszach",
       logic: "Przyjmując, że tanie modele open-weight trafią do europejskiej automatyki i maszyn → przemysł UE zyska na produktywności bez własnych hiperskalerów."
     },
     {
@@ -1256,6 +1285,38 @@ window.MAP_DATA = {
       label: "utrata rynku USA",
       logic: "Przyjmując, że eksport na największy rynek UE trwale słabnie → fabryki tną produkcję albo przenoszą ją do USA."
     },
+    {
+      source: "szok_naftowy",
+      target: "gate_fed",
+      kind: "drives",
+      strength: "silna",
+      label: "stagflacja",
+      logic: "Przyjmując, że ropa zostaje w okolicy 100 USD → inflacja rośnie, a wzrost słabnie, więc Fed musi wybrać: walczyć z inflacją czy ratować gospodarkę."
+    },
+    {
+      source: "szok_naftowy",
+      target: "deindustrializacja_ue",
+      kind: "drives",
+      strength: "silna",
+      label: "gaz 2,6× droższy",
+      logic: "Przyjmując, że Ormuz pozostaje zablokowany → katarski LNG nie dociera, gaz w UE drożeje, a przemysł energochłonny tnie produkcję jak w 2022 r."
+    },
+    {
+      source: "demografia_klincz",
+      target: "plaska_dekada",
+      kind: "drives",
+      strength: "umiarkowana",
+      label: "słaba siła robocza",
+      logic: "Przyjmując, że siła robocza ledwo rośnie (starzenie, mniejsza imigracja) → potencjalny wzrost USA spada do ok. 1,8% rocznie, czyli w stronę płaskiej dekady."
+    },
+    {
+      source: "bariera_energii",
+      target: "plaska_dekada",
+      kind: "drives",
+      strength: "hipoteza",
+      label: "wolniejsze wdrożenia",
+      logic: "Przyjmując, że sieć i transformatory hamują budowę centrów danych → AI wdraża się wolniej i częściowo, bez boomu i bez krachu."
+    },
     /* ================= BRANCH (z 3 bramek warunkowych) ================= */
     {
       source: "gate_roi",
@@ -1302,7 +1363,7 @@ window.MAP_DATA = {
       target: "dodruk_usd",
       kind: "branch",
       condition: "RATUNEK: QE / YCC i inflacja",
-      label: "RATUNEK: QE i inflacja",
+      label: "RATUNEK: QE, inflacja",
       logic: "JEŚLI Fed ulegnie presji długu i kryzysu kredytowego → uruchamia skup obligacji i represję finansową (Faza II: słabszy USD)."
     },
     {

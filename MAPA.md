@@ -4,6 +4,7 @@
 > **Jedyne źródło danych grafu:** `03_skrypty/data.js`
 
 ## Gdzie jesteśmy teraz
+- **Audyt holistyczny (2026-12-14, gałąź `mapa/praca-biurowa`):** [`audyt_holistyczny_2026-12-14.md`](audyt_holistyczny_2026-12-14.md) — szok naftowy (wojna z Iranem, Ormuz), konkretne źródła zamiast stron głównych + ostrzeżenia walidatora (Etap 3), przyczyny płaskiej dekady → **32 węzły, 56 relacji**.
 - **Rynek pracy biurowej + prognoza P12 (2026-12-14, gałąź `mapa/praca-biurowa`):** mechanizm „Utrata etatów biurowych” (skok produktywności → utrata → erozja podatków), wątek krajów zaplecza biurowego (Indie, Filipiny, Europa Środkowo-Wschodnia); prognoza „szybki rok AI” (Epoch ECI) → **31 węzłów, 52 relacje, 12 prognoz**.
 - **Kanał USA → przemysł UE (2026-12-14, na `main`):** nowy fakt „Cła USA na towary z UE” i mechanizm „Słabszy eksport UE do USA” (cła, recesja w USA, kurs dolara) → **30 węzłów, 51 relacji**; scenariusze USA i UE łączą się teraz przez graf, nie ręczną parę.
 - **Wersja 2.2 (po audycie B1–B6, na `main`, opublikowana 2026-12-14):** 12 faktów, 7 mechanizmów, 3 bramki (`gate_roi`, `gate_tajwan`, `gate_fed`), 6 scenariuszy (4 USA + 2 UE, bez osi Tempo) i 3 pętle zwrotne → **28 węzłów, 45 relacji** (po K2: presja polityczna na Fed) w `03_skrypty/data.js`; każda strzałka ma siłę (silna / umiarkowana / hipoteza); `validate.js` 7/7 OK.
@@ -16,11 +17,10 @@
 - **Okno prognoz „najpierw Claude” + ostre granice pasów (na `main`, opublikowane 2026-12-14).**
 - **Audyt połączeń (2026-12-14):** [`audyt_polaczen_2026-12-14.md`](audyt_polaczen_2026-12-14.md) — niezależna recenzja (Gemini 4 Neon) + weryfikacja Claude’a: 6 błędów potwierdzonych (A1–A6, **wdrożone**) i 6 decyzji (B1–B6, **wdrożone**).
 - **Przegląd soczewkami sensu (2026-12-14):** [`przeglad_soczewki_2026-12-14.md`](przeglad_soczewki_2026-12-14.md) — porządki po audytach zrobione; 10 kandydatów (K1–K10) do wspólnej decyzji.
-- **📍 Następny krok:** Etap 3 (ostrzeżenia walidatora o źródłach i etykietach). (Pytanie o bramkę dla `spowolnienie` zamknięte: oś Tempo usunięta w B1.)
+- **📍 Następny krok:** prognozy dla „Płaskiej dekady”, „Adaptacji UE” i otwarcia cieśniny Ormuz; ewentualne pogrupowanie nacisków na deindustrializację UE (7 wejść). Etap 3 zrobiony w audycie holistycznym. (Pytanie o bramkę dla `spowolnienie` zamknięte: oś Tempo usunięta w B1.)
 
 ## Kolejka pozostałych tematów (otwieramy dopiero, gdy wynikną z grafu)
 - **Polityka wewnętrzna** *(granice możliwych reform w USA i UE)*
 - **Chiny jako wynik** *(dziś tylko źródło szoków; czy potrzebna własna rodzina scenariuszy — przegląd soczewek K10)*
-- **Ropa i Bliski Wschód** *(historycznie główne źródło szoków inflacyjnych; na mapie brak)*
 - **Rynek pracy i gospodarstwa domowe** *(częściowo: węzeł „Utrata etatów biurowych” od 2026-12-14; brak płac, konsumpcji i polityki socjalnej)*
 - **Polska i warstwa „Architekt 2031”** *(osobna mała mapa: kanały makro → rynek architektoniczny; pomysł z rozmowy 2026-12-14)*

@@ -31,8 +31,6 @@ const edgeKeys = new Set();
 for (const n of graph.nodes) {
   if (!validRoles.has(n.role)) errors.push(`Niepoprawna rola w wezle '${n.id}': '${n.role}' (dozwolone: fact, mechanism, gate, outcome)`);
   if (!n.label || !n.label.trim()) errors.push(`Brak etykiety w wezle '${n.id}'`);
-  const words = (n.label || "").trim().split(/\s+/).length;
-  if (words > 6) warnings.push(`Dluga etykieta (${words} slow) w '${n.id}': "${n.label}"`);
 }
 for (const e of graph.edges) {
   if (!nodeById.has(e.source) || !nodeById.has(e.target)) {
@@ -243,6 +241,20 @@ for (const o of outcomes) {
       errors.push(`Niezmiennik 7 (Autosprzecznosc): '${inhSrc}' jednoczesnie NAPEDZA i HAMUJE wynik '${o.id}'.`);
     }
   }
+}
+
+// Etap 3 (audyt 2026-12-14): limity czytelnosci i jakosc zrodel — tylko ostrzezenia
+const wordCount = (t) => (t || "").trim().split(/\s+/).filter(Boolean).length;
+for (const n of graph.nodes) {
+  if (wordCount(n.label) > 5 || /[()]/.test(n.label || "")) warnings.push(`Etykieta '${n.id}': max 5 slow, bez nawiasow ("${n.label}").`);
+  for (const s of n.sources || []) {
+    let path = null;
+    try { path = new URL(s.url).pathname; } catch (err) { warnings.push(`Zrodlo '${n.id}': nieprawidlowy URL (${s.url}).`); continue; }
+    if (path === "/" || path === "") warnings.push(`Zrodlo '${n.id}': strona glowna zamiast konkretnego dokumentu (${s.url}).`);
+  }
+}
+for (const e of graph.edges) {
+  if (wordCount(e.label) > 3) warnings.push(`Etykieta strzalki ${e.source} -> ${e.target}: max 3 slowa ("${e.label}").`);
 }
 
 console.log(`Walidacja data.js: ${graph.nodes.length} wezlow, ${graph.edges.length} relacji (${fbEdges.length} petli)`);

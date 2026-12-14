@@ -2,6 +2,13 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Audyt holistyczny: ropa, źródła, płaska dekada
+- **Raport:** [`audyt_holistyczny_2026-12-14.md`](audyt_holistyczny_2026-12-14.md). Użytkownik poprosił o audyt i wdrożenie bez pytań przed scaleniem.
+- **Ropa (największa luka):** od 28 II 2026 wojna USA i Izraela z Iranem i blokada cieśniny Ormuz; Brent 101 USD (rok wcześniej 63, szczyt 138,2 7 IV 2026, FRED), energia w CPI USA +14,1% r/r, gaz w UE 2,6×. Nowy fakt `szok_naftowy` → `gate_fed` (wyzwalacz, silna: precedensy 1973, 1979, 2008) i → `deindustrializacja_ue` (gaz LNG, silna). „Lepka inflacja” opisana jako w dużej części energetyczna.
+- **Źródła:** 16 węzłów miało strony główne zamiast dokumentów → 0. Walidator (Etap 3.1–3.2) ostrzega o stronie głównej, etykiecie >5 słów lub z nawiasem, strzałce >3 słów; stare ostrzeżenie „>6 słów” usunięte (dublowało i było luźniejsze od reguły). Poprawione etykiety: „Cła USA na towary UE”, „AI w niszach”, „RATUNEK: QE, inflacja”.
+- **Płaska dekada:** demografia → płaska dekada (umiarkowana, CBO: wzrost potencjalny 2,1% → 1,8%) i bariera energii → płaska dekada (hipoteza).
+- **Stan:** 32 węzły, 56 relacji; 7/7. Ostrzeżenia tylko o gęstości (deindustrializacja UE 7 wejść).
+
 ## 2026-12-14 — Węzeł „Utrata etatów biurowych” i prognoza P12 (szybki rok AI)
 - **Powód:** rozmowa o AI ulepszającej samą siebie (raport Anthropic z 10 XII 2026: AECI > 300 do końca 2028 r. w 69% scenariuszy; przegląd FRI: 12–36% na „szybki rok” do końca 2027). Wniosek: scenariusze zostają, ale ich skala może się zradykalizować — i to nierówno regionalnie. Brakowało kanału AI → rynek pracy (temat z kolejki).
 - **Zmiana:** mechanizm `utrata_etatow_biurowych` wstawiony między skok produktywności a erozję podatków od płac (skok → utrata: umiarkowana, utrata → erozja: hipoteza; stara strzałka skok → erozja usunięta). Wątek regionalny jako grupa krajów zaplecza biurowego (Indie, Filipiny, Europa Środkowo-Wschodnia), nie sama Polska — w danych i opisie węzła, bez osobnej rodziny scenariuszy.
