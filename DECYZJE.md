@@ -2,6 +2,12 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Plik „Dla AI” w całości po angielsku (v2)
+- **Prośba użytkownika:** plik ma być „natywny” dla AI i tak zoptymalizowany, żeby agent po pobraniu od razu całkowicie wiedział, o co chodzi; człowiek nie musi go rozumieć.
+- **Decyzja:** całość po angielsku. Rozważone: (a) tłumaczenie w locie — niemożliwe bez AI w przeglądarce; (b) angielskie pola w `data.js` — podwaja plik i utrudnia edycję; (c) **wybrane:** osobny słownik `data_en.js` kluczowany pełnym polskim tekstem. Zaleta: zmiana zdania w `data.js` sama unieważnia tłumaczenie (plik pokaże `[PL]`, walidator ostrzeże), więc tłumaczenie nigdy nie kłamie po cichu. Narzędzie `en_sync.js` raportuje brakujące i scala nowe tłumaczenia.
+- **Struktura v2:** streszczenie (czym jest mapa, czym nie jest) → instrukcja dla asystenta (protokół „skąd wiesz?”: dokładny tytuł + URL + typ źródła; sygnały ≠ prawdopodobieństwo; siła ≠ wielkość efektu; zasady walidatora; 8 soczewek) → legenda → obraz całości (scenariusze z sygnałami, bramki z odpowiedziami, pętle) → **łańcuchy przyczyn** od faktów do każdego scenariusza z kierunkiem (+/−), najmocniejsze pierwsze → pełne węzły → prognozy → lista strzałek → warstwa mediów → pytania na start → pochodzenie.
+- **Pomiar 2026-12-14:** 646/646 tekstów przetłumaczone, 0 polskich znaków w pliku, 129 linków, ok. 128 tys. znaków (szacunek ~32 tys. tokenów).
+
 ## 2026-12-14 — Przycisk „Dla AI”: mapa jako plik do rozmowy z własną AI
 - **Prośba użytkownika:** plik do pobrania ze strony, który można podłączyć pod własną AI i z nią rozmawiać; musi mieć źródła z linkami (pytanie „skąd to wiesz?”), ma być pisany dla AI, nie dla człowieka.
 - **Decyzja:** generator w `index.html` (`buildAiPack`) składa Markdown w przeglądarce z `data.js` — jedno źródło prawdy, więc plik nigdy się nie rozjedzie z mapą. Szkielet i instrukcje po angielsku (modele czytają go najpewniej), treść węzłów w oryginale po polsku (bez tłumaczenia, które mogłoby zniekształcić liczby).

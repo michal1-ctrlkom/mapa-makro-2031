@@ -2,7 +2,7 @@
 // PROGRAM:   Node.js (CLI)
 // CO ROBI:   Sprawdza 7 twardych niezmiennikow logicznych grafu przyczynowo-skutkowego w data.js
 // URUCHOM:   node C:\Projekty\mapa-makro-2031\03_skrypty\validate.js
-// ZALEZY:    data.js
+// ZALEZY:    data.js, en_sync.js + data_en.js (ostrzezenie o brakujacych tlumaczeniach)
 // REJESTR:   C:\Projekty\mapa-makro-2031\AGENTS.md
 
 const fs = require("fs");
@@ -255,6 +255,17 @@ for (const n of graph.nodes) {
 }
 for (const e of graph.edges) {
   if (wordCount(e.label) > 3) warnings.push(`Etykieta strzalki ${e.source} -> ${e.target}: max 3 slowa ("${e.label}").`);
+}
+
+// Translations for the "Dla AI" file (data_en.js, keyed by exact Polish text): a changed sentence loses its
+// translation and would appear as [PL] in the English pack — warn, so it gets re-translated (en_sync.js).
+const enPath = path.join(__dirname, "data_en.js");
+if (fs.existsSync(enPath)) {
+  const { status, load } = require("./en_sync.js");
+  const en = load(enPath, "MAP_DATA_EN");
+  const st = status(graph, (en && en.strings) || {});
+  const miss = Object.keys(st.missing).length;
+  if (miss) warnings.push(`Tlumaczenia EN (plik "Dla AI"): brak ${miss} tekstow — uruchom: node 03_skrypty/en_sync.js i przetlumacz brakujace.`);
 }
 
 console.log(`Walidacja data.js: ${graph.nodes.length} wezlow, ${graph.edges.length} relacji (${fbEdges.length} petli)`);

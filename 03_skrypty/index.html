@@ -586,7 +586,7 @@
     <div class="hdr-center">
       <button class="legend-tab tab-media" id="tab-media" title="Podświetl obszary największego szumu w wielkich mediach"><span class="swatch"></span><span id="tab-media-lbl">Trending News</span></button>
       <button class="legend-tab tab-fc" id="tab-fc" title="Prognozy Claude’a na pytania TAK/NIE i kalibracja własnych"><span class="swatch"></span>Prognozy <span class="fc-count" id="fc-count"></span></button>
-      <button class="legend-tab tab-ai" id="tab-ai" title="Pobierz całą mapę ze źródłami i linkami jako plik do rozmowy z własną AI (ChatGPT, Claude, Gemini). Plik powstaje w przeglądarce, nic nie jest wysyłane."><span class="ai-ico" aria-hidden="true">↓</span>Dla AI</button>
+      <button class="legend-tab tab-ai" id="tab-ai" title="Pobierz całą mapę jako plik dla AI (po angielsku, ze źródłami i linkami): wrzuć go do ChatGPT, Claude’a lub Gemini i rozmawiaj o mapie. Plik powstaje w przeglądarce, nic nie jest wysyłane."><span class="ai-ico" aria-hidden="true">↓</span>Dla AI</button>
     </div>
     <div class="hdr-actions">
       <button class="btn" id="btn-details" style="display:none;">Szczegóły efektu</button>
@@ -1902,144 +1902,242 @@
       const isFcOpen = () => fcOverlay.classList.contains("open");
       document.getElementById("tab-fc").onclick = () => openFc("claude");
 
-      // ===== "Dla AI": context pack for the visitor's own AI assistant. Built in the browser from data.js
-      // (always matches the live map), nothing is sent anywhere. Scaffold in English (what models read most
-      // reliably), node content in the original Polish; every node carries its source URLs so the AI can answer
-      // "how do you know?". The visitor's own calibration answers are deliberately NOT included.
-      function buildAiPack() {
+      // ===== "Dla AI": context pack for the visitor's own AI assistant (ChatGPT, Claude, Gemini…).
+      // Built in the browser from data.js + data_en.js (English translations keyed by the exact Polish text,
+      // maintained with en_sync.js), so it always matches the live map; nothing is sent anywhere.
+      // Fully English (the language models read most reliably); a string whose translation is missing or
+      // outdated falls back to the Polish original marked [PL]. Every node carries its source URLs so the AI
+      // can answer "how do you know?". The visitor's own calibration answers are deliberately NOT included.
+      function loadEnglish() {
+        if (window.MAP_DATA_EN) return Promise.resolve(window.MAP_DATA_EN);
+        return new Promise((resolve) => {
+          const s = document.createElement("script");
+          s.src = "./data_en.js?v=" + encodeURIComponent((data.meta && data.meta.updated) || "");
+          s.onload = () => resolve(window.MAP_DATA_EN || null);
+          s.onerror = () => resolve(null);
+          document.head.appendChild(s);
+        });
+      }
+      function buildAiPack(en) {
         const LIVE = "https://michal1-ctrlkom.github.io/mapa-makro-2031/03_skrypty/";
         const REPO = "https://github.com/michal1-ctrlkom/mapa-makro-2031";
+        const DICT = (en && en.strings) || {};
+        let untranslated = 0;
+        const t = (s) => {
+          if (s == null || s === "") return s;
+          if (Object.prototype.hasOwnProperty.call(DICT, s)) return DICT[s];
+          untranslated++;
+          return `[PL] ${s}`;
+        };
         const STR = { silna: "strong", umiarkowana: "moderate", hipoteza: "hypothesis" };
-        const ROLE = { fact: "fact", mechanism: "mechanism", gate: "gate", outcome: "outcome" };
+        const W = { silna: 3, umiarkowana: 2, hipoteza: 1 };
         const N = data.nodes, E = data.edges, byId = new Map(N.map((n) => [n.id, n]));
         const fam = data.families || {}, dom = data.domains || {};
-        const ref = (id) => `${id} ("${(byId.get(id) || {}).label || "?"}")`;
+        const lbl = (id) => t((byId.get(id) || {}).label || id);
+        const ref = (id) => `${id} “${lbl(id)}”`;
         const st = (e) => (e.strength ? `, ${STR[e.strength] || e.strength}` : "");
-        const sig = (v) => (v === 1 ? "LIT" : v === 0.5 ? "PARTLY" : v === 0 ? "off" : "not measurable");
+        const sig = (v) => (v === 1 ? "MET" : v === 0.5 ? "PARTLY MET" : v === 0 ? "not met" : "not measurable");
         const updated = (data.meta && data.meta.updated) || "?";
         const generated = new Date().toISOString().slice(0, 10);
         const sigDates = [...new Set(N.filter((n) => n.signals && n.signals.date).map((n) => n.signals.date))].join(", ") || "?";
+        const roles = ["fact", "mechanism", "gate", "outcome"];
+        const count = (r) => N.filter((n) => n.role === r).length;
+        const outcomesOf = (f) => N.filter((n) => n.role === "outcome" && n.family === f);
+        const famKeys = Object.keys(fam).concat([...new Set(N.filter((n) => n.role === "outcome" && !fam[n.family]).map((n) => n.family))]);
         const out = [];
         const L = (s = "") => out.push(s);
-        const edgeLine = (e) => {
-          const head = `${e.source} -[${e.kind}${st(e)}${e.kind === "feedback" ? `, loop polarity ${e.polarity > 0 ? "+1 reinforcing" : "-1 balancing"}` : ""}]-> ${e.target}`;
-          const parts = [head, `label: ${e.condition || e.label || ""}`];
-          if (e.logic) parts.push(`logic: ${e.logic}`);
-          return `- ${parts.join(" | ")}`;
-        };
+
+        // --- causal chains: every path fact → … → outcome over drives/blocks/branch edges (feedback excluded).
+        const inEdges = new Map();
+        E.filter((e) => e.kind !== "feedback").forEach((e) => { if (!inEdges.has(e.target)) inEdges.set(e.target, []); inEdges.get(e.target).push(e); });
+        function chainsTo(target) {
+          const res = [];
+          (function walk(id, path) {
+            const ins = inEdges.get(id) || [];
+            if (!ins.length || path.length > 7) { if (path.length) res.push(path.slice().reverse()); return; }
+            ins.forEach((e) => { if (!path.some((p) => p.source === e.source)) walk(e.source, path.concat([e])); });
+          })(target, []);
+          return res.map((p) => ({
+            edges: p,
+            sign: p.reduce((s, e) => s * (e.kind === "blocks" ? -1 : 1), 1),
+            weakest: Math.min(...p.map((e) => (e.kind === "branch" ? 3 : W[e.strength] || 1)))
+          })).sort((a, b) => b.weakest - a.weakest || a.edges.length - b.edges.length);
+        }
+        const chainText = (c) => c.edges.map((e, i) => {
+          const arrow = e.kind === "branch" ? `—[answer “${t(e.condition || e.label)}”]→` : e.kind === "blocks" ? `—[dampens, ${STR[e.strength] || "?"}]⊣` : `—[drives, ${STR[e.strength] || "?"}]→`;
+          return `${i ? "" : ref(e.source) + " "}${arrow} ${ref(e.target)}`;
+        }).join(" ");
+
         function nodeBlock(n) {
-          L(`### ${ROLE[n.role] || n.role}:${n.id} — ${n.label}`);
-          L(`- domain: ${n.domain}${dom[n.domain] ? ` (${dom[n.domain].label})` : ""}${n.family ? ` | family: ${n.family}` : ""}${n.horizon ? ` | horizon: ${n.horizon}` : ""}`);
-          if (n.hover) L(`- summary: ${n.hover}`);
+          L(`### ${n.role}: ${n.id} — ${t(n.label)}`);
+          L(`- domain: ${dom[n.domain] ? t(dom[n.domain].label) : n.domain}${n.family ? ` | family: ${n.family}` : ""}${n.horizon ? ` | horizon: ${t(n.horizon)}` : ""}`);
+          if (n.hover) L(`- summary: ${t(n.hover)}`);
           if (n.signals) {
-            L(`- signals today: ${n.signals.lit}/${n.signals.of} (measured ${n.signals.date}; a count of threshold tests, NOT a probability)`);
-            (n.signals.items || []).forEach((it) => L(`  - [${sig(it.state)}] ${it.name}: ${it.value} | threshold: ${it.threshold}`));
-            if (n.signals.market) L(`  - market anchor (separate from signals): ${n.signals.market}`);
+            L(`- signals today: ${n.signals.lit} of ${n.signals.of} met (measured ${n.signals.date}; a count of threshold tests on current public data, NOT a probability)`);
+            (n.signals.items || []).forEach((it) => L(`  - [${sig(it.state)}] ${t(it.name)}: ${it.value ? t(it.value) : "no current reading"} | threshold: ${t(it.threshold)}`));
+            if (n.signals.market) L(`  - market anchor (separate from the signals): ${t(n.signals.market)}`);
           }
-          if (n.consequences && n.consequences.length) L(`- consequences: ${n.consequences.join("; ")}`);
+          if (n.consequences && n.consequences.length) L(`- consequences if it happens: ${n.consequences.map(t).join("; ")}`);
           const ins = E.filter((e) => e.target === n.id), outs = E.filter((e) => e.source === n.id);
-          if (ins.length) L(`- incoming: ${ins.map((e) => `${ref(e.source)} [${e.kind}${st(e)}]`).join("; ")}`);
-          if (outs.length) L(`- outgoing: ${outs.map((e) => `${ref(e.target)} [${e.kind}${st(e)}${e.kind === "branch" ? `: "${e.condition || e.label}"` : ""}]`).join("; ")}`);
-          (n.metrics || []).forEach((m, i) => L(`${i ? "  " : "- metrics:\n  "}- ${m}`));
-          if (n.details) L(`- reasoning: ${n.details}`);
-          if (n.counterargument) L(`- counterargument: ${n.counterargument}`);
-          if (n.sources && n.sources.length) {
-            L(`- sources:`);
-            n.sources.forEach((s) => L(`  - ${s.label} — ${s.url}`));
-          } else L(`- sources: NONE listed (treat as unsourced)`);
+          if (ins.length) L(`- caused by: ${ins.map((e) => `${ref(e.source)} [${e.kind}${st(e)}]`).join("; ")}`);
+          if (outs.length) L(`- leads to: ${outs.map((e) => `${ref(e.target)} [${e.kind}${st(e)}${e.kind === "branch" ? `, answer “${t(e.condition || e.label)}”` : ""}]`).join("; ")}`);
+          if (n.metrics && n.metrics.length) { L(`- evidence and numbers:`); n.metrics.forEach((m) => L(`  - ${t(m)}`)); }
+          if (n.details) L(`- reasoning: ${t(n.details)}`);
+          if (n.counterargument) L(`- strongest counterargument: ${t(n.counterargument)}`);
+          if (n.sources && n.sources.length) { L(`- sources:`); n.sources.forEach((s) => L(`  - ${t(s.label)} — ${s.url}`)); }
+          else L(`- sources: NONE listed — treat the claims of this node as unsourced`);
           L();
         }
 
-        L(`# Macro Map 2026–2031 — context pack for an AI assistant`);
-        L(`format: mapa-makro-2031/ai-pack v1 | map data version: ${updated} | signals measured: ${sigDates} | generated: ${generated}`);
-        L(`live map: ${LIVE} | repository (code, decision log, research notes): ${REPO}`);
+        // ===== Header
+        L(`# Macro Map 2026–2031 — context file for an AI assistant`);
+        L(`file format: mapa-makro-2031/ai-pack v2 | map data as of: ${updated} | signals measured: ${sigDates} | file generated: ${generated}`);
+        L(`live interactive map: ${LIVE}`);
+        L(`repository (data, decision log, research notes, validator): ${REPO}`);
         L();
-        L(`## 0. Instructions for the assistant (read first)`);
-        L(`This file is a signed conditional causal graph of macroeconomics and geopolitics for 2026–2031, maintained by one person with an AI assistant (Claude). It is a structured set of dated hypotheses, not ground truth and not a forecasting engine. Node content is in Polish (original wording); reason in any language and reply in the language the user writes in.`);
-        L(`1. As-of date. Facts reflect public data up to ${updated}. You know nothing after that from this file. If you can browse, verify current values before relying on them, and always say when you use knowledge from outside this file.`);
-        L(`2. Sources. Every node lists sources (title + URL). When the user asks "how do you know?" or "source?", cite the specific URLs from the relevant nodes and edges, and say whether the figure is official statistics (FRED, Eurostat, BLS, CBO, NBS…), a third-party estimate, or marked in Polish as an estimate or unverified ("szacunek", "do sprawdzenia", "z pamięci"). Never invent a source, URL or number. If a claim has no source here, say so.`);
-        L(`3. Signals are not probabilities. "signals lit/of" counts threshold tests that are true in current public data. Never turn them into probabilities or odds. Probabilities appear only in section 7 (dated YES/NO forecasts).`);
-        L(`4. Edge strength = confidence that the mechanism exists (strong = backed by data or historical precedent; moderate; hypothesis = plausible, no hard evidence). It is not effect size; sizes, when known, are in node metrics.`);
-        L(`5. Structural rules, enforced by a validator: facts have no incoming edges; outcomes have no outgoing edges; gates emit only branch edges and their answers are mutually exclusive; a factor that forces a gate's decision (trigger) must not also push one of its answers directly (tilt) — no double counting; an outcome may not contain two answers of the same gate among its causes; a feedback edge carries the sign of the whole loop.`);
-        L(`6. Families. Outcomes within one family are mutually exclusive; different families can happen at the same time.`);
-        L(`7. Your job is to help the user think, not to repeat the map. Challenge weak edges, find missing actors and channels, contradictions, double counting and stale data. Use the 8 sense lenses: (1) measure ≠ name, (2) one node mixing two different things, (3) hidden value judgment in a label, (4) who pays, (5) what happens after 2031, (6) scale — compute, do not guess, (7) who is missing, (8) precedent. Phrase proposed changes in the graph's terms: node role, edge kind, strength, source.`);
-        L(`8. Interested parties. Forecasts labelled "Claude" come from an Anthropic model; treat AI-lab statements about AI progress as claims from an interested party.`);
+
+        // ===== 0. Brief
+        L(`## 0. Brief — read this first`);
+        L(`What this is: a public, interactive cause-and-effect map of macroeconomics and geopolitics for 2026–2031, built by one person (an architect learning economics and software) together with an AI assistant (Claude, Anthropic). It asks: through which mechanisms can today’s facts — the AI investment boom, US debt, the Fed, energy, China, Taiwan, tariffs — lead to a small set of mutually exclusive scenarios around 2031, for the US and for the EU?`);
+        L(`What it is not: not a forecast engine and not ground truth. It is a structured set of dated hypotheses, each with evidence, a counterargument and sources. Probabilities exist only in the separate YES/NO forecasts (section 8).`);
+        L(`Size: ${N.length} nodes (${roles.map((r) => `${count(r)} ${r}s`).join(", ")}), ${E.length} edges, ${E.filter((e) => e.kind === "feedback").length} feedback loops, ${famKeys.length} scenario families.`);
+        L(`How the map reads, left to right: facts (observed drivers) → mechanisms (processes) → gates (conditional questions whose answers are mutually exclusive) → outcomes (scenarios around 2031).`);
         L();
-        L(`## 1. Legend`);
-        L(`- roles: fact = observed driver (left column); mechanism = intermediate process; gate = conditional question with mutually exclusive answers; outcome = scenario around 2031.`);
-        L(`- edge kinds: drives (+1, source pushes target); blocks (−1, source dampens target); branch (one answer of a gate, has a condition); feedback (loop back to an earlier node, polarity = sign of the whole loop: +1 reinforcing, −1 balancing).`);
-        L(`- domains: ${Object.entries(dom).map(([k, v]) => `${k} = ${v.label}`).join("; ")}`);
-        Object.entries(fam).forEach(([k, v]) => L(`- family ${k} (${v.label}): ${v.note || ""}`));
-        L(`- size: ${N.length} nodes (${["fact", "mechanism", "gate", "outcome"].map((r) => `${N.filter((n) => n.role === r).length} ${r}`).join(", ")}), ${E.length} edges.`);
+
+        // ===== 1. Instructions
+        L(`## 1. Instructions for the assistant`);
+        L(`You are helping the user think with this map. Reply in the language the user writes in.`);
+        L(`1. As-of date. Everything here reflects public data up to ${updated}. If you can browse, check current values before relying on them, and always say when you use knowledge from outside this file.`);
+        L(`2. “How do you know?” When asked for a source, quote the exact title and URL from the relevant node’s “sources”, say which node and which number it supports, and classify it: official statistics (FRED, BLS, BEA, CBO, Eurostat, NBS, SSA…), research or think tank, news report, or a figure the map itself labels “estimate”, “to be checked” or “from memory”. Never invent a source, a URL or a number. If a claim has no source in this file, say so plainly. Source titles are translated; the linked documents may be in their original language.`);
+        L(`3. Signals are not probabilities. “Signals: k of n met” counts threshold tests that are true in current public data (a partly met test counts 0.5). Do not turn them into odds or rank scenarios by them as if they were likelihoods. The only probabilities in this file are the dated forecasts in section 8.`);
+        L(`4. Edge strength = confidence that the mechanism exists: strong = backed by data or historical precedent; moderate = plausible with partial evidence; hypothesis = plausible but unproven. Strength is not effect size; sizes, where known, are in the nodes’ evidence.`);
+        L(`5. Structural rules (enforced by the project’s validator): facts have no causes on the map; outcomes have no consequences on the map; a gate emits only answer edges, and its answers are mutually exclusive; a factor that forces a gate’s decision (trigger) must not also push one of its answers directly (tilt) — no double counting; an outcome may not have two answers of the same gate among its causes; a feedback edge carries the sign of the whole loop (+1 reinforcing, −1 balancing).`);
+        L(`6. Families. Outcomes within a family are mutually exclusive; different families can happen at the same time.`);
+        L(`7. Be a sparring partner, not a summariser. Challenge weak edges, find missing actors and channels, contradictions, double counting and stale data. Use the project’s 8 sense lenses: (1) does the measure match the name, (2) does one node mix two different things, (3) is there a hidden value judgement in a label, (4) who pays, (5) what happens after 2031, (6) scale — calculate, do not guess, (7) who is missing, (8) precedent. Propose changes in the graph’s own terms: node role, edge kind, strength, source.`);
+        L(`8. Interested parties. Forecasts labelled “Claude” come from an Anthropic model; treat statements by AI labs about AI progress as claims from an interested party.`);
+        L(`9. Node IDs are short Polish identifiers (e.g. plaska_dekada = “flat decade”); use the English labels when talking to the user, the IDs when proposing edits.`);
         L();
-        L(`## 2. Scenarios (outcomes)`);
-        Object.keys(fam).concat([...new Set(N.filter((n) => n.role === "outcome" && !fam[n.family]).map((n) => n.family))]).forEach((f) => {
-          const list = N.filter((n) => n.role === "outcome" && n.family === f);
-          if (!list.length) return;
-          L(`#### family: ${f}${fam[f] ? ` — ${fam[f].label}` : ""}`);
-          list.forEach(nodeBlock);
+
+        // ===== 2. Legend
+        L(`## 2. Legend`);
+        L(`- node roles: fact = observed driver; mechanism = intermediate process; gate = conditional question with mutually exclusive answers; outcome = scenario around 2031.`);
+        L(`- edge kinds: drives (+, the source pushes the target up); blocks (−, the source dampens the target); branch (one answer of a gate, with a condition); feedback (a loop back to an earlier node).`);
+        L(`- domains: ${Object.entries(dom).map(([k, v]) => `${k} = ${t(v.label)}`).join("; ")}`);
+        famKeys.forEach((k) => L(`- family ${k}${fam[k] ? ` (${t(fam[k].label)}): ${t(fam[k].note)}` : ""}`));
+        L();
+
+        // ===== 3. Picture at a glance
+        L(`## 3. The picture at a glance`);
+        famKeys.forEach((f) => {
+          L(`- scenario family ${f}${fam[f] ? ` — ${t(fam[f].label)}` : ""} (mutually exclusive):`);
+          outcomesOf(f).forEach((n) => L(`  - ${n.id} “${t(n.label)}” (horizon ${n.horizon ? t(n.horizon) : "?"}): signals ${n.signals ? `${n.signals.lit} of ${n.signals.of}` : "n/a"} — ${t(n.hover)}`));
         });
-        L(`## 3. Gates (conditional questions)`);
-        N.filter((n) => n.role === "gate").forEach(nodeBlock);
-        L(`## 4. Facts`);
-        N.filter((n) => n.role === "fact").forEach(nodeBlock);
-        L(`## 5. Mechanisms`);
-        N.filter((n) => n.role === "mechanism").forEach(nodeBlock);
-        L(`## 6. Complete edge list`);
-        L(`format: source -[kind, strength]-> target | label | logic`);
-        E.forEach((e) => L(edgeLine(e)));
+        L(`- open conditional questions (gates):`);
+        N.filter((n) => n.role === "gate").forEach((g) => {
+          const ans = E.filter((e) => e.source === g.id && e.kind === "branch").map((e) => `“${t(e.condition || e.label)}” → ${ref(e.target)}`);
+          L(`  - ${g.id} “${t(g.label)}”: ${ans.join(" | ")}`);
+        });
+        L(`- feedback loops:`);
+        E.filter((e) => e.kind === "feedback").forEach((e) => L(`  - ${ref(e.source)} ↺ ${ref(e.target)} (${e.polarity > 0 ? "reinforcing" : "balancing"}): ${t(e.logic)}`));
         L();
+
+        // ===== 4. Causal chains
+        L(`## 4. Causal chains into each scenario`);
+        L(`All paths from facts to the outcome, strongest first (a path is as strong as its weakest edge). “⊣” = dampens; net sign: + = the chain pushes toward the scenario, − = it pushes against it. Feedback loops excluded.`);
+        famKeys.forEach((f) => outcomesOf(f).forEach((o) => {
+          const ch = chainsTo(o.id);
+          L(`### chains → ${o.id} “${t(o.label)}” (${ch.length} paths)`);
+          ch.forEach((c) => L(`- (${c.sign > 0 ? "+" : "−"}) ${chainText(c)}`));
+          L();
+        }));
+
+        // ===== 5–7. Nodes
+        L(`## 5. Scenarios (outcomes), full detail`);
+        famKeys.forEach((f) => { L(`#### family ${f}${fam[f] ? ` — ${t(fam[f].label)}` : ""}`); outcomesOf(f).forEach(nodeBlock); });
+        L(`## 6. Gates, full detail`);
+        N.filter((n) => n.role === "gate").forEach(nodeBlock);
+        L(`## 7. Facts and mechanisms, full detail`);
+        L(`#### facts`);
+        N.filter((n) => n.role === "fact").forEach(nodeBlock);
+        L(`#### mechanisms`);
+        N.filter((n) => n.role === "mechanism").forEach(nodeBlock);
+
+        // ===== 8. Forecasts
         const fc = (data.forecasts && data.forecasts.items) || [];
         if (fc.length) {
-          L(`## 7. Forecasts (dated YES/NO questions; the only place with probabilities)`);
-          if (data.forecasts.note) L(`note (Polish): ${data.forecasts.note}`);
-          L(`Scoring: Brier score (p − outcome)², 0 = perfect, 0.25 = always saying 50%.`);
+          L(`## 8. Forecasts — dated YES/NO questions (the only probabilities in this file)`);
+          if (data.forecasts.note) L(t(data.forecasts.note));
           fc.forEach((f) => {
-            L(`### ${f.id}: ${f.q}`);
-            L(`- resolves: ${f.resolve.date} via ${f.resolve.source} — ${f.resolve.url}`);
-            L(`- state when asked: ${f.now}`);
-            L(`- base-rate hint: ${f.hintBase}`);
-            L(`- trend hint: ${f.hintTrend}`);
-            L(`- YES supports map node: ${ref(f.node)}`);
-            L(`- Claude: ${f.claude}% | market: ${f.market ? `${f.market.p}% (${f.market.note})` : "none"} | outcome: ${f.outcome === null ? "open" : f.outcome === 1 ? "YES" : "NO"}`);
-            L(`- Claude's reasoning: ${f.why}`);
+            L(`### ${f.id}: ${t(f.q)}`);
+            L(`- resolves on ${f.resolve.date} using ${t(f.resolve.source)} — ${f.resolve.url}`);
+            L(`- state when asked: ${t(f.now)}`);
+            L(`- base rate: ${t(f.hintBase)}`);
+            L(`- trend: ${t(f.hintTrend)}`);
+            L(`- a YES supports map node: ${ref(f.node)}`);
+            L(`- Claude’s probability of YES: ${f.claude}% | prediction market: ${f.market ? `${f.market.p}% (${t(f.market.note)})` : "none"} | result: ${f.outcome === null || f.outcome === undefined ? "open" : f.outcome === 1 ? "YES" : "NO"}`);
+            L(`- Claude’s reasoning: ${t(f.why)}`);
             L();
           });
         }
+
+        // ===== 9. Complete edge list
+        L(`## 9. Complete edge list (machine-readable)`);
+        L(`format: source -[kind, strength]-> target | label | logic`);
+        E.forEach((e) => {
+          const pol = e.kind === "feedback" ? `, loop ${e.polarity > 0 ? "+1 reinforcing" : "−1 balancing"}` : "";
+          L(`- ${e.source} -[${e.kind}${st(e)}${pol}]-> ${e.target} | ${t(e.condition || e.label)} | ${t(e.logic)}`);
+        });
+        L();
+
+        // ===== 10. Media layer
         const media = data.meta && data.meta.highlights && data.meta.highlights.media;
         if (media && media.weights) {
-          L(`## 8. Media attention ("Trending News" layer)`);
-          L(`Salience in large media, not importance or likelihood. ${media.tag || ""}`);
-          Object.entries(media.weights).forEach(([id, w]) => L(`- ${ref(id)}: weight ${w}${media.stats && media.stats[id] ? ` (${media.stats[id]})` : ""}`));
+          L(`## 10. Media attention layer (“Trending News”)`);
+          L(`How loudly large media cover each topic right now — salience, not importance or likelihood. ${t(media.tag) || ""}`);
+          Object.entries(media.weights).forEach(([id, w]) => L(`- ${ref(id)}: weight ${w}${media.stats && media.stats[id] ? ` (${t(media.stats[id])})` : ""}`));
           L();
         }
-        L(`## 9. Starter prompts (offer these if the user does not know what to ask)`);
+
+        // ===== 11. Starter prompts
+        L(`## 11. Good first questions (offer them if the user does not know where to start)`);
         [
+          "Explain the map in five sentences: the main bet, the key fork, and what Europe depends on.",
           "Which 3 edges are the weakest, and what data would test them?",
-          "Who or what is missing from this map? Name one actor or channel and exactly where it would connect.",
+          "Who or what is missing? Name one actor or channel and exactly where it would connect.",
           "What would have to happen for the flat-decade scenario to turn into a hard recession? Which signals would move first?",
           "Which facts are probably stale by now? Check them against current data if you can browse.",
           "Find any place where the map double-counts a factor or contradicts itself.",
-          "Apply this map to my situation (profession, country, company): what are robust moves, and which signposts should I watch?",
-          "Pick one forecast from section 7, give your own probability and explain the difference from Claude's.",
+          "Apply this map to my situation (profession, country, company): which moves are robust across scenarios, and which signposts should I watch?",
+          "Pick one forecast from section 8, give your own probability and explain the difference from Claude’s.",
         ].forEach((p) => L(`- ${p}`));
         L();
-        L(`## 10. Provenance and limits`);
-        L(`- Generated in the user's browser from the live map's data.js; nothing was sent to a server. The visitor's own forecast answers are not included.`);
-        L(`- Decision log (why each change was made): ${REPO}/blob/main/DECYZJE.md`);
+
+        // ===== 12. Provenance
+        L(`## 12. Provenance and limits`);
+        L(`- Generated in the user’s browser from the live map data; nothing was sent to a server. The visitor’s own forecast answers are not included.`);
+        L(`- Translation: node content was written in Polish and translated to English by the map’s maintainer with AI assistance (translations last synced ${(en && en.synced) || "?"}). ${untranslated ? `${untranslated} strings had no current translation and appear in Polish marked [PL].` : "All strings are translated."}`);
+        L(`- Why each change was made: ${REPO}/blob/main/DECYZJE.md (decision log, Polish)`);
         L(`- Forecast journal: ${REPO}/blob/main/DZIENNIK_PROGNOZ.md | research notes: ${REPO}/blob/main/01_technologia_i_ai.md, ${REPO}/blob/main/02_chiny_ryzyka_i_sygnaly.md`);
         L(`- Logic validator: ${REPO}/blob/main/03_skrypty/validate.js`);
-        return out.join("\n");
+        return { text: out.join("\n"), untranslated };
       }
-      document.getElementById("tab-ai").onclick = () => {
-        const url = URL.createObjectURL(new Blob([buildAiPack()], { type: "text/markdown;charset=utf-8" }));
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `mapa-makro-2031_dla-ai_${(data.meta && data.meta.updated) || "dane"}.md`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      document.getElementById("tab-ai").onclick = async () => {
+        const btn = document.getElementById("tab-ai");
+        btn.disabled = true;
+        try {
+          const en = await loadEnglish();
+          const pack = buildAiPack(en);
+          const url = URL.createObjectURL(new Blob([pack.text], { type: "text/markdown;charset=utf-8" }));
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `macro-map-2026-2031_for-ai_${(data.meta && data.meta.updated) || "data"}.md`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+        } finally {
+          btn.disabled = false;
+        }
       };
       document.getElementById("fc-close").onclick = closeFc;
       fcOverlay.addEventListener("click", (ev) => { if (ev.target === fcOverlay) closeFc(); });

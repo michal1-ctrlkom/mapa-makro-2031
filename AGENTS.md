@@ -14,13 +14,14 @@ Interaktywna, publikowalna mapa przyczynowo-skutkowa makroekonomii i geopolityki
 - **Znak pętli (`polarity` przy `kind: "feedback"`)** to znak **całej pętli**, nie pojedynczej krawędzi: `+1` = pętla wzmacniająca (efekt nakręca sam siebie), `-1` = pętla równoważąca (efekt sam się hamuje). Policz go jako iloczyn znaków wszystkich krawędzi w cyklu (`drives`/`branch` = +, `blocks` = −, plus kierunek wpływu samej krawędzi zwrotnej).
 - **Siła strzałki (`strength`, audyt B6):** każda krawędź `drives`, `blocks` i `feedback` ma `strength: silna | umiarkowana | hipoteza` (gałęzie bramek `branch` nie mają — to odpowiedź, nie siła). W widoku: hipoteza = linia włoskowata, silna = tylko trochę grubsza od zwykłej. `silna` = mechanizm potwierdzony danymi lub historią; `hipoteza` = wiarygodny, ale bez twardego dowodu.
 - **Bramki: wyzwalacz albo przechył, nigdy oba (audyt 2026-12-14):** do bramki (`→ gate_*`) wchodzi tylko to, co *wymusza decyzję* i nie przesądza kierunku (np. krach CapEx, szok podażowy) — w widoku wspiera wszystkie odpowiedzi bramki. Presja *kierunkowa* (przechyla decyzję w jedną stronę, np. koszt długu → dodruk, lepka inflacja → recesja) idzie prosto do wyniku, który wspiera (`drives`), albo hamuje przeciwny (`blocks`). Ten sam czynnik nie może jednocześnie wchodzić do bramki i napędzać jej wyniku — walidator ostrzega „Podwójne liczenie”.
+- **Plik „Dla AI” (`data_en.js` + `en_sync.js`):** przycisk „Dla AI” składa w przeglądarce plik `.md` w całości po angielsku. Tłumaczenia są w `03_skrypty/data_en.js` (słownik: pełny tekst PL → EN, generowany przez `en_sync.js`, nie edytować ręcznie). Zmiana zdania w `data.js` unieważnia jego tłumaczenie — walidator ostrzega, a w pliku pojawi się `[PL]`. Po edycji `data.js`: `node 03_skrypty/en_sync.js` pokazuje brakujące teksty jako JSON `{klucz: tekst PL}`; przetłumacz je do pliku `{klucz: tekst EN}` i uruchom `node 03_skrypty/en_sync.js merge plik.json`. Liczby w notacji angielskiej (`bln` = tn, `mld` = bn).
 - `03_skrypty/validate.js` — automatyczny walidator 7 niezmienników logicznych oraz kontraktów wyników i prognoz (obowiązkowy po każdej zmianie `data.js`; opcjonalnie `node validate.js <kopia_data.js>` do testu zmodyfikowanej kopii).
 - `MAPA.md` — krótka kolejka tematów do omówienia i bieżący status (bez dublowania grafu).
 - Opcjonalne notatki `.md` (np. `01_technologia_i_ai.md`) — wyłącznie głębokie zaplecze badawcze, niewidoczne dla odbiorcy końcowego mapy.
 
 ## Run and test
 - Run: Otwórz dwuklikiem `C:\Projekty\mapa-makro-2031\03_skrypty\index.html` w przeglądarce.
-- Test: `node C:\Projekty\mapa-makro-2031\03_skrypty\validate.js` (obowiązkowe po każdej edycji `data.js`) + `audyt` + wizualne sprawdzenie w przeglądarce.
+- Test: `node C:\Projekty\mapa-makro-2031\03_skrypty\validate.js` (obowiązkowe po każdej edycji `data.js`; ostrzeżenie o tłumaczeniach EN → `en_sync.js`) + `audyt` + wizualne sprawdzenie w przeglądarce.
 
 ## Do not touch
 - `00_wejscie` — oryginalne raporty i źródła (nie edytować).
