@@ -2,7 +2,7 @@
 
 14 XII 2026 · zewnętrzna analiza błędów (Claude), źródło: plik „Dla AI” z 2026-12-14
 
-> **Status wdrożenia (2026-12-14):** priorytety 1, 2 (przez zmianę roli na mechanizm, bez strzałek fakt → fakt), 3, 5, 6 i teksty do 7 i 9 wprowadzone; reszta czeka na wspólną decyzję — szczegóły w `DECYZJE.md`.
+> **Status wdrożenia (2026-12-14):** priorytety 1, 2 (przez zmianę roli na mechanizm, bez strzałek fakt → fakt), 3, 4 (szara strefa → płaska dekada), 5, 6, 10 i teksty do 7 i 9 wprowadzone; EBC (8) i przeliczenie sygnałów UE (7) odłożone, brakujące tematy w kolejce `MAPA.md` — szczegóły w `DECYZJE.md`.
 
 ## Wnioski w skrócie
 

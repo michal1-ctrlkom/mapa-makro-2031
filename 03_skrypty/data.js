@@ -583,17 +583,39 @@ window.MAP_DATA = {
       label: "Dźwignia private credit i SPV",
       domain: "dlug",
       role: "mechanism",
-      hover: "Ponad 120 mld USD hal AI sfinansowano przez pozabilansowe SPV i fundusze private credit, zamieniając korektę akcji w ryzyko kredytowe.",
+      hover: "Ponad 120 mld USD hal AI sfinansowano przez pozabilansowe SPV i fundusze private credit — to skala długu, która rośnie w hossie i dopiero w stresie zamienia korektę akcji w ryzyko kredytowe.",
       metrics: [
         "BIS (III 2026) / Bloomberg: Meta, Oracle, xAI i CoreWeave przeniosły >120 mld USD finansowania centrów danych do pozabilansowych SPV; UBS: ~125 mld USD umów finansowania centrów danych w 2025 (rok wcześniej ~15 mld)",
-        "Wzorzec: Meta–Blue Owl Hyperion (27–30 mld USD, X 2025), pakiety Oracle i CoreWeave finansowane przez PIMCO, BlackRock, Apollo"
+        "Wzorzec: Meta–Blue Owl Hyperion (27–30 mld USD, X 2025), pakiety Oracle i CoreWeave finansowane przez PIMCO, BlackRock, Apollo",
+        "Bank Anglii (przez DealStreetAsia, 2026): ok. 700 mld USD wydatków na centra danych w latach 2026–28 może zostać sfinansowane przez private credit"
       ],
-      details: "Przerzucenie CapEx z gotówki Big Tech do lewarowanych SPV i niepłynnych funduszy niebankowych (NBFI) sprawiło, że infrastruktura AI stała się silnie wrażliwa na stopy procentowe i margin calle — dokładnie jak ostrzegają IMF GFSR i BIS.",
+      details: "Przerzucenie CapEx z gotówki Big Tech do lewarowanych SPV i niepłynnych funduszy niebankowych (NBFI) sprawiło, że infrastruktura AI stała się silnie wrażliwa na stopy procentowe i margin calle — dokładnie jak ostrzegają IMF GFSR i BIS. Ten węzeł opisuje skalę dźwigni (stan hossy); sam stres — niewypłacalności i zamrożenie finansowania — to osobny węzeł „Stres w kredycie prywatnym”.",
       counterargument: "Główni najemcy (Meta, Microsoft, Oracle) wciąż mają silne bilanse i długoterminowe umowy najmu, co ogranicza natychmiastowe bankructwa SPV.",
       sources: [
         { label: "BIS Quarterly Review (III 2026) – finansowanie boomu AI w bilansie i poza nim", url: "https://www.bis.org/publ/qtrpdf/r_qt2603u.htm" },
         { label: "Bloomberg (III 2026) – ukryte zadłużenie hyperscalerów", url: "https://www.bloomberg.com/news/articles/2026-03-16/ai-hyperscalers-shadow-borrowing-bolsters-private-credit-risks" },
-        { label: "IMF – Global Financial Stability Report", url: "https://www.imf.org/en/Publications/GFSR" }
+        { label: "IMF – Global Financial Stability Report", url: "https://www.imf.org/en/Publications/GFSR" },
+        { label: "DealStreetAsia – private credit a centra danych (szacunek Banku Anglii)", url: "https://www.dealstreetasia.com/stories/private-credits-huge-ai-footprint-obscures-growing-risks-499626/" }
+      ]
+    },
+    {
+      id: "stres_kredytowy",
+      label: "Stres w kredycie prywatnym",
+      domain: "dlug",
+      role: "mechanism",
+      hover: "Gdy przychody z hal AI się spóźniają, a stopy są wysokie, rosną niewypłacalności w private credit, fundusze zamrażają finansowanie, a korekta akcji zamienia się w kryzys kredytowy.",
+      metrics: [
+        "Fitch: niewypłacalności w amerykańskim private credit 6,3% w 12 mies. do VIII 2026 (rekord tej serii); 47% zdarzeń to odroczenia i spłaty odsetek nowym długiem (PIK), które Fitch liczy jako niewypłacalność",
+        "Moody’s: 4,0% niewypłacalności w 12 mies. do VI 2026, a 5,8% po doliczeniu wymian długu w trudnej sytuacji, PIK i wydłużeń terminów",
+        "Spread obligacji śmieciowych USA 3,76%, +1,06 pkt w 3 mies. (FRED BAMLH0A0HYM2, pomiar 2026-12-13) — poziom niski, kierunek ostrzegawczy (prognoza P2)"
+      ],
+      details: "Drugi stan tego samego rynku: dźwignia rośnie w hossie, stres pojawia się, gdy przychody nie nadążają za długiem albo kapitał drożeje. W grafie to kanał, przez który luka ROI i drogi kapitał (pułapka odsetek) przechodzą w krach CapEx — a im większa dźwignia, tym szybciej.",
+      counterargument: "Dzisiejsze niewypłacalności dotyczą głównie średnich firm (m.in. oprogramowania), nie hal AI. Dług centrów danych w dużej części stoi za najemcami o silnych bilansach — S&P traktuje obligacje kampusu Hyperion jako zobowiązanie Meta. Serie Fitch i Moody’s są młode i liczone różnymi metodami, więc nie porównuj ich wprost.",
+      sources: [
+        { label: "Benzinga (przez Webull) – Fitch: niewypłacalności private credit 6,3% w VIII 2026", url: "https://www.webull.com/news/15578827387765760" },
+        { label: "Moody’s – ocena ryzyka w private credit (2026)", url: "https://www.moodys.com/web/en/us/site-assets/risk-assessments-within-private-credit.pdf" },
+        { label: "Global Finance – obawy o krach private credit są przesadzone (Hyperion i Meta)", url: "https://gfmag.com/private-credit/private-credit-crash-fears-overstated/" },
+        { label: "FRED – spread obligacji śmieciowych USA (BAMLH0A0HYM2)", url: "https://fred.stlouisfed.org/series/BAMLH0A0HYM2" }
       ]
     },
     {
@@ -712,6 +734,24 @@ window.MAP_DATA = {
       ]
     },
     {
+      id: "szara_strefa_tajwan",
+      label: "Przewlekła szara strefa wokół Tajwanu",
+      domain: "geopolityka",
+      role: "mechanism",
+      hover: "Pekin zwiększa presję bez blokady — ćwiczenia, okręty straży przybrzeżnej, inspekcje — więc chipy płyną dalej, ale drożej i z rosnącym ryzykiem.",
+      metrics: [
+        "Straż przybrzeżna Chin: 66 wtargnięć na wody Tajwanu w I–X 2026 (dane tajwańskiej straży przybrzeżnej przez Taiwan Security Monitor); w X 12 — najwięcej w roku obok VI, także na wschód od głównej wyspy",
+        "Lotnictwo ChAL-W: 232 loty wykryte wokół Tajwanu w X 2026, szczyt 274 w V (ministerstwo obrony Tajwanu przez Taiwan Security Monitor); Asia Society: w 2026 r. ok. połowa tempa lotów z 2025 r., aktywność morska podobna (dane do 19 VIII)",
+        "Koszt dla gospodarki (hipoteza, niezmierzone): wyższe ubezpieczenia żeglugi, zapasy buforowe chipów, przenoszenie części produkcji do Arizony i Japonii, premia za ryzyko w wycenach"
+      ],
+      details: "Odpowiedź pośrednia, którą analitycy uważają za najbardziej prawdopodobną: brak blokady, ale stała presja, coraz częściej na morzu niż w powietrzu. Dla gospodarki to koszt, a nie odcięcie: chipy drożeją, firmy trzymają większe zapasy i dzielą produkcję między kraje. Dlatego ta odpowiedź przechyla ku płaskiej dekadzie (wolniejsze i droższe wdrożenia AI), a nie ku krachowi.",
+      counterargument: "Szara strefa może być rozbiegiem do blokady — „kwarantanna” straży przybrzeżnej to krok od odcięcia dostaw — albo trwać latami bez widocznych kosztów. Skala wpływu na ceny chipów nie jest zmierzona, stąd strzałka o sile hipotezy.",
+      sources: [
+        { label: "Taiwan Security Monitor (George Mason Univ.) – miesięczne zestawienia aktywności w cieśninie", url: "https://tsm.schar.gmu.edu/category/strait-snapshot/" },
+        { label: "Asia Society, Center for China Analysis – PLA Watch: aktywność wokół Tajwanu w 2026 r.", url: "https://centerforchinaanalysis.asiasociety.org/p/pla-watch-special-issue" }
+      ]
+    },
+    {
       id: "szok_chipow",
       label: "Szok podażowy chipów i inflacja",
       domain: "geopolityka",
@@ -765,12 +805,12 @@ window.MAP_DATA = {
       label: "Czy dojdzie do blokady Tajwanu?",
       domain: "geopolityka",
       role: "gate",
-      hover: "Czy cieśnina tajwańska utrzyma ciągłość dostaw (nawet przy szarej strefie), czy dojdzie do blokady odcinającej 90% chipów?",
+      hover: "Czy cieśnina tajwańska utrzyma pełną ciągłość dostaw, czy zostanie w przewlekłej szarej strefie (presja bez blokady), czy dojdzie do blokady odcinającej 90% chipów?",
       metrics: [
         "Horyzont największego napięcia (analizy obronne USA): 2027–2030"
       ],
-      details: "Ciągłość dostaw z TSMC jest warunkiem koniecznym skalowania AI. Blokada lub ostra kwarantanna natychmiast uruchamia globalny szok podażowy i inflacyjny. O stawce decyduje monopol TSMC, ale o motywacji — kondycja Pekinu (strzałka od kryzysu w Chinach, hipoteza).",
-      counterargument: "Najbardziej prawdopodobny wariant pośredni to przewlekła szara strefa (cła, wyższe ubezpieczenia morskie, incydenty bez pełnej blokady).",
+      details: "Trzy odpowiedzi: pełna ciągłość dostaw (warunek konieczny skalowania AI), przewlekła szara strefa (dostawy płyną, ale drożej — najbardziej prawdopodobna wg analityków) albo blokada. Blokada lub ostra kwarantanna natychmiast uruchamia globalny szok podażowy i inflacyjny. O stawce decyduje monopol TSMC, ale o motywacji — kondycja Pekinu (strzałka od kryzysu w Chinach, hipoteza).",
+      counterargument: "Granica między szarą strefą a blokadą jest płynna: „kwarantanna” straży przybrzeżnej może zacząć się jako kontrola statków, a skończyć jako odcięcie dostaw.",
       sources: [
         { label: "CSIS – The First Battle of the Next War: symulacja inwazji na Tajwan (2023)", url: "https://www.csis.org/analysis/first-battle-next-war-wargaming-chinese-invasion-taiwan" }
       ]
@@ -1191,7 +1231,7 @@ window.MAP_DATA = {
     },
     {
       source: "luka_roi",
-      target: "kredyt_prywatny",
+      target: "stres_kredytowy",
       kind: "drives",
       strength: "umiarkowana",
       label: "stres w SPV",
@@ -1199,14 +1239,14 @@ window.MAP_DATA = {
     },
     {
       source: "pulapka_dlugu",
-      target: "kredyt_prywatny",
+      target: "stres_kredytowy",
       kind: "drives",
       strength: "umiarkowana",
       label: "drogi kapitał",
       logic: "Wysokie rentowności obligacji USA i zwijanie carry trade podnoszą koszt finansowania w niepłynnych NBFI."
     },
     {
-      source: "kredyt_prywatny",
+      source: "stres_kredytowy",
       target: "krach_capex",
       kind: "drives",
       strength: "umiarkowana",
@@ -1438,6 +1478,22 @@ window.MAP_DATA = {
       label: "droższa miedź",
       logic: "Przyjmując, że podaż miedzi nie nadąża (nowa kopalnia to 15–18 lat) → hale AI i przyłącza drożeją, co powiększa lukę między CapEx a przychodami."
     },
+    {
+      source: "szara_strefa_tajwan",
+      target: "plaska_dekada",
+      kind: "drives",
+      strength: "hipoteza",
+      label: "droższe chipy",
+      logic: "Przyjmując, że napięcie trwa bez blokady → ubezpieczenia, zapasy buforowe i przenoszenie produkcji podnoszą koszt chipów, co spowalnia wdrożenia AI — w stronę płaskiej dekady, nie krachu."
+    },
+    {
+      source: "kredyt_prywatny",
+      target: "stres_kredytowy",
+      kind: "drives",
+      strength: "umiarkowana",
+      label: "lewar wzmacnia",
+      logic: "Przyjmując, że coraz więcej hal stoi na długu w SPV → każdy spadek przychodów albo wzrost stóp szybciej zamienia się w niewypłacalności i zamrożenie finansowania."
+    },
     /* ================= BRANCH (z 4 bramek warunkowych) ================= */
     {
       source: "gate_roi",
@@ -1519,6 +1575,14 @@ window.MAP_DATA = {
       condition: "KONSUMPCJA: reformy popytu",
       label: "KONSUMPCJA: reforma popytu",
       logic: "JEŚLI Pekin przeprowadzi reformy socjalne → popyt w kraju wchłania nadmiar produkcji."
+    },
+    {
+      source: "gate_tajwan",
+      target: "szara_strefa_tajwan",
+      kind: "branch",
+      condition: "SZARA STREFA: presja bez blokady",
+      label: "SZARA STREFA: incydenty",
+      logic: "JEŚLI Pekin zostanie przy presji bez blokady (ćwiczenia, straż przybrzeżna, inspekcje) → dostawy płyną, ale drożej i z rosnącym ryzykiem."
     },
     /* ================= BLOCKS (-1, hamulce T-bar ┤) ================= */
     {

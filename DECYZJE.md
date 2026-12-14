@@ -2,6 +2,12 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Audyt błędów, część 2: szara strefa Tajwanu i podział kredytu prywatnego
+- **Decyzja użytkownika (pytania do klikania):** robimy teraz „szarą strefę” i podział kredytu prywatnego; EBC i przeliczenie sygnałów UE na razie nie. Do kolejki researchu: Polska i fundusze UE, ETS2, Rosja i Ukraina, wybory w USA 2028.
+- **Tajwan:** nowa odpowiedź bramki „SZARA STREFA” → mechanizm `szara_strefa_tajwan` „Przewlekła szara strefa wokół Tajwanu” → płaska dekada (hipoteza, „droższe chipy”). Dane: Taiwan Security Monitor (66 wtargnięć straży przybrzeżnej Chin w I–X 2026, 232 loty w X, szczyt 274 w V), Asia Society (loty o połowę rzadziej niż w 2025, aktywność morska podobna). Bez strzałki do inflacji ani luki ROI: obie prowadzą (przez bramkę Fed) do wyników, które już zawierają odpowiedź „blokada” — walidator zgłosiłby sprzeczność (niezmiennik 6).
+- **Kredyt prywatny:** `kredyt_prywatny` = skala dźwigni (wejście: boom GPU; nowa liczba: Bank Anglii ok. 700 mld USD centrów danych z private credit w 2026–28). Nowy `stres_kredytowy` „Stres w kredycie prywatnym” (wejścia: luka ROI, pułapka odsetek, dźwignia; wyjście: krach CapEx). Dane: Fitch 6,3% niewypłacalności w 12 mies. do VIII 2026 (47% to PIK i odroczenia), Moody’s 4,0% / 5,8%, spread HY 3,76%. Pętla luka ROI ↺ krach dalej wzmacniająca.
+- **Stan:** 38 węzłów, 63 relacje; 7/7; tłumaczenia EN 677/677.
+
 ## 2026-12-14 — Wdrożenie audytu błędów (część 1: logika, precedens, Chiny)
 - **Źródło:** [`audyt_bledow_2026-12-14.md`](audyt_bledow_2026-12-14.md) (zewnętrzna analiza na podstawie pliku „Dla AI”). Fakty z audytu sprawdzone: FRED DFEDTAR — w 2001 r. 11 obniżek z 6,5% do 1,75%; eksport Chin do USA +40,2% w XI 2026 (Investment Executive/AP), ale rok wcześniej −29% (NBC), więc częściowo niska baza; Brent spot 95–102 USD w 1–8 XII (FRED), kontrakty niżej.
 - **Lustrzane strzałki (priorytet 1):** usunięte 5 par „pcha A + hamuje B” przy wykluczających się wynikach: drogi prąd, eksport Chin, eksport UE do USA ┤ adaptacja; zbrojenia ┤ deindustrializacja (zostaje zbrojenia → adaptacja, podniesione z hipotezy do umiarkowanej — tej samej oceny, którą miała strzałka hamująca); lepka inflacja ┤ dodruk. Nowe ostrzeżenie walidatora „Lustrzane strzałki”.
