@@ -2,7 +2,7 @@
 
 > **Kto:** niezależny recenzent — Gemini 4 Neon (XHigh) przez Antigravity CLI, tryb tylko do odczytu, bez znajomości wcześniejszych rozmów i raportu spójności. Dostał `data.js`, `AGENTS.md` i wynik `validate.js`.
 > **Weryfikacja:** Claude sprawdził kluczowe tezy w `data.js` i surowych danych pomiaru. Werdykty poniżej. Pełny tekst recenzji — w drugiej części pliku.
-> **Status (2026-12-14):** A1–A6 wdrożone i opublikowane na `main`. B1–B6 zdecydowane i wdrożone (gałąź `naprawy/audyt-b`).
+> **Status (2026-12-14):** A1–A6 wdrożone i opublikowane na `main`. B1–B6 zdecydowane, wdrożone i opublikowane na `main`.
 >
 > **Jak wdrożono B:** B1 — oś Tempo usunięta razem z `spowolnienie`, `lobbing_agi` i `gate_chiny`; `wojna_open_weight` zasila teraz bezpośrednio `blokada_asml` („asymetryczna odpowiedź”, zgodnie z opisem węzła). B2 — nowy scenariusz `adaptacja_ue` (zbrojenia i tanie AI napędzają; drogi prąd i chiński dumping hamują), bez bramki; `ucieczka_kapitalu_ue` usunięta (drogi prąd → deindustrializacja bezpośrednio); `bariera_energii → ucieczka` usunięta (wątek LNG zostaje w opisie). B3 — usunięte `protesty_nimby` (opis w `bariera_energii`) i `surowce → luka_roi`. B4 — pętla `dodruk → luka_roi` usunięta. B5 — `gate_roi` pyta „Czy firmy zarobią na AI?”, gałęzie: szeroka adopcja / wolna adopcja / opóźniony zwrot. B6 — pełna skala 3 poziomów (`silna | umiarkowana | hipoteza`) na każdej krawędzi poza gałęziami.
 >
