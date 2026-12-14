@@ -2,6 +2,16 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Wdrożenie audytu błędów (część 1: logika, precedens, Chiny)
+- **Źródło:** [`audyt_bledow_2026-12-14.md`](audyt_bledow_2026-12-14.md) (zewnętrzna analiza na podstawie pliku „Dla AI”). Fakty z audytu sprawdzone: FRED DFEDTAR — w 2001 r. 11 obniżek z 6,5% do 1,75%; eksport Chin do USA +40,2% w XI 2026 (Investment Executive/AP), ale rok wcześniej −29% (NBC), więc częściowo niska baza; Brent spot 95–102 USD w 1–8 XII (FRED), kontrakty niżej.
+- **Lustrzane strzałki (priorytet 1):** usunięte 5 par „pcha A + hamuje B” przy wykluczających się wynikach: drogi prąd, eksport Chin, eksport UE do USA ┤ adaptacja; zbrojenia ┤ deindustrializacja (zostaje zbrojenia → adaptacja, podniesione z hipotezy do umiarkowanej — tej samej oceny, którą miała strzałka hamująca); lepka inflacja ┤ dodruk. Nowe ostrzeżenie walidatora „Lustrzane strzałki”.
+- **Ukryte przyczyny (priorytet 2), bez zmiany reguły „fakty bez wejść”:** zamiast strzałek fakt → fakt zmiana roli na mechanizm. `pulapka_dlugu → presja_na_fed` zastępuje równoległe `pulapka_dlugu → dodruk_usd`. `lepka_inflacja` = inflacja bazowa (bez energii); energię niesie szok naftowy jako wyzwalacz bramki Fed, więc nie dodajemy ropa → lepka inflacja (to byłoby to samo liczone dwa razy).
+- **Precedens (priorytet 3):** „Fed w 2000 r. pozwolił na oczyszczenie” było błędne → Volcker 1980–82; rok 2001 opisany jako przykład ratunku.
+- **Chiny (priorytety 5–6):** `slabosc_chin → gate_tajwan` (wyzwalacz, hipoteza: słabość zmienia motywację Pekinu w obie strony), `nadwyzka_chin ┤ lepka_inflacja` (tani import do USA, hipoteza), `surowce_krytyczne → luka_roi` (miedź, hipoteza).
+- **Teksty:** rodzina USA wyklucza się dla stanu ok. 2031 r. i nie jest wyczerpująca; skok produktywności = warunek I dwóch bramek; zastrzeżenia do sygnałów UE (jeden pomiar czytany dwa razy, koniunktura, tylko strefa euro); różnica 97,4% vs 100,6% długu/PKB; „deflacja Chin” usunięta z tekstów.
+- **Nie zrobione, do wspólnej decyzji (reguła 4):** trzecia odpowiedź „szara strefa” w bramce Tajwanu, fakt „EBC i koszt kapitału w UE”, podział `kredyt_prywatny` na skalę i stres, przeliczenie sygnałów UE (skrypt w 02_robocze), Chiny jako wierzyciel USA, Polska/fundusze UE, ETS2, Rosja i Ukraina, wybory w USA 2028. Świadomie zostawione: szok chipów ma dwie drogi do bramki Fed — obie to wyzwalacze, nie przechyły, więc nie zawyżają kierunku.
+- **Stan:** 36 węzłów, 60 relacji; 7/7; tłumaczenia EN 648/648.
+
 ## 2026-12-14 — Plik „Dla AI” w całości po angielsku (v2)
 - **Prośba użytkownika:** plik ma być „natywny” dla AI i tak zoptymalizowany, żeby agent po pobraniu od razu całkowicie wiedział, o co chodzi; człowiek nie musi go rozumieć.
 - **Decyzja:** całość po angielsku. Rozważone: (a) tłumaczenie w locie — niemożliwe bez AI w przeglądarce; (b) angielskie pola w `data.js` — podwaja plik i utrudnia edycję; (c) **wybrane:** osobny słownik `data_en.js` kluczowany pełnym polskim tekstem. Zaleta: zmiana zdania w `data.js` sama unieważnia tłumaczenie (plik pokaże `[PL]`, walidator ostrzeże), więc tłumaczenie nigdy nie kłamie po cichu. Narzędzie `en_sync.js` raportuje brakujące i scala nowe tłumaczenia.

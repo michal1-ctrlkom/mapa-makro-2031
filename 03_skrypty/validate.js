@@ -257,6 +257,30 @@ for (const e of graph.edges) {
   if (wordCount(e.label) > 3) warnings.push(`Etykieta strzalki ${e.source} -> ${e.target}: max 3 slowa ("${e.label}").`);
 }
 
+// Mirror edges (audit 2026-12-14): for two mutually exclusive outcomes, "pushes A" already means "dampens B".
+// A factor that drives one and blocks the other counts the same force twice. Exclusive pair = same family
+// with exactly 2 outcomes, or two outcomes fed directly by different answers of the same gate.
+{
+  const outcomes = graph.nodes.filter((n) => n.role === "outcome");
+  const famSize = {};
+  outcomes.forEach((o) => { famSize[o.family] = (famSize[o.family] || 0) + 1; });
+  const gatesOf = (id) => new Set(graph.edges.filter((e) => e.kind === "branch" && e.target === id).map((e) => e.source));
+  const exclusivePair = (a, b) => {
+    const A = nodeById.get(a), B = nodeById.get(b);
+    if (!A || !B || A.role !== "outcome" || B.role !== "outcome" || A.family !== B.family || a === b) return false;
+    if (famSize[A.family] === 2) return true;
+    const gb = gatesOf(b);
+    return [...gatesOf(a)].some((g) => gb.has(g));
+  };
+  for (const n of graph.nodes) {
+    const pushes = graph.edges.filter((e) => e.source === n.id && e.kind === "drives").map((e) => e.target);
+    const damps = graph.edges.filter((e) => e.source === n.id && e.kind === "blocks").map((e) => e.target);
+    pushes.forEach((a) => damps.forEach((b) => {
+      if (exclusivePair(a, b)) warnings.push(`Lustrzane strzalki: '${n.id}' pcha '${a}' i hamuje wykluczajacy sie '${b}' — to ta sama sila liczona dwa razy; zostaw jedna strzalke.`);
+    }));
+  }
+}
+
 // Translations for the "Dla AI" file (data_en.js, keyed by exact Polish text): a changed sentence loses its
 // translation and would appear as [PL] in the English pack — warn, so it gets re-translated (en_sync.js).
 const enPath = path.join(__dirname, "data_en.js");

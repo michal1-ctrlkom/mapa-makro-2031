@@ -4,6 +4,7 @@
 > **Jedyne źródło danych grafu:** `03_skrypty/data.js`
 
 ## Gdzie jesteśmy teraz
+- **Audyt błędów, część 1 (2026-12-14, gałąź `mapa/audyt-bledow`):** [`audyt_bledow_2026-12-14.md`](audyt_bledow_2026-12-14.md) — usunięte lustrzane strzałki, presja na Fed i lepka inflacja jako mechanizmy, precedens Volckera zamiast 2000 r., 3 nowe kanały Chin → **36 węzłów, 60 relacji**.
 - **Chiny jako bramka (2026-12-14, gałąź `mapa/praca-biurowa`):** „Dokąd trafi nadmiar Chin?” — eksport / twarde lądowanie / konsumpcja, z faktem o kryzysie nieruchomości i samorządów; zaplecze w [`02_chiny_ryzyka_i_sygnaly.md`](02_chiny_ryzyka_i_sygnaly.md) → **36 węzłów, 62 relacje, 4 bramki**.
 - **Audyt holistyczny (2026-12-14, gałąź `mapa/praca-biurowa`):** [`audyt_holistyczny_2026-12-14.md`](audyt_holistyczny_2026-12-14.md) — szok naftowy (wojna z Iranem, Ormuz), konkretne źródła zamiast stron głównych + ostrzeżenia walidatora (Etap 3), przyczyny płaskiej dekady → **32 węzły, 56 relacji**.
 - **Rynek pracy biurowej + prognoza P12 (2026-12-14, gałąź `mapa/praca-biurowa`):** mechanizm „Utrata etatów biurowych” (skok produktywności → utrata → erozja podatków), wątek krajów zaplecza biurowego (Indie, Filipiny, Europa Środkowo-Wschodnia); prognoza „szybki rok AI” (Epoch ECI) → **31 węzłów, 52 relacje, 12 prognoz**.
@@ -18,7 +19,7 @@
 - **Okno prognoz „najpierw Claude” + ostre granice pasów (na `main`, opublikowane 2026-12-14).**
 - **Audyt połączeń (2026-12-14):** [`audyt_polaczen_2026-12-14.md`](audyt_polaczen_2026-12-14.md) — niezależna recenzja (Gemini 4 Neon) + weryfikacja Claude’a: 6 błędów potwierdzonych (A1–A6, **wdrożone**) i 6 decyzji (B1–B6, **wdrożone**).
 - **Przegląd soczewkami sensu (2026-12-14):** [`przeglad_soczewki_2026-12-14.md`](przeglad_soczewki_2026-12-14.md) — porządki po audytach zrobione; 10 kandydatów (K1–K10) do wspólnej decyzji.
-- **📍 Następny krok:** prognozy dla „Płaskiej dekady”, „Adaptacji UE” i otwarcia cieśniny Ormuz; ewentualne pogrupowanie nacisków na deindustrializację UE (7 wejść). Etap 3 zrobiony w audycie holistycznym. (Pytanie o bramkę dla `spowolnienie` zamknięte: oś Tempo usunięta w B1.)
+- **📍 Następny krok:** decyzje z audytu błędów — „szara strefa” jako trzecia odpowiedź bramki Tajwanu, fakt „EBC i koszt kapitału”, podział `kredyt_prywatny`, przeliczenie sygnałów UE (strukturalne decydują). Potem prognozy dla „Płaskiej dekady”, „Adaptacji UE” i otwarcia cieśniny Ormuz; ewentualne pogrupowanie nacisków na deindustrializację UE (7 wejść). Etap 3 zrobiony w audycie holistycznym. (Pytanie o bramkę dla `spowolnienie` zamknięte: oś Tempo usunięta w B1.)
 
 ## Kolejka pozostałych tematów (otwieramy dopiero, gdy wynikną z grafu)
 - **Polityka wewnętrzna** *(granice możliwych reform w USA i UE)*
