@@ -4,6 +4,7 @@
 > **Jedyne źródło danych grafu:** `03_skrypty/data.js`
 
 ## Gdzie jesteśmy teraz
+- **Chiny jako bramka (2026-12-14, gałąź `mapa/praca-biurowa`):** „Dokąd trafi nadmiar Chin?” — eksport / twarde lądowanie / konsumpcja, z faktem o kryzysie nieruchomości i samorządów; zaplecze w [`02_chiny_ryzyka_i_sygnaly.md`](02_chiny_ryzyka_i_sygnaly.md) → **36 węzłów, 62 relacje, 4 bramki**.
 - **Audyt holistyczny (2026-12-14, gałąź `mapa/praca-biurowa`):** [`audyt_holistyczny_2026-12-14.md`](audyt_holistyczny_2026-12-14.md) — szok naftowy (wojna z Iranem, Ormuz), konkretne źródła zamiast stron głównych + ostrzeżenia walidatora (Etap 3), przyczyny płaskiej dekady → **32 węzły, 56 relacji**.
 - **Rynek pracy biurowej + prognoza P12 (2026-12-14, gałąź `mapa/praca-biurowa`):** mechanizm „Utrata etatów biurowych” (skok produktywności → utrata → erozja podatków), wątek krajów zaplecza biurowego (Indie, Filipiny, Europa Środkowo-Wschodnia); prognoza „szybki rok AI” (Epoch ECI) → **31 węzłów, 52 relacje, 12 prognoz**.
 - **Kanał USA → przemysł UE (2026-12-14, na `main`):** nowy fakt „Cła USA na towary z UE” i mechanizm „Słabszy eksport UE do USA” (cła, recesja w USA, kurs dolara) → **30 węzłów, 51 relacji**; scenariusze USA i UE łączą się teraz przez graf, nie ręczną parę.
@@ -21,6 +22,5 @@
 
 ## Kolejka pozostałych tematów (otwieramy dopiero, gdy wynikną z grafu)
 - **Polityka wewnętrzna** *(granice możliwych reform w USA i UE)*
-- **Chiny jako wynik** *(dziś tylko źródło szoków; zaplecze gotowe: [`02_chiny_ryzyka_i_sygnaly.md`](02_chiny_ryzyka_i_sygnaly.md) — 15 wskaźników, 3 scenariusze, nieaktualna etykieta „Deflacja Chin”; do wspólnej decyzji)*
 - **Rynek pracy i gospodarstwa domowe** *(częściowo: węzeł „Utrata etatów biurowych” od 2026-12-14; brak płac, konsumpcji i polityki socjalnej)*
 - **Polska i warstwa „Architekt 2031”** *(osobna mała mapa: kanały makro → rynek architektoniczny; pomysł z rozmowy 2026-12-14)*

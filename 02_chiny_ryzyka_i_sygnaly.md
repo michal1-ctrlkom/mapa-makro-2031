@@ -1,6 +1,6 @@
 # 02 — Chiny: słabości, sygnały i scenariusze do 2031
 
-> **Status:** `Zaplecze badawcze (2026-12-14)`. Mapa (`data.js`) nie jest jeszcze zmieniona, bo nowe węzły wymagają wspólnej decyzji (reguła 4). **Spis:** [MAPA](MAPA.md) → kolejka „Chiny jako wynik” (przegląd soczewek K10).
+> **Status:** `Zaplecze badawcze (2026-12-14)`. **Wdrożone 2026-12-14 jako bramka „Dokąd trafi nadmiar Chin?”** (droga A, decyzja użytkownika) — nie jako rodzina wyników, bo wyniki w grafie są końcowe i nie pokazałyby skutków dla Europy. Szczegóły w `DECYZJE.md`. **Spis:** [MAPA](MAPA.md) → kolejka „Chiny jako wynik” (przegląd soczewek K10).
 
 ## W skrócie (na 30 sekund)
 Mapa pokazuje dziś Chiny wyłącznie jako źródło szoków dla Zachodu: dumping, metale ziem rzadkich, Tajwan i tanie modele AI. Dane przeczą temu obrazowi, ale **nie potwierdzają też obrazu „Chiny się sypią”**.

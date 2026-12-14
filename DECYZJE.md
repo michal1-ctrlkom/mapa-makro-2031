@@ -2,6 +2,14 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Chiny jako bramka „Dokąd trafi nadmiar Chin?” (K10)
+- **Decyzja użytkownika:** droga A (bramka) zamiast osobnej rodziny wyników. Powód: wyniki w grafie są końcowe (niezmiennik 4), więc rodzina „Chiny” nie mogłaby pokazać skutków dla Europy — a to one są dla mapy najważniejsze.
+- **Zmiana:** fakt `slabosc_chin` „Kryzys nieruchomości i samorządów Chin” → bramka `gate_chiny` (wyzwalacz, silna) z trzema odpowiedziami: EKSPORT → `nadwyzka_chin` (dawny fakt, teraz mechanizm „Eksport nadwyżek z Chin”), ZAMKNIĘCIE → `twarde_ladowanie_chin` (┤ adaptacja UE, hipoteza), KONSUMPCJA → `konsumpcja_chin` (→ adaptacja UE, hipoteza).
+- **Logika:** twarde lądowanie nie napędza deindustrializacji — walidator na kopii zgłasza niezmiennik 6 (deindustrializacja miałaby w stożku dwie sprzeczne odpowiedzi tej samej bramki). Dlatego jego szkoda dla UE jest pokazana jako hamulec adaptacji.
+- **Fakty:** z notatki [`02_chiny_ryzyka_i_sygnaly.md`](02_chiny_ryzyka_i_sygnaly.md) (źródła sprawdzone automatycznie, MFW blokuje automaty — kod 403) + pomiar Eurostatu 2026-12-14: eksport UE do Chin 199,5 mld EUR w 2025 r. (2024: 213,5), import 574,4 mld EUR. Etykieta „Deflacja Chin…” zmieniona, bo CPI +0,6%, PPI +5,3% (XI 2026, głównie ropa).
+- **Sygnały odpowiedzi** (licznik, nie prawdopodobieństwo) w opisie bramki: EKSPORT 5/5, ZAMKNIĘCIE 1/5, KONSUMPCJA 0/4.
+- **Stan:** 36 węzłów, 62 relacje, 4 bramki; 7/7. Gęstość: adaptacja UE i deindustrializacja UE po 7 wejść.
+
 ## 2026-12-14 — Audyt holistyczny: ropa, źródła, płaska dekada
 - **Raport:** [`audyt_holistyczny_2026-12-14.md`](audyt_holistyczny_2026-12-14.md). Użytkownik poprosił o audyt i wdrożenie bez pytań przed scaleniem.
 - **Ropa (największa luka):** od 28 II 2026 wojna USA i Izraela z Iranem i blokada cieśniny Ormuz; Brent 101 USD (rok wcześniej 63, szczyt 138,2 7 IV 2026, FRED), energia w CPI USA +14,1% r/r, gaz w UE 2,6×. Nowy fakt `szok_naftowy` → `gate_fed` (wyzwalacz, silna: precedensy 1973, 1979, 2008) i → `deindustrializacja_ue` (gaz LNG, silna). „Lepka inflacja” opisana jako w dużej części energetyczna.

@@ -453,19 +453,28 @@ window.MAP_DATA = {
       ]
     },
     {
-      id: "nadwyzka_chin",
-      label: "Deflacja Chin i eksport nadwyżek",
+      id: "slabosc_chin",
+      label: "Kryzys nieruchomości i samorządów Chin",
       domain: "geopolityka",
       role: "fact",
-      hover: "Kryzys nieruchomości i słaby popyt wewnętrzny zmuszają Pekin do zalewania świata subsydiowanym eksportem (EV, stal, OZE).",
+      hover: "Ceny mieszkań w Chinach spadają piąty rok, dochody samorządów ze sprzedaży ziemi spadły o ponad połowę od 2021 r., a urodzenia są najniższe od 1949 r. — popyt w kraju nie wchłania produkcji.",
       metrics: [
-        "Eurasia Group / WEF 2026: wewnętrzna deflacja i dług samorządów (LGFV) napędzają chiński dumping przemysłowy",
-        "Uderzenie w UE: tanie chińskie EV, maszyny, stal i panele PV wypierają europejską produkcję na jej własnym rynku"
+        "Ceny nowych mieszkań: −2,4% r/r (NBS, X 2026); indeks BIS ok. −22% od szczytu z III kw. 2021",
+        "Dochody samorządów ze sprzedaży ziemi: 8,7 bln CNY (2021) → 4,15 bln (2025), −28% r/r w I–IX 2026 (Ministerstwo Finansów przez Bruegel i Caixin); dług spółek samorządowych (LGFV) ok. 70 bln CNY wg MFW",
+        "Wzrost: oficjalnie 4,7% (I poł. 2026); Rhodium szacuje 2,5–3,0% za 2025 r. — realny PKB ok. 11% poniżej oficjalnego poziomu (szacunek)",
+        "Popyt i ludzie: inflacja bazowa 0,8% (XI 2026); bezrobocie młodych 17,2% (X 2026, definicja bez studentów od 2023 r.); 7,92 mln urodzeń w 2025 r., ludność −3,39 mln",
+        "Problem pomiaru: Chiny wycofały setki serii danych (WSJ, V 2025), a prywatne dane o nieruchomościach ucięto w XII 2025 — mniej danych to też sygnał"
       ],
-      details: "Słabość europejskiego przemysłu nie wynika wyłącznie z drogiego prądu — to uderzenie dwóch młotów: wysokich kosztów w UE oraz subsydiowanej nadwyżki eksportowej z borykających się z deflacją Chin.",
-      counterargument: "Cła antydumpingowe UE i USA oraz ewentualny silny pakiet stymulacji konsumpcji wewnętrznej w Chinach mogą ograniczyć falę eksportu.",
+      details: "Chiny to dziś dwa kraje naraz: słabnąca gospodarka wewnętrzna i rekordowa machina eksportowa. Kryzys nieruchomości odciął samorządy od głównego źródła pieniędzy, gospodarstwa oszczędzają zamiast wydawać, a ludność się kurczy. Ten nadmiar mocy produkcyjnych musi gdzieś trafić — to wymusza odpowiedź w bramce „Dokąd trafi nadmiar Chin?”, ale nie przesądza, jaką.",
+      counterargument: "Zapowiedzi upadku Chin myliły się od 25 lat (np. G. Chang, „The Coming Collapse of China”, 2001). Rząd centralny ma niski dług i narzędzia do stabilizacji, a zużycie prądu rośnie o ponad 5% r/r — choć ten wskaźnik dziś przecenia gospodarkę, bo rośnie też przez auta elektryczne i centra danych.",
       sources: [
-        { label: "IMF – World Economic Outlook", url: "https://www.imf.org/en/Publications/WEO" }
+        { label: "NBS – ceny mieszkań w 70 miastach (X 2026)", url: "https://www.stats.gov.cn/english/PressRelease/202611/t20261116_1965848.html" },
+        { label: "Bruegel – samorządy Chin: silnik polityki przemysłowej pod presją fiskalną", url: "https://www.bruegel.org/newsletter/chinas-local-governments-engine-industrial-policy-fiscal-strain" },
+        { label: "Rhodium Group – Rightsizing 2025, Looking Ahead to 2026", url: "https://rhg.com/wp-content/uploads/2025/12/Chinas-Economy-Rightsizing-2025-Looking-Ahead-to-2026.pdf" },
+        { label: "MFW – Chiny, konsultacje art. IV (2026)", url: "https://www.elibrary.imf.org/view/journals/002/2026/044/article-A001-en.xml" },
+        { label: "NPR – rekordowo niska liczba urodzeń w 2025 r.", url: "https://www.npr.org/2026/01/20/nx-s1-5682326/chinas-birth-rate-fell-to-a-record-low-last-year-despite-attempts-to-boost-it" },
+        { label: "Hellenic Shipping News – bezrobocie młodych 17,2% (X 2026)", url: "https://www.hellenicshippingnews.com/china-youth-jobless-rate-falls-to-17-2-in-october/" },
+        { label: "Notatka projektu: Chiny – słabości, sygnały i scenariusze (2026-12-14)", url: "https://github.com/michal1-ctrlkom/mapa-makro-2031/blob/main/02_chiny_ryzyka_i_sygnaly.md" }
       ]
     },
     {
@@ -641,6 +650,63 @@ window.MAP_DATA = {
       ]
     },
     {
+      id: "nadwyzka_chin",
+      label: "Eksport nadwyżek z Chin",
+      domain: "geopolityka",
+      role: "mechanism",
+      hover: "Słaby popyt w Chinach wypycha nadmiar produkcji na eksport: nadwyżka handlowa przekracza 1,1 bln USD, a tanie auta elektryczne, stal i panele wypierają europejską produkcję.",
+      metrics: [
+        "Nadwyżka handlowa Chin I–XI 2026: 1,16 bln USD (rekord); eksport w XI +30,2% r/r (Business Standard, AP)",
+        "Rhodium Group: 57–68% wzrostu Chin w 2025 r. pochodziło z nadwyżki handlowej",
+        "Handel UE z Chinami (Eurostat, pomiar 2026-12-14): import 574 mld EUR w 2025 r. (+8% r/r), eksport 200 mld EUR (−7% r/r) — deficyt UE ok. 375 mld EUR",
+        "Ceny: CPI Chin +0,6% r/r, bazowa 0,8%, PPI +5,3% (XI 2026) — dodatnie ceny producentów wynikają głównie z drogiej ropy, nie z popytu, więc dawna etykieta „deflacja” była już myląca"
+      ],
+      details: "To dzisiejsza odpowiedź na pytanie „dokąd trafi nadmiar Chin”. Słaby popyt w kraju (nieruchomości, długi samorządów, demografia) sprawia, że firmy sprzedają za granicę po każdej cenie — wojny cenowe niszczą marże, ale utrzymują produkcję. W Europie uderza to w auta, maszyny, stal i chemię na jej własnym rynku. Słabsze Chiny ≠ ulga dla Europy: słabość w kraju napędza eksport.",
+      counterargument: "UE ma już 232 środki ochrony handlu, a cło na stal przekracza kwotę o 50% (od VII 2026); jeśli rynki się zamkną, eksport przestanie rosnąć — wtedy bramka przechyla się ku twardemu lądowaniu, a nie ku spokojowi.",
+      sources: [
+        { label: "Business Standard – nadwyżka Chin 1,16 bln USD (XII 2026)", url: "https://www.business-standard.com/world-news/china-s-trade-surplus-hits-record-1-16-trillion-as-exports-stay-strong-126120800282_1.html" },
+        { label: "Rhodium Group – Rightsizing 2025, Looking Ahead to 2026", url: "https://rhg.com/wp-content/uploads/2025/12/Chinas-Economy-Rightsizing-2025-Looking-Ahead-to-2026.pdf" },
+        { label: "China Daily – CPI i PPI za XI 2026", url: "https://global.chinadaily.com.cn/a/202612/09/WS6b18e198e4b03ebf851a12d5.html" },
+        { label: "Eurostat – handel UE wg grup SITC (ext_st_eu27_2020sitc)", url: "https://ec.europa.eu/eurostat/databrowser/view/ext_st_eu27_2020sitc/default/table" },
+        { label: "Komisja Europejska – popyt na ochronę handlu (IX 2026)", url: "https://policy.trade.ec.europa.eu/news/demand-trade-defence-action-eu-commitment-tackle-unfair-trade-remain-strong-2025-2026-09-18_en" },
+        { label: "MERICS – involucja i dominacja Chin w zielonych technologiach", url: "https://merics.org/index%2Ephp/en/report/survival-fiercest-how-involution-helps-china-dominate-green-tech-globally" }
+      ]
+    },
+    {
+      id: "twarde_ladowanie_chin",
+      label: "Twarde lądowanie Chin",
+      domain: "geopolityka",
+      role: "mechanism",
+      hover: "Gdy USA i UE naraz zamkną rynki, eksport przestaje ratować wzrost, słabość w kraju wychodzi na wierzch, a Chiny kupują mniej maszyn i aut z Europy.",
+      metrics: [
+        "Eksport UE do Chin (Eurostat, pomiar 2026-12-14): 213,5 mld EUR (2024) → 199,5 mld (2025), czyli ok. 1% PKB UE — tę część popytu twarde lądowanie by zmniejszyło",
+        "Sygnały z notatki projektu (2026-12-14): zapalony 1 z 5 — rosną protesty płacowe (+60% r/r przed Nowym Rokiem 2026, Freedom House); eksport nadal rośnie, rozejm USA–Chiny przedłużony do I 2027"
+      ],
+      details: "Scenariusz, w którym świat zamyka rynki (cła USA i UE naraz, kraje Globalnego Południa idą w ich ślady), a eksport przestaje ratować wzrost. Dla Europy oznacza mniej zamówień z Chin na maszyny, auta i dobra luksusowe, a metale ziem rzadkich mogą stać się narzędziem odwetu. Precedens: ZSRR w latach 80. — nieprzejrzyste statystyki zawyżały wzrost, a słabość wyszła nagle (z pamięci, do sprawdzenia).",
+      counterargument: "Państwo może pobudzić gospodarkę i przekierować eksport do krajów trzecich; zapowiedzi upadku Chin myliły się od 25 lat, więc ten scenariusz wymaga twardych sygnałów, nie wrażeń. Ataki na ludzi i ucieczka kapitału nie nadają się na sygnał — brak wiarygodnych serii danych.",
+      sources: [
+        { label: "Eurostat – handel UE wg grup SITC (ext_st_eu27_2020sitc)", url: "https://ec.europa.eu/eurostat/databrowser/view/ext_st_eu27_2020sitc/default/table" },
+        { label: "Freedom House – China Dissent Monitor, III kw. 2026", url: "https://freedomhouse.org/report/china-dissent-monitor/2026/issue-13-july-september-2026" },
+        { label: "Notatka projektu: Chiny – słabości, sygnały i scenariusze (2026-12-14)", url: "https://github.com/michal1-ctrlkom/mapa-makro-2031/blob/main/02_chiny_ryzyka_i_sygnaly.md" }
+      ]
+    },
+    {
+      id: "konsumpcja_chin",
+      label: "Przestawienie Chin na konsumpcję",
+      domain: "geopolityka",
+      role: "mechanism",
+      hover: "Reformy rejestracji pobytu (hukou), emerytur i ochrony zdrowia zmniejszają przymus oszczędzania, więc popyt w kraju wchłania nadmiar produkcji zamiast eksportu.",
+      metrics: [
+        "Sygnały z notatki projektu (2026-12-14): zapalone 0 z 4 — inflacja bazowa 0,8% (próg > 2%), nadwyżka handlowa rośnie zamiast spadać, brak trwałego wzrostu udziału konsumpcji w PKB"
+      ],
+      details: "Jedyna odpowiedź bramki, która zdejmuje presję z europejskiego przemysłu: mniej dumpingu i więcej chińskiego popytu na import. Wymaga jednak reform, które uderzają w interes samorządów i eksporterów oraz w priorytet bezpieczeństwa nad konsumpcją.",
+      counterargument: "Nie znamy dużej gospodarki, która przeszła takie przestawienie płynnie; Korea Płd. po 1997 r. zrobiła to częściowo i przez kryzys (do sprawdzenia). Do 2031 r. to najmniej prawdopodobna odpowiedź.",
+      sources: [
+        { label: "MFW – Chiny, konsultacje art. IV (2026)", url: "https://www.elibrary.imf.org/view/journals/002/2026/044/article-A001-en.xml" },
+        { label: "Notatka projektu: Chiny – słabości, sygnały i scenariusze (2026-12-14)", url: "https://github.com/michal1-ctrlkom/mapa-makro-2031/blob/main/02_chiny_ryzyka_i_sygnaly.md" }
+      ]
+    },
+    {
       id: "szok_chipow",
       label: "Szok podażowy chipów i inflacja",
       domain: "geopolityka",
@@ -670,6 +736,23 @@ window.MAP_DATA = {
       counterargument: "Możliwa jest też sekwencja w czasie: najpierw korekta inwestorów CapEx (2027–2029), a potem boom adopcji na tanich, odpisanych halach (2029+).",
       sources: [
         { label: "IMF – AI and Productivity Analysis", url: "https://www.imf.org/en/Topics/Artificial-Intelligence" }
+      ]
+    },
+    {
+      id: "gate_chiny",
+      label: "Dokąd trafi nadmiar Chin?",
+      domain: "geopolityka",
+      role: "gate",
+      hover: "Słaby popyt w Chinach zostawia nadmiar mocy produkcyjnych: czy dalej popłynie na eksport, czy zamknięte rynki wywołają twarde lądowanie, czy Pekin przestawi gospodarkę na konsumpcję?",
+      metrics: [
+        "Sygnały odpowiedzi (notatka projektu, 2026-12-14; licznik zapalonych progów, nie prawdopodobieństwo): EKSPORT 5 z 5 · TWARDE LĄDOWANIE 1 z 5 · KONSUMPCJA 0 z 4",
+        "Precedens dla odpowiedzi „eksport”: Japonia po 1990 r. — dekady niskiego wzrostu bez załamania; różnica: Chiny starzeją się, zanim się wzbogaciły"
+      ],
+      details: "Decyzję wymusza kryzys nieruchomości i samorządów: nadmiaru produkcji nie wchłonie popyt w kraju, więc musi gdzieś trafić. Dziś trafia na eksport (odpowiedź „eksport” świeci się w pełni). Kierunek mogą przechylić bariery handlowe (ku twardemu lądowaniu) albo reformy socjalne (ku konsumpcji). Dla Europy to kluczowe pytanie: tylko „konsumpcja” zdejmuje presję z jej przemysłu.",
+      counterargument: "W krótkim okresie odpowiedzi się przenikają — Chiny mogą równocześnie stagnować w kraju i eksportować; bramka opisuje, który stan przeważy do 2031 r. Pomiar utrudnia cenzura i wycofywanie danych.",
+      sources: [
+        { label: "Rhodium Group – Rightsizing 2025, Looking Ahead to 2026", url: "https://rhg.com/wp-content/uploads/2025/12/Chinas-Economy-Rightsizing-2025-Looking-Ahead-to-2026.pdf" },
+        { label: "Notatka projektu: Chiny – słabości, sygnały i scenariusze (2026-12-14)", url: "https://github.com/michal1-ctrlkom/mapa-makro-2031/blob/main/02_chiny_ryzyka_i_sygnaly.md" }
       ]
     },
     {
@@ -1317,7 +1400,23 @@ window.MAP_DATA = {
       label: "wolniejsze wdrożenia",
       logic: "Przyjmując, że sieć i transformatory hamują budowę centrów danych → AI wdraża się wolniej i częściowo, bez boomu i bez krachu."
     },
-    /* ================= BRANCH (z 3 bramek warunkowych) ================= */
+    {
+      source: "slabosc_chin",
+      target: "gate_chiny",
+      kind: "drives",
+      strength: "silna",
+      label: "nadmiar mocy",
+      logic: "Przyjmując, że popyt w Chinach nie wchłania produkcji → nadmiar mocy musi gdzieś trafić, co wymusza odpowiedź w bramce."
+    },
+    {
+      source: "konsumpcja_chin",
+      target: "adaptacja_ue",
+      kind: "drives",
+      strength: "hipoteza",
+      label: "mniej dumpingu",
+      logic: "Przyjmując, że Chiny przestawią się na konsumpcję → mniej taniego eksportu i więcej popytu na import ułatwiają przemysłowi UE zmianę profilu."
+    },
+    /* ================= BRANCH (z 4 bramek warunkowych) ================= */
     {
       source: "gate_roi",
       target: "skok_produktywnosci",
@@ -1375,6 +1474,30 @@ window.MAP_DATA = {
       logic: "JEŚLI wysoka inflacja lub niezależność Fed zablokują QE → gospodarka przechodzi bolesną recesję i delewarowanie (jak w 2000 r.)."
     },
 
+    {
+      source: "gate_chiny",
+      target: "nadwyzka_chin",
+      kind: "branch",
+      condition: "EKSPORT: zalew rynków świata",
+      label: "EKSPORT: zalew rynków",
+      logic: "JEŚLI rynki zostaną otwarte, a popyt w kraju słaby → nadmiar płynie na eksport po każdej cenie."
+    },
+    {
+      source: "gate_chiny",
+      target: "twarde_ladowanie_chin",
+      kind: "branch",
+      condition: "ZAMKNIĘCIE: rynki się zamykają",
+      label: "ZAMKNIĘCIE: twarde lądowanie",
+      logic: "JEŚLI USA, UE i inni naraz zamkną rynki → eksport przestaje ratować wzrost i Chiny twardo lądują."
+    },
+    {
+      source: "gate_chiny",
+      target: "konsumpcja_chin",
+      kind: "branch",
+      condition: "KONSUMPCJA: reformy popytu",
+      label: "KONSUMPCJA: reforma popytu",
+      logic: "JEŚLI Pekin przeprowadzi reformy socjalne → popyt w kraju wchłania nadmiar produkcji."
+    },
     /* ================= BLOCKS (-1, hamulce T-bar ┤) ================= */
     {
       source: "bariera_energii",
@@ -1480,6 +1603,14 @@ window.MAP_DATA = {
       strength: "umiarkowana",
       label: "mniejszy rynek zbytu",
       logic: "Przyjmując, że rynek USA się kurczy → przemysłowi UE trudniej sfinansować zmianę profilu."
+    },
+    {
+      source: "twarde_ladowanie_chin",
+      target: "adaptacja_ue",
+      kind: "blocks",
+      strength: "hipoteza",
+      label: "mniej zamówień Chin",
+      logic: "Przyjmując, że Chiny twardo lądują → kupują mniej maszyn i aut z Europy, więc przemysłowi UE trudniej zmienić profil."
     },
     /* ================= FEEDBACK (3 petle ↺+ / ↺-) ================= */
     {
