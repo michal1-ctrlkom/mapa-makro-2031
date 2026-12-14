@@ -21,6 +21,6 @@
 
 ## Kolejka pozostałych tematów (otwieramy dopiero, gdy wynikną z grafu)
 - **Polityka wewnętrzna** *(granice możliwych reform w USA i UE)*
-- **Chiny jako wynik** *(dziś tylko źródło szoków; czy potrzebna własna rodzina scenariuszy — przegląd soczewek K10)*
+- **Chiny jako wynik** *(dziś tylko źródło szoków; zaplecze gotowe: [`02_chiny_ryzyka_i_sygnaly.md`](02_chiny_ryzyka_i_sygnaly.md) — 15 wskaźników, 3 scenariusze, nieaktualna etykieta „Deflacja Chin”; do wspólnej decyzji)*
 - **Rynek pracy i gospodarstwa domowe** *(częściowo: węzeł „Utrata etatów biurowych” od 2026-12-14; brak płac, konsumpcji i polityki socjalnej)*
 - **Polska i warstwa „Architekt 2031”** *(osobna mała mapa: kanały makro → rynek architektoniczny; pomysł z rozmowy 2026-12-14)*
