@@ -2,6 +2,14 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Węzeł „Utrata etatów biurowych” i prognoza P12 (szybki rok AI)
+- **Powód:** rozmowa o AI ulepszającej samą siebie (raport Anthropic z 10 XII 2026: AECI > 300 do końca 2028 r. w 69% scenariuszy; przegląd FRI: 12–36% na „szybki rok” do końca 2027). Wniosek: scenariusze zostają, ale ich skala może się zradykalizować — i to nierówno regionalnie. Brakowało kanału AI → rynek pracy (temat z kolejki).
+- **Zmiana:** mechanizm `utrata_etatow_biurowych` wstawiony między skok produktywności a erozję podatków od płac (skok → utrata: umiarkowana, utrata → erozja: hipoteza; stara strzałka skok → erozja usunięta). Wątek regionalny jako grupa krajów zaplecza biurowego (Indie, Filipiny, Europa Środkowo-Wschodnia), nie sama Polska — w danych i opisie węzła, bez osobnej rodziny scenariuszy.
+- **Fed:** strzałka utrata → bramka Fed odrzucona — walidator na kopii zgłasza niezmiennik 6 (łączyłaby sprzeczne gałęzie „Czy firmy zarobią na AI?” i „Czy dojdzie do blokady Tajwanu?”) i 7. Szok pracy istnieje tylko w świecie „AI działa”, czyli razem z tańszymi kosztami: Fed może obniżać stopy bez fali inflacji.
+- **Fakty sprawdzone:** Stanford Digital Economy Lab (VIII 2026): 22–25-latkowie w zawodach narażonych ok. 19% poniżej trendu, brak zwolnień w całej gospodarce; NY Fed III kw. 2026: bezrobocie absolwentów 5,2%; 5 największych firm IT w Indiach −7 389 netto w FY26; Filipiny 2026: przychody +5%, etaty +2,6%; ABSL: ok. 500 tys. w Polsce (do sprawdzenia w pełnym raporcie).
+- **P12:** „szybki rok” = wzrost czołówki Epoch ECI o ≥ 30 pkt w 12 mies. (definicja FRI). Pomiar 2026-12-14 z `eci_scores.csv`: czołówka 172,4, +15,0 pkt w 12 mies., rekord od 2023 r. ok. 24 pkt. Claude 20%. Kolumna „Ty” do uzupełnienia.
+- **Przy okazji:** liczba pytań w oknie prognoz liczona z `data.js` (było na sztywno „11”).
+
 ## 2026-12-14 — Kanał USA → przemysł UE (cła, popyt, kurs dolara)
 - **Powód:** pomysł linii między kartą USA a kartą UE. Ręczna para „najbardziej prawdopodobna” zawsze wskazywałaby deindustrializację (4/4 sygnały vs 0/4) i nie miała oparcia w grafie, który prawie nie łączył obu rodzin (soczewka „kogo brakuje”). Wybrana dłuższa droga: brakujący kanał w grafie zamiast linii dla balansu.
 - **Zmiana:** fakt `cla_usa_ue` (→ eksport, silna) i mechanizm `eksport_ue_usa`. Do mechanizmu wchodzą: krach CapEx („mniej importu USA”, umiarkowana; precedens: import USA −30,6% w 2008–09, FRED IMPGS), presja na Fed („słabszy dolar”, hipoteza), lepka inflacja ┤ („mocny dolar”, umiarkowana). Z mechanizmu wychodzą: → deindustrializacja UE (umiarkowana) i ┤ adaptacja UE (umiarkowana).

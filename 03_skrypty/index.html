@@ -582,7 +582,7 @@
     </div>
     <div class="hdr-center">
       <button class="legend-tab tab-media" id="tab-media" title="Podświetl obszary największego szumu w wielkich mediach"><span class="swatch"></span><span id="tab-media-lbl">Trending News</span></button>
-      <button class="legend-tab tab-fc" id="tab-fc" title="Prognozy Claude’a na 11 pytań TAK/NIE i kalibracja własnych"><span class="swatch"></span>Prognozy <span class="fc-count" id="fc-count"></span></button>
+      <button class="legend-tab tab-fc" id="tab-fc" title="Prognozy Claude’a na pytania TAK/NIE i kalibracja własnych"><span class="swatch"></span>Prognozy <span class="fc-count" id="fc-count"></span></button>
     </div>
     <div class="hdr-actions">
       <button class="btn" id="btn-details" style="display:none;">Szczegóły efektu</button>
@@ -633,7 +633,7 @@
   <div id="fc-overlay" aria-hidden="true">
     <section id="fc-panel" role="dialog" aria-modal="true" aria-labelledby="fc-title">
       <div class="drawer-top">
-        <div><div class="badge">11 pytań TAK/NIE</div><h2 id="fc-title">Prognozy</h2></div>
+        <div><div class="badge" id="fc-badge">Pytania TAK/NIE</div><h2 id="fc-title">Prognozy</h2></div>
         <button class="btn" id="fc-close" title="Zamknij (Esc)">✕</button>
       </div>
       <div class="fc-modes" role="tablist">
@@ -1729,6 +1729,15 @@
 
       // ===== Forecast calibration panel ("Twoje prognozy"); answers stay in this browser (localStorage), nothing is sent =====
       const FC = (data.forecasts && data.forecasts.items) || [];
+      // Question count comes from data.js (no hard-coded number in the HTML)
+      {
+        const n = FC.length, n10 = n % 10, n100 = n % 100;
+        const word = n === 1 ? "pytanie" : n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14) ? "pytania" : "pytań";
+        const badge = document.getElementById("fc-badge");
+        if (badge) badge.textContent = `${n} ${word} TAK/NIE`;
+        const tab = document.getElementById("tab-fc");
+        if (tab) tab.title = `Prognozy Claude’a na ${n} ${word} TAK/NIE i kalibracja własnych`;
+      }
       const FC_KEY = "mapa-makro-2031:prognozy:v1";
       const fcOverlay = document.getElementById("fc-overlay");
       const fcList = document.getElementById("fc-list");

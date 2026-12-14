@@ -4,7 +4,8 @@
 > **Jedyne źródło danych grafu:** `03_skrypty/data.js`
 
 ## Gdzie jesteśmy teraz
-- **Kanał USA → przemysł UE (2026-12-14, gałąź `mapa/kanal-usa-ue`):** nowy fakt „Cła USA na towary z UE” i mechanizm „Słabszy eksport UE do USA” (cła, recesja w USA, kurs dolara) → **30 węzłów, 51 relacji**; scenariusze USA i UE łączą się teraz przez graf, nie ręczną parę.
+- **Rynek pracy biurowej + prognoza P12 (2026-12-14, gałąź `mapa/praca-biurowa`):** mechanizm „Utrata etatów biurowych” (skok produktywności → utrata → erozja podatków), wątek krajów zaplecza biurowego (Indie, Filipiny, Europa Środkowo-Wschodnia); prognoza „szybki rok AI” (Epoch ECI) → **31 węzłów, 52 relacje, 12 prognoz**.
+- **Kanał USA → przemysł UE (2026-12-14, na `main`):** nowy fakt „Cła USA na towary z UE” i mechanizm „Słabszy eksport UE do USA” (cła, recesja w USA, kurs dolara) → **30 węzłów, 51 relacji**; scenariusze USA i UE łączą się teraz przez graf, nie ręczną parę.
 - **Wersja 2.2 (po audycie B1–B6, na `main`, opublikowana 2026-12-14):** 12 faktów, 7 mechanizmów, 3 bramki (`gate_roi`, `gate_tajwan`, `gate_fed`), 6 scenariuszy (4 USA + 2 UE, bez osi Tempo) i 3 pętle zwrotne → **28 węzłów, 45 relacji** (po K2: presja polityczna na Fed) w `03_skrypty/data.js`; każda strzałka ma siłę (silna / umiarkowana / hipoteza); `validate.js` 7/7 OK.
 - **Raport spójności (2026-12-13):** [`raport_spojnosci_2026-12-13.md`](raport_spojnosci_2026-12-13.md) — weryfikacja faktów, logiki i warstwy pomiaru oraz plan napraw w 6 etapach (lista zadań w sekcji 6 raportu).
 - **Etap 0 i 1 zrobione i opublikowane (merge do `main`, 2026-12-13):** poprawione fakty i źródła, `prob` zastąpione polem `signals` (sygnały dziś, nie prawdopodobieństwo) i polem `family` (USA wyklucza się / UE / Tempo), sygnały przeliczone na nowych definicjach.
@@ -21,5 +22,5 @@
 - **Polityka wewnętrzna** *(granice możliwych reform w USA i UE)*
 - **Chiny jako wynik** *(dziś tylko źródło szoków; czy potrzebna własna rodzina scenariuszy — przegląd soczewek K10)*
 - **Ropa i Bliski Wschód** *(historycznie główne źródło szoków inflacyjnych; na mapie brak)*
-- **Rynek pracy i gospodarstwa domowe** *(bezrobocie i płace są tylko w sygnałach, nie jako węzeł)*
+- **Rynek pracy i gospodarstwa domowe** *(częściowo: węzeł „Utrata etatów biurowych” od 2026-12-14; brak płac, konsumpcji i polityki socjalnej)*
 - **Polska i warstwa „Architekt 2031”** *(osobna mała mapa: kanały makro → rynek architektoniczny; pomysł z rozmowy 2026-12-14)*

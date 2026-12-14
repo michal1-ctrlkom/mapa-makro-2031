@@ -190,6 +190,19 @@ window.MAP_DATA = {
         claude: 3,
         why: "Zdarzenie skrajne o ogromnych kosztach dla samych Chin; najbardziej prawdopodobna jest dalsza szara strefa.",
         outcome: null
+      },
+      {
+        id: "p12",
+        q: "Czy w dowolnych 12 miesiącach kończących się do 31 XII 2027 najwyższy wynik w indeksie Epoch ECI wzrośnie o co najmniej 30 pkt („szybki rok” AI)?",
+        resolve: { date: "2028-01-31", source: "Epoch AI – Epoch Capabilities Index (eci_scores.csv, czołówka wg daty wydania modelu)", url: "https://epoch.ai/benchmarks/eci" },
+        now: "172,4 (Claude Fable 5.2, XI 2026); +15,0 pkt w 12 mies.",
+        hintBase: "Od 2023 r. czołówka nigdy nie urosła o 30 pkt w rok — rekord to ok. 24 pkt.",
+        hintTrend: "Ostatnie 12 mies.: +15 pkt (rok wcześniej +22); Anthropic i METR widzą przyspieszenie wewnątrz laboratoriów, publiczne pomiary jeszcze nie.",
+        node: "gate_roi",
+        market: null,
+        claude: 20,
+        why: "Trzeba podwoić zeszłoroczne tempo. Przyspieszenie badań widać w laboratoriach (METR: ok. 1,9×), ale nie w publicznych danych; przegląd FRI daje 12% (model trendu) do 36% (zespół modeli AI). Epoch przelicza wyniki wstecz, co dodaje niepewności.",
+        outcome: null
       }
     ]
   },
@@ -485,6 +498,29 @@ window.MAP_DATA = {
         { label: "CBO – The Budget and Economic Outlook: 2026 to 2036", url: "https://www.cbo.gov/publication/61882" },
         { label: "Goldman Sachs – How will AI affect the US labor market?", url: "https://www.goldmansachs.com/insights/articles/how-will-ai-affect-the-us-labor-market" },
         { label: "Yale Budget Lab – AI a rynek pracy (tracker)", url: "https://budgetlab.yale.edu/research/what-we-do-and-dont-know-about-how-ai-affecting-labor-market" }
+      ]
+    },
+    {
+      id: "utrata_etatow_biurowych",
+      label: "Utrata etatów biurowych",
+      domain: "rynek",
+      role: "mechanism",
+      hover: "AI najpierw zamraża rekrutację młodych na stanowiska biurowe — w USA, ale najmocniej w krajach zaplecza usług biurowych (Indie, Filipiny, Europa Środkowo-Wschodnia).",
+      metrics: [
+        "USA (Stanford Digital Economy Lab, VIII 2026, dane płacowe ADP): zatrudnienie 22–25-latków w zawodach najbardziej narażonych na AI ok. 19% poniżej trendu zawodów mniej narażonych; brak śladu zwolnień w całej gospodarce — działa to przez mniej rekrutacji, nie przez zwolnienia. NY Fed (III kw. 2026): bezrobocie świeżych absolwentów 5,2%, niedopasowanie do kwalifikacji 42,5%",
+        "Indie: 5 największych firm IT straciło netto 7 389 pracowników w roku fiskalnym 2026 (rok wcześniej +12 718) — pierwszy spadek od ok. dekady; TCS obciął ok. 12 tys. etatów i rekrutację absolwentów z ok. 40 do 25 tys. (Business Standard). Sektor IT i usług biznesowych zatrudnia ok. 6 mln osób (NASSCOM, dane wtórne — do sprawdzenia)",
+        "Filipiny (IBPAP, IX 2026): przychody sektora IT-BPM 2026 +5% do 42,3 mld USD, zatrudnienie tylko +2,6% do 1,94 mln — przychód rośnie szybciej niż etaty",
+        "Europa Środkowo-Wschodnia, przykład Polski (ABSL): ok. 500 tys. osób w centrach usług biznesowych, ok. 6% PKB (do sprawdzenia w pełnym raporcie 2026); 57% pracodawców nie widzi jeszcze istotnego wpływu automatyzacji na zatrudnienie"
+      ],
+      details: "Kanał, przez który skok możliwości AI trafia do rynku pracy. Najpierw znikają rutynowe zadania biurowe: księgowość, obsługa klienta, testowanie i proste programowanie — czyli dokładnie to, co bogate kraje zlecają do centrów usług w Indiach, na Filipinach i w Europie Środkowo-Wschodniej. Tam szok może być większy niż w USA, bo eksport usług biurowych jest częścią modelu wzrostu tych krajów. W krajach bogatych efekt na razie wygląda punktowo: mniej rekrutacji młodych, wybrane zawody (np. kreatywne), bez masowych zwolnień. Węzeł leży tylko na ścieżce „AI działa” (bramka „Czy firmy zarobią na AI?” → TAK), więc idzie w parze z tańszymi kosztami — Fed może wtedy obniżać stopy bez fali inflacji; strzałka do bramki Fed łączyłaby sprzeczne gałęzie (walidator, niezmiennik 6).",
+      counterargument: "Dane są wczesne i opisowe, nie przyczynowe: część wzrostu bezrobocia absolwentów to więcej osób wchodzących na rynek pracy i praca zdalna. Centra usług mogą przesuwać się w stronę droższych zadań zamiast się kurczyć (na Filipinach przychód na pracownika rośnie), a nowe role z AI mogą wchłonąć część zwolnionych. Tempo w Europie Środkowo-Wschodniej ustalają w dużej mierze zachodnie centrale firm, nie lokalna biurokracja.",
+      sources: [
+        { label: "Stanford Digital Economy Lab – Canaries in the Coal Mine (VIII 2026)", url: "https://digitaleconomy.stanford.edu/news/canariesaug26/" },
+        { label: "NY Fed – rynek pracy świeżych absolwentów", url: "https://newyorkfed.org/research/college-labor-market" },
+        { label: "Business Standard – zatrudnienie w 5 największych firmach IT Indii (FY26)", url: "https://www.business-standard.com/companies/news/top-5-it-cos-net-hiring-down-for-fy26-uncertainties-to-continue-126042301290_1.html" },
+        { label: "Manila Times – IBPAP: przychody szybciej niż etaty (IX 2026)", url: "https://www.manilatimes.net/2026/09/25/business/top-business/it-bpm-revenue-growth-seen-outpacing-job-creation/2432761" },
+        { label: "ABSL – sektor usług biznesowych w liczbach", url: "https://absl.pl/en/sector-in-numbers/" },
+        { label: "Randstad – raport ABSL o talentach 2026", url: "https://www.randstadenterprise.com/insights/randstad-enterprise-insights/3-trends-for-business-services-companies-in-poland/" }
       ]
     },
     {
@@ -1021,11 +1057,19 @@ window.MAP_DATA = {
     },
     {
       source: "skok_produktywnosci",
+      target: "utrata_etatow_biurowych",
+      kind: "drives",
+      strength: "umiarkowana",
+      label: "automatyzacja biurowa",
+      logic: "Przyjmując, że firmy szeroko wdrożą AI → najpierw znikają etaty dla młodych i zlecenia dla centrów usług w Indiach, na Filipinach i w Europie Środkowo-Wschodniej."
+    },
+    {
+      source: "utrata_etatow_biurowych",
       target: "erozja_podatkow_pracy",
       kind: "drives",
       strength: "hipoteza",
-      label: "automatyzacja biurowa",
-      logic: "Szybkie zastępowanie pracy biurowej przez AI przesuwa dochód z płac (PIT i składki) na zyski kapitałowe, opodatkowane niżej i później."
+      label: "mniej płac",
+      logic: "Przyjmując, że etaty biurowe znikają szybciej, niż powstają nowe → dochód przesuwa się z płac (PIT i składki) na zyski kapitałowe, opodatkowane niżej i później."
     },
     {
       source: "luka_roi",

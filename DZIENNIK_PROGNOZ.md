@@ -34,6 +34,7 @@ Stan wyjściowy z pomiaru `02_robocze/pomiar_tygodnia/2026-12-13/` (FRED, Kalshi
 | 9 | Czy produkcja przemysłowa Niemiec za **VI 2027** będzie **niższa r/r** (spadek)? | 2027-09-15 · Eurostat, produkcja przemysłowa DE | −2,6% r/r (X 2026) | `deindustrializacja_ue` (przeciw: `zbrojenia_ue`) | — | 55% | 70% |
 | 10 | Czy Chiny **przywrócą** zaostrzenia eksportu metali ziem rzadkich z X 2025 (bez kolejnego zawieszenia) przed 2027-03-31? | 2027-03-31 · komunikaty MOFCOM, Reuters | zawieszone do 2027-01-10 (komunikat 58/2026) | `surowce_krytyczne` → `deindustrializacja_ue` | — | 20% | 20% |
 | 11 | Czy Chiny ogłoszą **blokadę lub kwarantannę** Tajwanu (oficjalne zatrzymywanie statków handlowych) przed 2027-12-31? | 2028-01-05 · Reuters, AP | brak; szara strefa | `gate_tajwan` TAK → `szok_chipow` | — | 3% | 1% |
+| 12 | Czy w dowolnych 12 miesiącach kończących się do 31 XII 2027 najwyższy wynik w indeksie **Epoch ECI** wzrośnie o **≥ 30 pkt** („szybki rok” AI)? *(dodane 2026-12-14)* | 2028-01-31 · Epoch AI, `eci_scores.csv` (czołówka wg daty wydania modelu) | 172,4 (XI 2026), +15,0 pkt w 12 mies.; rekord od 2023: ok. 24 pkt | `gate_roi` TAK → `utrata_etatow_biurowych` | — | 20% | |
 
 **Jak wypełnić kolumnę „Ty”:** wpisz swoje prawdopodobieństwo **zanim** przeczytasz uzasadnienie Claude’a poniżej. Wpisz je jeszcze dziś, żeby pytania miały tę samą datę startu.
 
@@ -50,6 +51,7 @@ Szacunki z oceny, nie z modelu. Kotwice: stan danych dziś i częstość podobny
 9. **Niemcy na minusie r/r:** trend jest spadkowy, ale niska baza i zamówienia zbrojeniowe mogą dać dodatni odczyt; prawie rzut monetą.
 10. **REE wracają:** poprzedni termin zawieszenia (XI 2026) został przedłużony, a rozmowy USA–Chiny trwają.
 11. **Blokada Tajwanu:** zdarzenie skrajne o ogromnych kosztach dla samych Chin; najbardziej prawdopodobna jest dalsza szara strefa.
+12. **Szybki rok AI (dodane 2026-12-14):** trzeba podwoić zeszłoroczne tempo (+15 pkt). Przyspieszenie badań widać w laboratoriach (METR: ok. 1,9× w Anthropic), ale nie w publicznych danych; przegląd Forecasting Research Institute daje 12% (model trendu) do 36% (zespół modeli AI). Epoch przelicza wyniki wstecz — rozstrzygamy na danych z dnia rozliczenia.
 
 ## Aktualizacje
 *(nowe wiersze: data · nr pytania · nowe prawdopodobieństwo · kto · dlaczego)*
