@@ -541,6 +541,33 @@
     .fc-mode:hover { color: var(--ink); }
     .fc-mode.is-on { background: var(--ink); color: var(--card); }
     .fc-mine { font-size: 11px; color: var(--gray-text); }
+
+    /* ===== Telefon i wąskie ekrany (<= 720 px): zwarty nagłówek, panel jako arkusz od dołu ===== */
+    @supports (height: 100dvh) { body { height: 100dvh; } }
+    /* Gesty dotykowe (przesuwanie, szczypanie) obsługuje d3.zoom, nie przeglądarka */
+    #stage { touch-action: none; }
+    @media (max-width: 720px) {
+      header { grid-template-columns: 1fr auto; padding: 8px 12px; gap: 6px 8px; }
+      header h1 { font-size: 13px; white-space: nowrap; }
+      .hdr-center { justify-self: end; gap: 6px; }
+      .legend-tab { padding: 3px 8px; font-size: 11.5px; }
+      .fc-count { display: none; }
+      .hdr-actions { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; }
+      .prob-legend { font-size: 10px; }
+      #drawer {
+        top: auto; left: 8px; right: 8px; bottom: 8px;
+        width: auto; max-width: none; max-height: 62vh;
+        padding: 14px 16px;
+        transform: translateY(calc(100% + 16px));
+        box-shadow: 0 -4px 18px rgba(22, 22, 21, 0.12);
+      }
+      #drawer.open { transform: translateY(0); }
+      #bottom-meta .hdr-updated { display: none; }
+      #zoom-ctrl { left: 10px; bottom: 10px; }
+      #zoom-ctrl button { padding: 6px 9px; font-size: 12px; }
+    }
+    /* Ekran dotykowy: brak najechania, więc dymek tylko by zasłaniał — szczegóły po stuknięciu */
+    @media (hover: none) { #tooltip { display: none; } }
   </style>
 </head>
 <body>
@@ -877,7 +904,7 @@
       let currentTransform = d3.zoomIdentity;
       let userMovedCamera = false;
       const zoomPctEl = document.getElementById("zoom-pct");
-      const zoom = d3.zoom().scaleExtent([0.4, 2.5]).on("zoom", (ev) => {
+      const zoom = d3.zoom().scaleExtent([0.12, 2.5]).on("zoom", (ev) => {
         if (ev.sourceEvent) userMovedCamera = true;
         currentTransform = ev.transform;
         viewport.attr("transform", ev.transform);
@@ -1489,7 +1516,8 @@
         const botPad = botLoops ? 42 + botLoops * 20 + 24 : 58;
         const minYb = Math.min(...ys) - topPad, maxYb = Math.max(...ys) + botPad;
         const gw = Math.max(1, maxXb - minXb), gh = Math.max(1, maxYb - minYb);
-        const sc = Math.min(1.25, Math.max(0.45, Math.min(availW / gw, h / gh) * 0.94));
+        // Phone: allow the whole map to fit (overview), then pinch-zoom; desktop keeps the readability floor
+        const sc = Math.min(1.25, Math.max(w <= 720 ? 0.12 : 0.45, Math.min(availW / gw, h / gh) * 0.94));
         const t = d3.zoomIdentity.translate((availW - gw * sc) / 2 - minXb * sc, (h - gh * sc) / 2 - minYb * sc).scale(sc);
         userMovedCamera = false;
         animate ? svg.transition().duration(320).ease(d3.easeCubicOut).call(zoom.transform, t) : svg.call(zoom.transform, t);
@@ -1824,7 +1852,13 @@
           window.location.reload();
         }
       });
-      window.addEventListener("resize", () => fitView(false));
+      // Refit only when the width changes: on phones the address bar hides/shows while scrolling (height-only resize)
+      let lastW = window.innerWidth;
+      window.addEventListener("resize", () => {
+        if (window.innerWidth === lastW) return;
+        lastW = window.innerWidth;
+        fitView(false);
+      });
 
       updateStyles();
       fitView(false);

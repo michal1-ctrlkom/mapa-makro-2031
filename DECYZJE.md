@@ -2,6 +2,11 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Mapa działa na telefonie
+- **Zmiana (tylko `index.html`):** poniżej 720 px zwarty nagłówek w 2 wierszach; panel szczegółów jako arkusz od dołu (zamiast panelu z boku); start na całej mapie (minimalne powiększenie 12% zamiast 40–45%), dalej przesuwanie i szczypanie palcami (d3.zoom, `touch-action: none`); dymki wyłączone na ekranach dotykowych (szczegóły po stuknięciu); wysokość `100dvh`.
+- **Poprawka błędu:** zmiana rozmiaru okna resetowała widok — na telefonie pasek adresu chowa się przy przewijaniu, więc mapa skakała do „Całość”. Teraz widok dopasowuje się tylko przy zmianie szerokości.
+- **Ograniczenie:** w pionie cała mapa jest bardzo mała (23%) — to przegląd, czytanie wymaga przybliżenia albo obrócenia telefonu.
+
 ## 2026-12-14 — Soczewka K2: presja polityczna na Fed
 - **Powód:** bramkę Fed przechylały koszt długu, demografia i inflacja, ale nie polityka — choć to temat TOP 1 w Trending News (soczewka „kogo brakuje”).
 - **Fakty sprawdzone przed wpisem:** Warsh szefem Fed od 22 V 2026 (CNBC, Al Jazeera); Sąd Najwyższy, Trump v. Cook (29 VI 2026, 5:4) — odwołanie gubernator nieważne bez przyczyny i wysłuchania (SCOTUSblog); FOMC 9 XII 2026 podniósł stopy do 4,00–4,25% głosami 12:0 (oficjalny komunikat Fed, sprawdzony na federalreserve.gov).
