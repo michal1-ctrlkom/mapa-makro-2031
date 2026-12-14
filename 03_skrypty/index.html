@@ -107,7 +107,7 @@
     .prob-sw.s1 { background: #faf9f4; }
     .prob-sw.s2 { background: #b4b2a8; }
     .prob-sw.s3 { background: #68665e; }
-    .prob-legend, #btn-details { white-space: nowrap; }
+    .prob-legend { white-space: nowrap; }
     .sig-lbl { margin-right: 4px; }
     .sig-dots { margin-right: 5px; color: var(--ink); vertical-align: -1px; flex: none; }
     .card-dot-on { fill: var(--ink); }
@@ -621,7 +621,6 @@
       <button class="legend-tab tab-ai" id="tab-ai" title="Pobierz całą mapę jako plik dla AI (po angielsku, ze źródłami i linkami): wrzuć go do ChatGPT, Claude’a lub Gemini i rozmawiaj o mapie. Plik powstaje w przeglądarce, nic nie jest wysyłane."><span class="ai-ico" aria-hidden="true">↓</span>Dla AI</button>
     </div>
     <div class="hdr-actions">
-      <button class="btn" id="btn-details" style="display:none;">Szczegóły efektu</button>
       <span class="prob-legend" id="sig-legend" title="Kwadraciki przy scenariuszu to jego sygnały: objawy, które powinno być widać w danych (FRED / Eurostat / Kalshi), gdyby scenariusz nadchodził. Pełny = objaw widać dziś, pusty = nie widać; obok liczba, np. 3/5. To nie jest prawdopodobieństwo. Kliknij scenariusz, żeby zobaczyć szczegóły i jak często każdy objaw świecił się w przeszłości."><span class="sig-lbl">sygnały</span><svg class="sig-dots" width="18" height="8" aria-hidden="true"><rect x="0.5" y="0.5" width="7" height="7" fill="currentColor"/><rect x="10.5" y="0.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1"/></svg><span id="sig-legend-txt">objaw jest / brak</span></span>
     </div>
   </header>
@@ -1492,7 +1491,6 @@
         const showMedia = state.hlMedia;
 
         svg.classed("has-selection", hasSel);
-        document.getElementById("btn-details").style.display = hasSel ? "inline-block" : "none";
         document.getElementById("tab-media").classList.toggle("is-on", showMedia);
         mediaRegion.classed("is-on", showMedia);
 
@@ -1791,8 +1789,11 @@
 
       function selectOutcome(outcomeId) {
         state.selectedOutcome = outcomeId;
-        if (!state.selectedOutcome && state.drawer && outcomeIds.has(state.drawer.id)) state.drawer = null;
+        // Selecting a scenario opens its details at once, like any other node (no separate "Szczegóły efektu" button)
+        if (state.selectedOutcome) state.drawer = { kind: "node", id: state.selectedOutcome };
+        else if (state.drawer && outcomeIds.has(state.drawer.id)) state.drawer = null;
         updateStyles();
+        if (state.selectedOutcome) ensureVisibleForDrawer("node", state.selectedOutcome);
         // Keep camera completely still on selection; only reset to center on deselect if the user moved/zoomed it
         if (!state.selectedOutcome && userMovedCamera) fitView(true);
       }
@@ -1812,7 +1813,6 @@
         state.hlMedia = !state.hlMedia;
         updateStyles();
       };
-      document.getElementById("btn-details").onclick = () => { if (state.selectedOutcome) toggleDrawer("node", state.selectedOutcome); };
       document.getElementById("btn-reload").onclick = () => window.location.reload();
       document.getElementById("btn-close").onclick = () => { state.drawer = null; updateStyles(); };
       document.getElementById("btn-zin").onclick = () => zoomBy(1.22);

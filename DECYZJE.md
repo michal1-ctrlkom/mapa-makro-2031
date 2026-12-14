@@ -2,6 +2,10 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Kliknięcie scenariusza od razu otwiera szczegóły
+- **Uwaga użytkownika:** osobny przycisk „Szczegóły efektu” był bez sensu — inne węzły otwierają panel od kliknięcia.
+- **Decyzja:** kliknięcie scenariusza (kafelka, kropki albo klawisza 1–6) podświetla jego drogi i od razu otwiera panel z boku; przycisk usunięty. Ponowne kliknięcie lub klik w tło zamyka wszystko; Esc zamyka najpierw panel.
+
 ## 2026-12-14 — Sygnały jako podpisane kwadraciki; krótsze okno startowe
 - **Uwaga użytkownika:** kółka sygnałów wyglądały jak kropki węzłów mapy (sugerowały związek, którego nie ma); okno „Jak czytać” to ściana tekstu.
 - **Decyzja:** sygnały to kwadraciki z podpisem „sygnały ■■□■□ 3/5” (kółka zostają tylko dla węzłów). Okno startowe: 5 linijek po jednym zdaniu + jedna linijka zastrzeżenia; szczegóły są w panelu po kliknięciu.
