@@ -2,6 +2,14 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Audyt B1–B6: mniej węzłów, drugi scenariusz UE, siła strzałek
+- **B1 oś Tempo usunięta** (`spowolnienie`, `lobbing_agi`, `gate_chiny`): opis był sprzeczny, scenariusz dublował „Płaską dekadę”, nie miał pomiaru i stał na hipotezie lobbingu. `blokada_asml → wojna_open_weight` zastępuje bramkę Chin.
+- **B2 drugi scenariusz UE** `adaptacja_ue` bez bramki (UE nie ma neutralnego wyzwalacza; reguła „wyzwalacz albo przechył”); tautologiczny `ucieczka_kapitalu_ue` usunięty. Sygnały: te same serie produkcji co deindustrializacja, czytane odwrotnie (dziś 0/3). Karty scenariuszy grupują się po rodzinie.
+- **B3/B4** usunięte `protesty_nimby`, `surowce → luka_roi` i pętla `dodruk → luka_roi` (niepewny znak).
+- **B5** bramka ROI pyta o adopcję („Czy firmy zarobią na AI?”) — zwrot wynika z adopcji, nie odwrotnie.
+- **B6 siła na każdej strzałce** (`silna | umiarkowana | hipoteza`), pełna skala na życzenie użytkownika z warunkiem: hipoteza = linia włoskowata, silna tylko trochę grubsza od zwykłej. Walidator wymaga pola (test negatywny przechodzi).
+- **Stan:** 27 węzłów, 44 relacje, 3 pętle; 7/7 niezmienników.
+
 ## 2026-12-14 — Audyt A1–A6 wdrożony: wyzwalacze vs przechyły w bramkach
 - **Powód:** niezależny audyt (Gemini 4 Neon) i weryfikacja Claude’a wykazały, że presje kierunkowe w `gate_fed` wspierały obie odpowiedzi bramki — scenariusze kryzysowe nie miały żadnego hamulca.
 - **Rozwiązanie:** dług → dodruk (`drives`), demografia ┤ recesja, nowy fakt `lepka_inflacja` (→ recesja, ┤ dodruk); w bramce Fed zostały wyzwalacze (krach, szok chipowy). Usunięta pętla recesja → dług (wątpliwy znak w obu wersjach). Tajwan hamuje płaską dekadę zamiast podwójnie AI-scenariusz; poprawiona arytmetyka długu; jedna miara PKB (r/r) w sygnałach (skrypt pomiaru + `data.js`: AI stabilizuje dług 1/3 → 0,5/3); etykieta „Monopol TSMC na Tajwanie”.

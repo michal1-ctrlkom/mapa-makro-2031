@@ -4,7 +4,7 @@
 > **Jedyne źródło danych grafu:** `03_skrypty/data.js`
 
 ## Gdzie jesteśmy teraz
-- **Wersja 2.1 (po audycie A1–A6, na `main`, opublikowana 2026-12-14):** 11 faktów, 10 mechanizmów, 4 bramki (`gate_roi`, `gate_chiny`, `gate_tajwan`, `gate_fed`), 6 scenariuszy i 4 pętle zwrotne → **31 węzłów, 52 relacje** w `03_skrypty/data.js`, `validate.js` 7/7 OK.
+- **Wersja 2.2 (po audycie B1–B6, gałąź `naprawy/audyt-b`):** 11 faktów, 7 mechanizmów, 3 bramki (`gate_roi`, `gate_tajwan`, `gate_fed`), 6 scenariuszy (4 USA + 2 UE, bez osi Tempo) i 3 pętle zwrotne → **27 węzłów, 44 relacje** w `03_skrypty/data.js`; każda strzałka ma siłę (silna / umiarkowana / hipoteza); `validate.js` 7/7 OK.
 - **Raport spójności (2026-12-13):** [`raport_spojnosci_2026-12-13.md`](raport_spojnosci_2026-12-13.md) — weryfikacja faktów, logiki i warstwy pomiaru oraz plan napraw w 6 etapach (lista zadań w sekcji 6 raportu).
 - **Etap 0 i 1 zrobione i opublikowane (merge do `main`, 2026-12-13):** poprawione fakty i źródła, `prob` zastąpione polem `signals` (sygnały dziś, nie prawdopodobieństwo) i polem `family` (USA wyklucza się / UE / Tempo), sygnały przeliczone na nowych definicjach.
 - **Etap 2 zrobiony i opublikowany (merge do `main`, 2026-12-13):** dług, demografia i szok chipowy wchodzą do bramki `gate_fed` zamiast bezpośrednio do `dodruk_usd` → recesja i dodruk mają po 18 węzłów w stożku przyczyn (było 17 vs 18, a dodruk omijał bramkę). Usunięty dubel `protesty_nimby ┤ skok_produktywnosci` → **30 węzłów, 51 relacji**.
@@ -12,8 +12,8 @@
 - **Twoje prognozy wpisane (2026-12-14)** w kolumnie „Ty”.
 - **Okno „Twoje prognozy” (na `main`, opublikowane 2026-12-14):** pytania z dziennika w `data.js` (`forecasts`), panel na stronie z suwakiem, odsłanianiem Claude’a i rynku po zapisie oraz wynikiem Briera.
 - **Okno prognoz „najpierw Claude” + ostre granice pasów (na `main`, opublikowane 2026-12-14).**
-- **Audyt połączeń (2026-12-14):** [`audyt_polaczen_2026-12-14.md`](audyt_polaczen_2026-12-14.md) — niezależna recenzja (Gemini 4 Neon) + weryfikacja Claude’a: 6 błędów potwierdzonych (A1–A6, **wdrożone**), 6 decyzji do podjęcia (B1–B6).
-- **📍 Następny krok:** Etap 3 (ostrzeżenia walidatora o źródłach i etykietach). Otwarte pytanie: czy `spowolnienie` potrzebuje własnej bramki.
+- **Audyt połączeń (2026-12-14):** [`audyt_polaczen_2026-12-14.md`](audyt_polaczen_2026-12-14.md) — niezależna recenzja (Gemini 4 Neon) + weryfikacja Claude’a: 6 błędów potwierdzonych (A1–A6, **wdrożone**) i 6 decyzji (B1–B6, **wdrożone**).
+- **📍 Następny krok:** Etap 3 (ostrzeżenia walidatora o źródłach i etykietach). (Pytanie o bramkę dla `spowolnienie` zamknięte: oś Tempo usunięta w B1.)
 
 ## Kolejka pozostałych tematów (otwieramy dopiero, gdy wynikną z grafu)
 - **Polityka wewnętrzna** *(granice możliwych reform w USA i UE)*

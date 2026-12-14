@@ -24,6 +24,7 @@ const warnings = [];
 const nodeById = new Map(graph.nodes.map((n) => [n.id, n]));
 const validRoles = new Set(["fact", "mechanism", "gate", "outcome"]);
 const validKinds = new Set(["drives", "blocks", "branch", "feedback"]);
+const validStrengths = new Set(["silna", "umiarkowana", "hipoteza"]);
 
 // 0. Schema & duplicates
 const edgeKeys = new Set();
@@ -42,6 +43,12 @@ for (const e of graph.edges) {
   const key = `${e.source}|${e.target}|${e.kind}`;
   if (edgeKeys.has(key)) errors.push(`Duplikat krawedzi: ${key}`);
   edgeKeys.add(key);
+  // Strength (audyt 2026-12-14, B6): every causal edge says how solid it is; a branch is an answer, not a force
+  if (e.kind === "branch") {
+    if ("strength" in e) errors.push(`Sila: galaz ${e.source} -> ${e.target} nie ma pola strength (to odpowiedz bramki, nie sila).`);
+  } else if (!validStrengths.has(e.strength)) {
+    errors.push(`Sila: ${e.source} -> ${e.target} musi miec strength: silna | umiarkowana | hipoteza.`);
+  }
 }
 
 const dagOut = new Map(graph.nodes.map((n) => [n.id, []]));

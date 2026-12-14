@@ -19,7 +19,6 @@ window.MAP_DATA = {
           gate_fed: 1.0,
           nadwyzka_chin: 0.62,
           wojna_open_weight: 0.59,
-          lobbing_agi: 0.58,
           zbrojenia_ue: 0.54,
           skok_produktywnosci: 0.50,
           surowce_krytyczne: 0.45,
@@ -31,7 +30,6 @@ window.MAP_DATA = {
           gate_fed: "3,01× · 57,3 tys. (Warsh 6,29×)",
           nadwyzka_chin: "1,20× · 10,6 tys.",
           wojna_open_weight: "1,04× · 25,5 tys.",
-          lobbing_agi: "1,08× · 14,3 tys.",
           zbrojenia_ue: "0,96× · 23,6 tys.",
           skok_produktywnosci: "1,18× · 2,2 tys.",
           surowce_krytyczne: "0,89× · 13,2 tys.",
@@ -44,8 +42,7 @@ window.MAP_DATA = {
   },
   families: {
     usa_ai: { label: "USA: AI i dług", short: "USA", note: "Cztery scenariusze tej rodziny wykluczają się — spełni się najwyżej jeden." },
-    ue: { label: "Unia Europejska", short: "UE", note: "Oś regionalna — może zajść równolegle ze scenariuszami USA." },
-    tempo: { label: "Tempo wyścigu AI", short: "TEMPO", note: "Osobna oś: tempo rozbudowy AI, nie wynik makro — może zajść razem z innymi scenariuszami." }
+    ue: { label: "Unia Europejska", short: "UE", note: "Dwa scenariusze tej rodziny wykluczają się; oś regionalna może zajść równolegle ze scenariuszami USA." }
   },
   forecasts: {
     created: "2026-12-13",
@@ -238,7 +235,7 @@ window.MAP_DATA = {
         "NERC (2024): czas oczekiwania na duży transformator 80–210 tyg. (średnio ~120 tyg.); kolejki przyłączeniowe 4–7 lat (szacunek)",
         "Asymetria: Chiny mają ~60% światowych mocy produkcji transformatorów (szacunek przypisywany IEA, podawany przez źródła chińskie — do potwierdzenia) i sieci UHV"
       ],
-      details: "Zegar krzemu (nowa generacja GPU co 1–2 lata) zderza się z zegarem miedzi i stali. Megaklastry treningowe uciekają na tani gaz (Teksas, Zatoka Perska — co dodatkowo konkuruje o amerykański LNG z Europą), ale w gęstych hubach USA i UE (gdzie kluczowa jest suwerenność danych i przepisy) przesył i transformatory stanowią twarde wąskie gardło. Niedobór mocy działa dwojako: chroni marże tych, którzy już mają przyłącza (stąd strzałka do spowolnienia), a podnosi koszty nowych projektów (stąd strzałka do luki ROI) — który efekt przeważy, zależy od tego, kto zdążył się podłączyć.",
+      details: "Zegar krzemu (nowa generacja GPU co 1–2 lata) zderza się z zegarem miedzi i stali. Megaklastry treningowe uciekają na tani gaz (Teksas, Zatoka Perska — co dodatkowo konkuruje o amerykański LNG z Europą), ale w gęstych hubach USA i UE (gdzie kluczowa jest suwerenność danych i przepisy) przesył i transformatory stanowią twarde wąskie gardło. Niedobór mocy podnosi koszty nowych projektów (stąd strzałka do luki ROI), a wyższe rachunki za prąd, pobór wody i hałas wywołują lokalne protesty (NIMBY), które blokują pozwolenia na hale i linie przesyłowe w USA i UE.",
       counterargument: "Sieci, transformatory i elektrownie pracują 30–50 lat; ekspansja wydajnych ASIC/TPU, optymalizacja modeli oraz szybkie OZE z magazynami bateryjnymi (BESS) i kapitał Zatoki (ZEA/Arabia Saudyjska) częściowo omijają kolejkę sieciową.",
       sources: [
         { label: "IEA – Energy and AI", url: "https://www.iea.org/reports/energy-and-ai" },
@@ -408,37 +405,6 @@ window.MAP_DATA = {
 
     /* ================= MECHANIZMY (role: "mechanism", jednokierunkowe) ================= */
     {
-      id: "protesty_nimby",
-      label: "Protesty NIMBY blokują hale",
-      domain: "polityka",
-      role: "mechanism",
-      hover: "Wyższe rachunki za prąd, pobór wody i hałas wywołują lokalne blokady pozwoleń na hale i przesył w USA i UE.",
-      metrics: [
-        "Zjawisko rosnące w 2025–2026 w gęstych hubach USA i UE (szczegółowe statystyki blokad do weryfikacji)"
-      ],
-      details: "Mieszkańcy gęstych regionów USA i Europy coraz częściej blokują pozwolenia na nowe centra danych, stacje transformatorowe i linie przesyłowe, wydłużając harmonogramy i podnosząc koszty budowy.",
-      counterargument: "Samorządy w biedniejszych regionach wciąż chętnie przyjmują hale dla podatków, a rządy centralne mogą wprowadzać specustawy.",
-      sources: [
-        { label: "IEA – Energy and AI (Grid & Siting)", url: "https://www.iea.org/reports/energy-and-ai" }
-      ]
-    },
-    {
-      id: "lobbing_agi",
-      label: "Lobbing lękiem AGI o licencje",
-      domain: "polityka",
-      role: "mechanism",
-      hover: "Hipoteza: część laboratoriów podkręca wizję ryzyka AGI, próbując wywalczyć progi licencyjne przeciw open-source (choć kurs USA 2025–26 jest deregulacyjny).",
-      metrics: [
-        "Hipoteza o motywacjach, bez twardego dowodu: źródło (Anthropic RSP) opisuje dobrowolne zobowiązania firmy, a nie lobbing za licencjami",
-        "Kontekst: deregulacyjny AI Action Plan w USA (2025–26)"
-      ],
-      details: "W dylemacie więźnia liderzy próbują zastąpić samodzielne zwalnianie zewnętrznymi progami bezpieczeństwa. Na dziś jest to najsłabszy wektor na mapie, bo administracja USA i część UE w 2025–2026 skłaniają się ku deregulacji w imię wyścigu z Chinami.",
-      counterargument: "Bez głośnego incydentu bezpieczeństwa lub fali zwolnień białych kołnierzyków Waszyngton nie wprowadzi realnego hamulca na własnych liderów AI.",
-      sources: [
-        { label: "Anthropic Responsible Scaling Policy", url: "https://www.anthropic.com/responsible-scaling-policy" }
-      ]
-    },
-    {
       id: "skok_produktywnosci",
       label: "Skok produktywności w firmach",
       domain: "rynek",
@@ -538,21 +504,6 @@ window.MAP_DATA = {
       ]
     },
     {
-      id: "ucieczka_kapitalu_ue",
-      label: "Ucieczka fabryk z UE",
-      domain: "rynek",
-      role: "mechanism",
-      hover: "Przemysł energochłonny ucieka z drogiej Europy do USA i Azji, a prostsze podwykonawstwo dla Niemiec przesuwa się z Polski dalej (np. do Turcji).",
-      metrics: [
-        "Przenoszenie CapEx przemysłowego (chemia, stal) z UE w stronę USA (tańszy prąd) i Azji; kompresja marż europejskich poddostawców"
-      ],
-      details: "Wysokie ceny prądu w UE (dodatkowo podbijane konkurencją amerykańskich centrów AI o amerykański LNG) oraz wolne regulacje wypychają nowe inwestycje przemysłowe poza Europę, ściskając marże firm w Europie Środkowej.",
-      counterargument: "W razie dużego kryzysu w USA lub silnego zwrotu politycznego w UE część kapitału wraca do strefy euro (jak w epizodach „Sell America” w 2025 r.).",
-      sources: [
-        { label: "European Commission – Draghi Report (2024)", url: "https://commission.europa.eu/" }
-      ]
-    },
-    {
       id: "szok_chipow",
       label: "Szok podażowy chipów i inflacja",
       domain: "geopolityka",
@@ -571,32 +522,17 @@ window.MAP_DATA = {
     /* ================= BRAMKI WARUNKOWE (role: "gate", romb „JESLI”) ================= */
     {
       id: "gate_roi",
-      label: "Czy ROI wyprzedzi amortyzację?",
+      label: "Czy firmy zarobią na AI?",
       domain: "rynek",
       role: "gate",
-      hover: "Główny zakład 2026–2029: czy przychody z AI pokryją CapEx, dadzą płaską dekadę bez krachu, czy wywołają falę odpisów?",
+      hover: "Główny zakład 2026–2029: czy firmy wdrożą AI na tyle szeroko, by przychody pokryły CapEx, czy adopcja będzie powolna albo spóźniona?",
       metrics: [
-        "3 możliwe ścieżki zamiast fałszywej binarki: szybki zwrot / płaska dekada (muddle-through) / luka ROI i krach"
+        "3 ścieżki zamiast fałszywej binarki: szeroka adopcja / wolna adopcja (płaska dekada) / opóźniony zwrot i luka ROI"
       ],
-      details: "Z tego samego faktu gigantycznego CapEx mogą wyniknąć trzy różne reżimy: skok produktywności, wieloletnia stagnacja stóp zwrotu (ROI ≈ koszt kapitału) albo ostre załamanie nakładów.",
+      details: "Zwrot z AI nie poprzedza produktywności, tylko z niej wynika: najpierw firmy muszą przebudować procesy i zapłacić za AI, dopiero potem rosną przychody dostawców. Z tego samego CapEx mogą więc wyniknąć trzy reżimy: szeroka adopcja i skok produktywności, wolna adopcja (ROI ≈ koszt kapitału) albo spóźniony zwrot i fala odpisów.",
       counterargument: "Możliwa jest też sekwencja w czasie: najpierw korekta inwestorów CapEx (2027–2029), a potem boom adopcji na tanich, odpisanych halach (2029+).",
       sources: [
         { label: "IMF – AI and Productivity Analysis", url: "https://www.imf.org/en/Topics/Artificial-Intelligence" }
-      ]
-    },
-    {
-      id: "gate_chiny",
-      label: "Czy USA utrzymają kontrolę chipów?",
-      domain: "geopolityka",
-      role: "gate",
-      hover: "Pierwsza fala tanich modeli open-weight już zaszła (2025–26), więc pytanie dotyczy kolejnej generacji: czy kontrola eksportu USA utrzyma przewagę sprzętową w 2027–2029, czy obejścia (H200, prototyp EUV) ją zniwelują?",
-      metrics: [
-        "Rozstrzygnięcie 2026–2029: twarda polityka kontroli USA vs nieszczelność (H200) i komodytyzacja modeli frontier"
-      ],
-      details: "Ponieważ pierwsza fala cięć cen API przez open-weight już zaszła w 2025–2026, właściwym pytaniem na 2027–2029 jest to, czy Waszyngton utrzyma realną przewagę sprzętową na kolejnej generacji modeli i agentów.",
-      counterargument: "Wewnętrzna deflacja i kryzys nieruchomości w Chinach mogą ograniczyć budżety Pekinu na subsydia AI niezależnie od polityki USA.",
-      sources: [
-        { label: "RAND – Semiconductor Export Controls", url: "https://www.rand.org/" }
       ]
     },
     {
@@ -608,7 +544,7 @@ window.MAP_DATA = {
       metrics: [
         "Horyzont największego napięcia (analizy obronne USA): 2027–2030"
       ],
-      details: "Ciągłość dostaw z TSMC jest warunkiem koniecznym skalowania AI (nie przyczyną spowolnienia). Blokada lub ostra kwarantanna natychmiast uruchamia globalny szok podażowy i inflacyjny.",
+      details: "Ciągłość dostaw z TSMC jest warunkiem koniecznym skalowania AI. Blokada lub ostra kwarantanna natychmiast uruchamia globalny szok podażowy i inflacyjny.",
       counterargument: "Najbardziej prawdopodobny wariant pośredni to przewlekła szara strefa (cła, wyższe ubezpieczenia morskie, incydenty bez pełnej blokady).",
       sources: [
         { label: "RAND – Taiwan & Semiconductor Risk", url: "https://www.rand.org/" }
@@ -631,29 +567,6 @@ window.MAP_DATA = {
     },
 
     /* ================= SCENARIUSZE KONCOWE (role: "outcome", 6 wynikow) ================= */
-    {
-      id: "spowolnienie",
-      label: "Kontrolowane spowolnienie AI",
-      domain: "geopolityka",
-      role: "outcome",
-      horizon: "~2029",
-      family: "tempo",
-      signals: null,
-      consequences: [
-        "Dłuższy cykl życia GPU",
-        "Stabilne marże gigantów AI",
-        "Wolniejszy wzrost bez krachu"
-      ],
-      hover: "Fizyczny limit sieci w USA połączony ze skuteczną barierą chipową wobec Chin i ewentualnymi limitami tempa chroni przed krachem.",
-      metrics: [
-        "Wymaga jednoczesnego hamowania po stronie USA (sieci/regulacje) i Chin (skuteczna kontrola chipów)"
-      ],
-      details: "Scenariusz miękkiego lądowania: ograniczenia mocy energetycznych i utrzymana bariera sprzętowa wobec Chin pozwalają rozciągnąć nakłady w czasie i uniknąć nagłego załamania marż.",
-      counterargument: "Deregulacyjny kurs USA (2025–2026) i tanie modele open-weight mocno utrudniają zsynchronizowane spowolnienie obu stron.",
-      sources: [
-        { label: "Anthropic RSP", url: "https://www.anthropic.com/responsible-scaling-policy" }
-      ]
-    },
     {
       id: "ai_splaca_dlug",
       label: "AI stabilizuje dług USA",
@@ -877,6 +790,55 @@ window.MAP_DATA = {
       ]
     },
     {
+      id: "adaptacja_ue",
+      label: "Adaptacja przemysłu UE",
+      domain: "geopolityka",
+      role: "outcome",
+      horizon: "~2030",
+      family: "ue",
+      signals: {
+        "lit": 0,
+        "of": 3,
+        "date": "2026-12-13",
+        "items": [
+          {
+            "name": "Produkcja Niemiec rośnie",
+            "value": "-2,6% r/r (2026-10)",
+            "threshold": "> 0% r/r",
+            "state": 0
+          },
+          {
+            "name": "Produkcja strefy euro rośnie",
+            "value": "-0,9% r/r (2026-09)",
+            "threshold": "> 0% r/r",
+            "state": 0
+          },
+          {
+            "name": "Chemia energochłonna odbija",
+            "value": "indeks 78,0 (2021 = 100), -0,8% r/r (2026-09)",
+            "threshold": "> 0% r/r",
+            "state": 0
+          }
+        ]
+      },
+      consequences: [
+        "Rośnie przemysł obronny i sieciowy",
+        "Chemia energochłonna dalej się kurczy",
+        "Wyższe zadłużenie państw UE"
+      ],
+      hover: "Zbrojenia, inwestycje w sieci i tanie AI pozwalają przemysłowi UE zmienić profil zamiast zniknąć — mimo drogiego prądu i chińskiego dumpingu.",
+      metrics: [
+        "Impuls fiskalny: Niemcy 500 mld EUR na 12 lat + obronność >1% PKB poza hamulcem długu; UE SAFE 150 mld EUR (źródła w węźle „Fiskalny zwrot zbrojeniowy UE”)",
+        "Sygnały to kierunek produkcji przemysłowej — te same serie co w deindustrializacji, czytane odwrotnie (wzrost r/r zamiast spadku)"
+      ],
+      details: "Scenariusz przeciwny do deindustrializacji: przemysł UE nie znika, tylko zmienia profil. Część energochłonnej produkcji odchodzi, ale popyt zbrojeniowy, modernizacja sieci i tanie modele AI podtrzymują przemysł obronny, maszynowy i automatykę. Oba scenariusze UE wykluczają się — o tym, który się spełnia, mówi kierunek produkcji przemysłowej.",
+      counterargument: "Pieniądze zbrojeniowe mogą wyciec do importu spoza UE, a bez taniego prądu odbicie obejmie tylko wąskie nisze.",
+      sources: [
+        { label: "European Commission – SAFE Instrument", url: "https://commission.europa.eu/" },
+        { label: "Bruegel – European Competitiveness", url: "https://www.bruegel.org/" }
+      ]
+    },
+    {
       id: "deindustrializacja_ue",
       label: "Deindustrializacja i margines UE",
       domain: "geopolityka",
@@ -931,6 +893,7 @@ window.MAP_DATA = {
       source: "boom_gpu",
       target: "gate_roi",
       kind: "drives",
+      strength: "silna",
       label: "fala inwestycji GPU",
       logic: "Gigantyczne nakłady na starzejące się GPU otwierają wyścig o realny zwrot z inwestycji."
     },
@@ -938,62 +901,23 @@ window.MAP_DATA = {
       source: "boom_gpu",
       target: "kredyt_prywatny",
       kind: "drives",
+      strength: "silna",
       label: "dług w SPV",
       logic: "Skala CapEx (~700+ mld USD/rok) wypycha finansowanie hal z gotówki Big Tech do pozabilansowych SPV i private credit."
     },
     {
-      source: "boom_gpu",
-      target: "lobbing_agi",
-      kind: "drives",
-      label: "narracja ryzyka AGI",
-      logic: "Część laboratoriów AI próbuje wykorzystać lęk przed AGI jako argument za licencjami chroniącymi ich pozycję."
-    },
-    {
-      source: "bariera_energii",
-      target: "protesty_nimby",
-      kind: "drives",
-      label: "wyższe rachunki prądu",
-      logic: "Obciążenie lokalnych sieci w hubach danych podbija rachunki mieszkańców i wywołuje protesty NIMBY."
-    },
-    {
       source: "bariera_energii",
       target: "luka_roi",
       kind: "drives",
+      strength: "umiarkowana",
       label: "droższe obejścia sieci",
       logic: "Brak transformatorów (2,5–3+ lata) zmusza Big Tech do drogiego własnego gazu, co ściska marże hal."
-    },
-    {
-      source: "bariera_energii",
-      target: "spowolnienie",
-      kind: "drives",
-      label: "fizyczny limit mocy",
-      logic: "Kolejki przyłączeniowe (4–7 lat) i brak transformatorów naturalnie ograniczają tempo rozbudowy w USA."
-    },
-    {
-      source: "bariera_energii",
-      target: "ucieczka_kapitalu_ue",
-      kind: "drives",
-      label: "konkurencja o LNG",
-      logic: "Amerykańskie turbiny gazowe dla hal AI konkurują o ten sam amerykański gaz/LNG co Europa, utrwalając wysokie koszty w UE."
-    },
-    {
-      source: "protesty_nimby",
-      target: "luka_roi",
-      kind: "drives",
-      label: "blokady budów",
-      logic: "Lokalny opór blokuje pozwolenia na hale i przesył, opóźniając uruchomienie mocy i zwrot z inwestycji."
-    },
-    {
-      source: "lobbing_agi",
-      target: "spowolnienie",
-      kind: "drives",
-      label: "ewentualna fosa regulacyjna",
-      logic: "Gdyby lobbing za licencjami przełamał obecny kurs deregulacyjny USA, giganci zyskaliby regulacyjny hamulec tempa."
     },
     {
       source: "skok_produktywnosci",
       target: "ai_splaca_dlug",
       kind: "drives",
+      strength: "umiarkowana",
       label: "wyższy PKB",
       logic: "Szeroki wzrost produktywności w firmach i administracji podnosi PKB, pomagając wyhamować wzrost długu/PKB."
     },
@@ -1001,6 +925,7 @@ window.MAP_DATA = {
       source: "skok_produktywnosci",
       target: "erozja_podatkow_pracy",
       kind: "drives",
+      strength: "hipoteza",
       label: "automatyzacja biurowa",
       logic: "Szybkie zastępowanie pracy biurowej przez AI przesuwa dochód z płac (PIT i składki) na zyski kapitałowe, opodatkowane niżej i później."
     },
@@ -1008,6 +933,7 @@ window.MAP_DATA = {
       source: "luka_roi",
       target: "kredyt_prywatny",
       kind: "drives",
+      strength: "umiarkowana",
       label: "stres w SPV",
       logic: "Opóźnione przychody z hal AI podważają spłacalność lewarowanych SPV i wywołują napięcia w funduszach private credit."
     },
@@ -1015,6 +941,7 @@ window.MAP_DATA = {
       source: "pulapka_dlugu",
       target: "kredyt_prywatny",
       kind: "drives",
+      strength: "umiarkowana",
       label: "drogi kapitał",
       logic: "Wysokie rentowności obligacji USA i zwijanie carry trade podnoszą koszt finansowania w niepłynnych NBFI."
     },
@@ -1022,6 +949,7 @@ window.MAP_DATA = {
       source: "kredyt_prywatny",
       target: "krach_capex",
       kind: "drives",
+      strength: "umiarkowana",
       label: "zamrożenie kredytu",
       logic: "Zaciśnięcie kredytu w private credit i SPV zamienia korektę wycen Big Tech w systemowy krach CapEx i S&P 500."
     },
@@ -1029,6 +957,7 @@ window.MAP_DATA = {
       source: "krach_capex",
       target: "gate_fed",
       kind: "drives",
+      strength: "silna",
       label: "recesja i bezrobocie",
       logic: "Krach giełdowy i kredytowy uderza w zatrudnienie oraz wpływy podatkowe, stawiając Fed przed wyborem reżimu."
     },
@@ -1036,6 +965,7 @@ window.MAP_DATA = {
       source: "pulapka_dlugu",
       target: "dodruk_usd",
       kind: "drives",
+      strength: "umiarkowana",
       label: "dominacja fiskalna",
       logic: "Przyjmując, że odsetki sięgają ~1,05–1,10 bln USD, a popyt zagraniczny na obligacje słabnie → Fed jest pchany do skupu obligacji, zamiast pozwolić na recesję."
     },
@@ -1043,20 +973,23 @@ window.MAP_DATA = {
       source: "lepka_inflacja",
       target: "recesja_oczyszczenie",
       kind: "drives",
+      strength: "silna",
       label: "obrona dolara",
       logic: "Przyjmując, że inflacja trzyma się powyżej celu → Fed zacieśnia politykę, aż pęknie rynek kredytu i pracy."
     },
     {
       source: "blokada_asml",
-      target: "gate_chiny",
+      target: "wojna_open_weight",
       kind: "drives",
-      label: "sankcje i obejścia",
-      logic: "Konfrontacja między ograniczeniami EUV/H200 a chińskimi prototypami i algorytmami otwiera kluczową bramkę 2027–2029."
+      strength: "umiarkowana",
+      label: "asymetryczna odpowiedź",
+      logic: "Przyjmując, że Chiny nie dostaną maszyn EUV → odpowiadają tanimi modelami open-weight zamiast wyścigu na najlepsze chipy."
     },
     {
       source: "wojna_open_weight",
       target: "luka_roi",
       kind: "drives",
+      strength: "umiarkowana",
       label: "kompresja marż API",
       logic: "Darmowe wagi (DeepSeek/Qwen) i cięcia cen API o 50–80% podcinają marże zamkniętych laboratoriów AI w USA."
     },
@@ -1064,27 +997,39 @@ window.MAP_DATA = {
       source: "wojna_open_weight",
       target: "skok_produktywnosci",
       kind: "drives",
+      strength: "umiarkowana",
       label: "tanie AI firmom",
       logic: "Spadek ceny inteligencji do poziomu towaru obniża barierę wdrożeń i przyspiesza realną produktywność w gospodarce poza Big Tech."
     },
     {
       source: "drogi_prad_ue",
-      target: "ucieczka_kapitalu_ue",
-      kind: "drives",
-      label: "prąd 2× droższy",
-      logic: "Prąd ok. 2× droższy niż w USA i regulacje wypychają przemysł energochłonny i podwykonawstwo z Europy do USA, Turcji i Azji."
-    },
-    {
-      source: "ucieczka_kapitalu_ue",
       target: "deindustrializacja_ue",
       kind: "drives",
-      label: "odpływ fabryk",
-      logic: "Trwały odpływ inwestycji przemysłowych kurczy bazę produkcyjną UE i uzależnia Europę od USA i Chin."
+      strength: "silna",
+      label: "prąd 2× droższy",
+      logic: "Przyjmując, że prąd dla przemysłu w UE jest ok. 2× droższy niż w USA → przemysł energochłonny przenosi inwestycje poza Europę."
+    },
+    {
+      source: "zbrojenia_ue",
+      target: "adaptacja_ue",
+      kind: "drives",
+      strength: "umiarkowana",
+      label: "popyt zbrojeniowy",
+      logic: "Przyjmując, że fundusz 500 mld EUR, cel NATO 5% i pożyczki SAFE trafią do europejskich fabryk → przemysł obronny i sieciowy rośnie."
+    },
+    {
+      source: "wojna_open_weight",
+      target: "adaptacja_ue",
+      kind: "drives",
+      strength: "hipoteza",
+      label: "tanie AI w niszach",
+      logic: "Przyjmując, że tanie modele open-weight trafią do europejskiej automatyki i maszyn → przemysł UE zyska na produktywności bez własnych hiperskalerów."
     },
     {
       source: "nadwyzka_chin",
       target: "deindustrializacja_ue",
       kind: "drives",
+      strength: "silna",
       label: "subsydiowany dumping",
       logic: "Subsydiowany eksport nadwyżek z borykających się z deflacją Chin dobija marże europejskich fabryk."
     },
@@ -1092,6 +1037,7 @@ window.MAP_DATA = {
       source: "monopol_tsmc",
       target: "gate_tajwan",
       kind: "drives",
+      strength: "silna",
       label: "90% na wyspie",
       logic: "Koncentracja niemal całej produkcji topowych chipów AI w TSMC czyni cieśninę tajwańską pojedynczym punktem awarii."
     },
@@ -1099,6 +1045,7 @@ window.MAP_DATA = {
       source: "szok_chipow",
       target: "krach_capex",
       kind: "drives",
+      strength: "silna",
       label: "odcięcie dostaw GPU",
       logic: "Zatrzymanie dostaw z TSMC natychmiast zamraża budowę hal AI w USA i wywołuje panikę giełdową."
     },
@@ -1106,6 +1053,7 @@ window.MAP_DATA = {
       source: "szok_chipow",
       target: "gate_fed",
       kind: "drives",
+      strength: "umiarkowana",
       label: "inflacja i zbrojenia",
       logic: "Szok podażowy elektroniki i finansowane długiem zbrojenia stawiają Fed przed wyborem: walka z inflacją (recesja) albo finansowanie państwa (dodruk)."
     },
@@ -1113,20 +1061,15 @@ window.MAP_DATA = {
       source: "szok_chipow",
       target: "deindustrializacja_ue",
       kind: "drives",
+      strength: "umiarkowana",
       label: "paraliż elektroniki",
       logic: "Odcięcie półprzewodników z Tajwanu natychmiast zatrzymuje europejskie fabryki aut, maszyn i elektroniki."
     },
     {
       source: "surowce_krytyczne",
-      target: "luka_roi",
-      kind: "drives",
-      label: "droższa miedź",
-      logic: "Sztywna podaż miedzi (~27 t/MW, 15–18 lat na kopalnię) podbija koszty budowy hal AI i sieci."
-    },
-    {
-      source: "surowce_krytyczne",
       target: "deindustrializacja_ue",
       kind: "drives",
+      strength: "umiarkowana",
       label: "licencje REE",
       logic: "Chińskie licencje na metale ziem rzadkich i magnesy (91–94% rynku) podbijają koszty i hamują europejski przemysł."
     },
@@ -1136,16 +1079,16 @@ window.MAP_DATA = {
       source: "gate_roi",
       target: "skok_produktywnosci",
       kind: "branch",
-      condition: "TAK: szybka adopcja",
-      label: "TAK: ROI się spina",
-      logic: "JEŚLI firmy masowo zapłacą za AI szybciej, niż starzeją się GPU → następuje realny skok produktywności."
+      condition: "TAK: szeroka adopcja",
+      label: "TAK: szeroka adopcja",
+      logic: "JEŚLI firmy masowo wdrożą AI szybciej, niż starzeją się GPU → następuje realny skok produktywności."
     },
     {
       source: "gate_roi",
       target: "plaska_dekada",
       kind: "branch",
       condition: "CZĘŚCIOWO: ROI ≈ koszt kapitału",
-      label: "CZĘŚCIOWO: płaska dekada",
+      label: "CZĘŚCIOWO: wolna adopcja",
       logic: "JEŚLI AI daje umiarkowany wzrost 1–2%/rok bez przełomu i bez paniki → rynek grzęźnie w płaskiej dekadzie (muddle-through)."
     },
     {
@@ -1153,24 +1096,8 @@ window.MAP_DATA = {
       target: "luka_roi",
       kind: "branch",
       condition: "NIE: przychody opóźnione",
-      label: "NIE: luka przychodów",
+      label: "NIE: opóźniony zwrot",
       logic: "JEŚLI adopcja zajmie ponad dekadę (paradoks Solowa) → narasta luka między CapEx a przychodami."
-    },
-    {
-      source: "gate_chiny",
-      target: "spowolnienie",
-      kind: "branch",
-      condition: "TAK: skuteczna blokada EUV",
-      label: "TAK: blokada działa",
-      logic: "JEŚLI USA utrzymają szczelną przewagę sprzętową nad Chinami w 2027–2029 → możliwy jest scenariusz kontrolowanego spowolnienia."
-    },
-    {
-      source: "gate_chiny",
-      target: "wojna_open_weight",
-      kind: "branch",
-      condition: "NIE: open-weight / obejścia",
-      label: "NIE: nieszczelny mur",
-      logic: "JEŚLI Chiny utrzymają dystans algorytmami, open-weight i obejściami (H200/EUV) → trwa globalna wojna cenowa."
     },
     {
       source: "gate_tajwan",
@@ -1210,6 +1137,7 @@ window.MAP_DATA = {
       source: "bariera_energii",
       target: "skok_produktywnosci",
       kind: "blocks",
+      strength: "silna",
       label: "korek w prądzie",
       logic: "Brak transformatorów i przyłączy (4–7 lat) bezpośrednio utrudnia szybkie skalowanie AI w firmach."
     },
@@ -1217,6 +1145,7 @@ window.MAP_DATA = {
       source: "pulapka_dlugu",
       target: "ai_splaca_dlug",
       kind: "blocks",
+      strength: "silna",
       label: "odsetki ~1,1 bln/rok",
       logic: "Rosnący ciężar odsetek i deficyt 6,2% PKB podnoszą poprzeczkę wzrostu PKB potrzebnego do stabilizacji długu."
     },
@@ -1224,6 +1153,7 @@ window.MAP_DATA = {
       source: "pulapka_dlugu",
       target: "plaska_dekada",
       kind: "blocks",
+      strength: "umiarkowana",
       label: "deficyt 6,2% PKB",
       logic: "Nawet spokojny scenariusz środka (wzrost 1–2% bez krachu) jest podkopywany przez deficyt 6,2% PKB i rosnące odsetki USA."
     },
@@ -1231,6 +1161,7 @@ window.MAP_DATA = {
       source: "demografia_klincz",
       target: "ai_splaca_dlug",
       kind: "blocks",
+      strength: "umiarkowana",
       label: "ciężar emerytur",
       logic: "Sztywne koszty Medicare/Social Security i słabsza konsumpcja emerytów hamują wyrastanie USA z długu."
     },
@@ -1238,6 +1169,7 @@ window.MAP_DATA = {
       source: "erozja_podatkow_pracy",
       target: "ai_splaca_dlug",
       kind: "blocks",
+      strength: "hipoteza",
       label: "słabsze wpływy",
       logic: "Zastępowanie białych kołnierzyków przez AI kurczy wpływy z PIT i składek od płac (~85% wpływów federalnych) i rodzi żądania transferów."
     },
@@ -1245,6 +1177,7 @@ window.MAP_DATA = {
       source: "szok_chipow",
       target: "plaska_dekada",
       kind: "blocks",
+      strength: "silna",
       label: "brak chipów TSMC",
       logic: "Przyjmując, że blokada Tajwanu odetnie ~90% zaawansowanych chipów → dekada bez krachu przestaje być możliwa."
     },
@@ -1252,6 +1185,7 @@ window.MAP_DATA = {
       source: "demografia_klincz",
       target: "recesja_oczyszczenie",
       kind: "blocks",
+      strength: "hipoteza",
       label: "sztywny budżet",
       logic: "Przyjmując, że wydatki emerytalne i odsetki zjadają ~75–80% budżetu, a OASI kończy się w 2032 r. → politycznie nie da się przeczekać długiej recesji."
     },
@@ -1259,20 +1193,31 @@ window.MAP_DATA = {
       source: "lepka_inflacja",
       target: "dodruk_usd",
       kind: "blocks",
+      strength: "silna",
       label: "kotwica wiarygodności",
       logic: "Przyjmując, że CPI wynosi 3,7% → skup obligacji grozi utratą wiarygodności Fed, co hamuje dodruk."
     },
     {
-      source: "wojna_open_weight",
-      target: "spowolnienie",
+      source: "drogi_prad_ue",
+      target: "adaptacja_ue",
       kind: "blocks",
-      label: "Chiny nie zwalniają",
-      logic: "Tanie modele open-weight nie pozwalają USA wcisnąć hamulca tempa bez oddania globalnego standardu."
+      strength: "silna",
+      label: "drogi prąd",
+      logic: "Przyjmując, że różnica cen prądu się utrzyma → odbicie obejmie tylko nisze, nie przemysł energochłonny."
+    },
+    {
+      source: "nadwyzka_chin",
+      target: "adaptacja_ue",
+      kind: "blocks",
+      strength: "umiarkowana",
+      label: "chiński dumping",
+      logic: "Przyjmując, że Chiny dalej eksportują subsydiowane nadwyżki → europejskie fabryki tracą rynek nawet przy rosnącym popycie."
     },
     {
       source: "zbrojenia_ue",
       target: "deindustrializacja_ue",
       kind: "blocks",
+      strength: "umiarkowana",
       label: "impuls fiskalny UE",
       logic: "Wyłączenie obronności z niemieckiego hamulca długu, fundusz infrastrukturalny 500 mld EUR, cel NATO 5% i pożyczki SAFE 150 mld EUR tworzą popyt podtrzymujący część przemysłu ciężkiego UE."
     },
@@ -1280,17 +1225,10 @@ window.MAP_DATA = {
     /* ================= FEEDBACK (5 petli ↺+ / ↺-) ================= */
     {
       source: "dodruk_usd",
-      target: "luka_roi",
-      kind: "feedback",
-      polarity: 1,
-      label: "inflacja kosztów",
-      logic: "Dodruk i represja finansowa podbijają inflację energii, materiałów i pracy, pogłębiając lukę ROI."
-    },
-    {
-      source: "dodruk_usd",
       target: "pulapka_dlugu",
       kind: "feedback",
       polarity: 1,
+      strength: "umiarkowana",
       label: "premia terminowa",
       logic: "Utrwalona inflacja podbija premię terminową na obligacjach USA (bond vigilantes), zwiększając koszt rolowania długu."
     },
@@ -1299,6 +1237,7 @@ window.MAP_DATA = {
       target: "luka_roi",
       kind: "feedback",
       polarity: 1,
+      strength: "umiarkowana",
       label: "cięcie budżetów IT",
       logic: "Krach giełdowy i kredytowy zmusza korporacje do cięcia budżetów IT, jeszcze bardziej opóźniając przychody z AI."
     },
@@ -1307,6 +1246,7 @@ window.MAP_DATA = {
       target: "bariera_energii",
       kind: "feedback",
       polarity: -1,
+      strength: "hipoteza",
       label: "zwolnienie kolejek sieci",
       logic: "Anulowanie części projektów hal AI oczyszcza kolejki przyłączeniowe z „fantomowych” zgłoszeń, rozładowując korek sieciowy."
     }

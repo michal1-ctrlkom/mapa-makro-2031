@@ -2,7 +2,9 @@
 
 > **Kto:** niezależny recenzent — Gemini 4 Neon (XHigh) przez Antigravity CLI, tryb tylko do odczytu, bez znajomości wcześniejszych rozmów i raportu spójności. Dostał `data.js`, `AGENTS.md` i wynik `validate.js`.
 > **Weryfikacja:** Claude sprawdził kluczowe tezy w `data.js` i surowych danych pomiaru. Werdykty poniżej. Pełny tekst recenzji — w drugiej części pliku.
-> **Status (2026-12-14):** A1–A6 wdrożone i opublikowane na `main`. B1–B6 czekają na decyzję.
+> **Status (2026-12-14):** A1–A6 wdrożone i opublikowane na `main`. B1–B6 zdecydowane i wdrożone (gałąź `naprawy/audyt-b`).
+>
+> **Jak wdrożono B:** B1 — oś Tempo usunięta razem z `spowolnienie`, `lobbing_agi` i `gate_chiny`; `wojna_open_weight` zasila teraz bezpośrednio `blokada_asml` („asymetryczna odpowiedź”, zgodnie z opisem węzła). B2 — nowy scenariusz `adaptacja_ue` (zbrojenia i tanie AI napędzają; drogi prąd i chiński dumping hamują), bez bramki; `ucieczka_kapitalu_ue` usunięta (drogi prąd → deindustrializacja bezpośrednio); `bariera_energii → ucieczka` usunięta (wątek LNG zostaje w opisie). B3 — usunięte `protesty_nimby` (opis w `bariera_energii`) i `surowce → luka_roi`. B4 — pętla `dodruk → luka_roi` usunięta. B5 — `gate_roi` pyta „Czy firmy zarobią na AI?”, gałęzie: szeroka adopcja / wolna adopcja / opóźniony zwrot. B6 — pełna skala 3 poziomów (`silna | umiarkowana | hipoteza`) na każdej krawędzi poza gałęziami.
 >
 > **Jak wdrożono A1:** `pulapka_dlugu → dodruk_usd` (dominacja fiskalna) zamiast wejścia do bramki; `demografia_klincz ┤ recesja_oczyszczenie`; do `gate_fed` wchodzą już tylko wyzwalacze (krach CapEx, szok chipowy). Pętlę `recesja → pułapka długu` **usunięto** zamiast zmieniać znak: po przepięciu jedyna ścieżka zamykająca cykl idzie przez kanał kredytowy (znak +), a w recesji rentowności zwykle spadają (ucieczka do bezpiecznych obligacji), więc pętla była wątpliwa w obu wersjach. Efekt „recesja powiększa deficyt i wypycha Fed ku dodrukowi” opisuje teraz `gate_fed.details`. Walidator zamiast „Omija bramkę” ostrzega o „Podwójnym liczeniu”.
 
@@ -17,12 +19,12 @@
 - [x] **A6. Martwy wątek w etykiecie.** „Monopol TSMC i wojny celne” — cła nie mają na mapie żadnej krawędzi. Skrócić do „Monopol TSMC na Tajwanie”.
 
 ### B. Ocena dyskusyjna (twoja decyzja)
-- [ ] **B1. Oś Tempo (`spowolnienie`).** Recenzent ma rację, że opis jest sprzeczny: rodzina mówi „może zajść razem z innymi”, a scenariusz „chroni przed krachem”. Proponuje usunąć oś razem z `lobbing_agi` i `gate_chiny` (−3 węzły). Nie zgadzam się, że `gate_chiny → spowolnienie` to „non sequitur” — jest argument wyścigu: gdy Chiny zostają w tyle, USA mogą zwolnić. Opcje: **usunąć** albo **przedefiniować** (najpewniejsza przyczyna spowolnienia według premortemu to plateau skalowania i dyscyplina kapitałowa, a nie lobbing).
-- [ ] **B2. Oś UE: drugi scenariusz.** Potwierdza naszą wcześniejszą diagnozę: jedna, pesymistyczna karta. Recenzent proponuje wynik `adaptacja_ue` (zbrojenia i adaptacja) i usunięcie `ucieczka_kapitalu_ue` jako tautologii („ucieczka fabryk” ≈ deindustrializacja). Ja dodałbym też **bramkę UE**, bo dwie wykluczające się odpowiedzi według konwencji projektu rozstrzyga bramka.
-- [ ] **B3. Odchudzenie `luka_roi`.** Usunąć `protesty_nimby` (przekaźnik 1 wejście / 1 wyjście, dubluje barierę energii) i krawędź `surowce_krytyczne → luka_roi` (miedź to <1% kosztu hali AI; jest wąskim gardłem czasu, nie rentowności). −1 węzeł.
-- [ ] **B4. Pętla `dodruk_usd → luka_roi`.** Kanał kosztowy (inflacja kosztów) istnieje, ale QE jednocześnie ratuje zadłużone SPV — znak niepewny. Usunąć albo oznaczyć jako hipotezę.
-- [ ] **B5. Bramka ROI.** Zmienić pytanie z księgowego „Czy ROI wyprzedzi amortyzację?” na „Czy firmy monetyzują adopcję AI?” — przyczynowość idzie od adopcji do zwrotu.
-- [ ] **B6. Pole siły strzałek.** Oznaczyć hipotezy (np. `erozja_podatkow_pracy`, `lobbing_agi`). Pokazywać siłę w szufladzie, a hipotezy cieńszą linią.
+- [x] **B1. Oś Tempo (`spowolnienie`).** Recenzent ma rację, że opis jest sprzeczny: rodzina mówi „może zajść razem z innymi”, a scenariusz „chroni przed krachem”. Proponuje usunąć oś razem z `lobbing_agi` i `gate_chiny` (−3 węzły). Nie zgadzam się, że `gate_chiny → spowolnienie` to „non sequitur” — jest argument wyścigu: gdy Chiny zostają w tyle, USA mogą zwolnić. Opcje: **usunąć** albo **przedefiniować** (najpewniejsza przyczyna spowolnienia według premortemu to plateau skalowania i dyscyplina kapitałowa, a nie lobbing).
+- [x] **B2. Oś UE: drugi scenariusz.** Potwierdza naszą wcześniejszą diagnozę: jedna, pesymistyczna karta. Recenzent proponuje wynik `adaptacja_ue` (zbrojenia i adaptacja) i usunięcie `ucieczka_kapitalu_ue` jako tautologii („ucieczka fabryk” ≈ deindustrializacja). Ja dodałbym też **bramkę UE**, bo dwie wykluczające się odpowiedzi według konwencji projektu rozstrzyga bramka.
+- [x] **B3. Odchudzenie `luka_roi`.** Usunąć `protesty_nimby` (przekaźnik 1 wejście / 1 wyjście, dubluje barierę energii) i krawędź `surowce_krytyczne → luka_roi` (miedź to <1% kosztu hali AI; jest wąskim gardłem czasu, nie rentowności). −1 węzeł.
+- [x] **B4. Pętla `dodruk_usd → luka_roi`.** Kanał kosztowy (inflacja kosztów) istnieje, ale QE jednocześnie ratuje zadłużone SPV — znak niepewny. Usunąć albo oznaczyć jako hipotezę.
+- [x] **B5. Bramka ROI.** Zmienić pytanie z księgowego „Czy ROI wyprzedzi amortyzację?” na „Czy firmy monetyzują adopcję AI?” — przyczynowość idzie od adopcji do zwrotu.
+- [x] **B6. Pole siły strzałek.** Oznaczyć hipotezy (np. `erozja_podatkow_pracy`, `lobbing_agi`). Pokazywać siłę w szufladzie, a hipotezy cieńszą linią.
 
 ### C. Gdzie recenzent się myli albo przesadza
 - **Prognoza P3 przypięta do recesji:** podwyżki stóp to właśnie mechanizm scenariusza „Fed broni dolara kosztem recesji”, nie objaw przegrzania przeciwny recesji. Zostawiam.
