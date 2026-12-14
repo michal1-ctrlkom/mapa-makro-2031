@@ -2,6 +2,11 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Soczewki K1 i K4: sygnał strukturalny UE i sygnał długu USA
+- **K1:** oba scenariusze UE dostały sygnał strukturalny — udział przetwórstwa w wartości dodanej strefy euro (Eurostat `namq_10_a10`, ceny bieżące), średnia 4 kw. vs 4 kw. sprzed 5 lat: **15,6% vs 16,4% (−0,84 pkt)**. Progi symetryczne: deindustrializacja pełny przy spadku ≥ 0,5 pkt; adaptacja pełny przy braku spadku, częściowy przy spadku < 0,5 pkt. Sygnały produkcji r/r przemianowane na „(r/r, koniunktura)”. Wynik: deindustrializacja 4/4, adaptacja 0/4.
+- **K4:** „AI stabilizuje dług” dostało sygnał samego długu — FRED `FYGFGDQ188S` (dług w rękach publicznych / PKB): **97,4% w II kw. 2026, +2,8 pkt r/r** → zgaszony; wynik 0,5/4. W metrykach: sygnał produktywności nie mówi, ile wzrostu pochodzi z AI.
+- **Ograniczenia:** udział w cenach bieżących zależy też od cen (energia, chemia); dane długu mają ~2 kwartały opóźnienia. Nowe serie pobrane 2026-12-14; data partii sygnałów pozostaje 2026-12-13.
+
 ## 2026-12-14 — Przegląd soczewkami: teksty K5, K6, K7, K9 i kolejka K10
 - **K5 ukryta ocena:** „Twarda recesja i oczyszczenie” → „…i delewarowanie” (oczyszczenie to język inwestora, dla pracownika to zwolnienia); w konsekwencjach „AI stabilizuje dług” zamiast „Przewaga USA i silny dolar” → „Mniej etatów biurowych”.
 - **K6 precedens dodruku:** USA 1942–1951 (Treasury–Fed Accord) i presja polityczna w latach 70., ze źródłami Federal Reserve History.

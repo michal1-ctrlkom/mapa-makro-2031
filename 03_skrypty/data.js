@@ -576,7 +576,7 @@ window.MAP_DATA = {
       family: "usa_ai",
       signals: {
         "lit": 0.5,
-        "of": 3,
+        "of": 4,
         "date": "2026-12-13",
         "items": [
           {
@@ -596,6 +596,12 @@ window.MAP_DATA = {
             "value": "10 lat 4,93% (-0,02 pkt w 3 mies.)",
             "threshold": "spadek o ≥0,25 pkt w 3 mies.",
             "state": 0
+          },
+          {
+            "name": "Dług/PKB przestaje rosnąć",
+            "value": "dług federalny w rękach publicznych 97,4% PKB, +2,8 pkt r/r (2026-04)",
+            "threshold": "zmiana r/r ≤ 0 (pełny) / < +1 pkt (częściowy)",
+            "state": 0
           }
         ]
       },
@@ -606,13 +612,15 @@ window.MAP_DATA = {
       ],
       hover: "Realny skok produktywności (wsparty ciągłością dostaw chipów i tanim open-weight) pozwala USA ustabilizować trajektorię długu.",
       metrics: [
+        "FRED FYGFGDQ188S (pomiar 2026-12-14): dług federalny w rękach publicznych 97,4% PKB w II kw. 2026, +2,8 pkt r/r — relacja wciąż rośnie; sygnał produktywności nie mówi, ile wzrostu pochodzi z AI",
         "Rachunek długu (szacunek): przy deficycie ~6,2% PKB i długu ~100% PKB relację dług/PKB stabilizuje dopiero nominalny wzrost PKB ≥ ~6%/rok; +0,5 pp produktywności/rok pomaga, ale bez konsolidacji fiskalnej albo wyższej inflacji nie wystarczy"
       ],
       details: "Optymistyczny scenariusz: szeroka adopcja AI w firmach i administracji podnosi realny wzrost PKB wystarczająco szybko, by ustabilizować finanse publiczne USA bez kryzysu zadłużenia.",
       counterargument: "Na drodze stoją 4 hamulce: korek w sieciach, odsetki 1,05–1,10 bln USD, demografia oraz kurczenie bazy podatku od płac przy zwolnieniach biurowych; do tego warunek, że nie dojdzie do blokady Tajwanu.",
       sources: [
         { label: "IMF – Artificial Intelligence & Growth", url: "https://www.imf.org/en/Topics/Artificial-Intelligence" },
-        { label: "Congressional Budget Office (CBO)", url: "https://www.cbo.gov/" }
+        { label: "Congressional Budget Office (CBO)", url: "https://www.cbo.gov/" },
+        { label: "FRED – dług federalny w rękach publicznych / PKB (FYGFGDQ188S)", url: "https://fred.stlouisfed.org/series/FYGFGDQ188S" }
       ]
     },
     {
@@ -800,17 +808,23 @@ window.MAP_DATA = {
       family: "ue",
       signals: {
         "lit": 0,
-        "of": 3,
+        "of": 4,
         "date": "2026-12-13",
         "items": [
           {
-            "name": "Produkcja Niemiec rośnie",
+            "name": "Udział przemysłu w gospodarce trzyma się",
+            "value": "przetwórstwo 15,56% wartości dodanej strefy euro, -0,84 pkt w 5 lat (do 2026-Q3)",
+            "threshold": "zmiana 5 lat ≥ 0 (pełny) / > −0,5 pkt (częściowy)",
+            "state": 0
+          },
+          {
+            "name": "Produkcja Niemiec rośnie (r/r, koniunktura)",
             "value": "-2,6% r/r (2026-10)",
             "threshold": "> 0% r/r",
             "state": 0
           },
           {
-            "name": "Produkcja strefy euro rośnie",
+            "name": "Produkcja strefy euro rośnie (r/r, koniunktura)",
             "value": "-0,9% r/r (2026-09)",
             "threshold": "> 0% r/r",
             "state": 0
@@ -831,7 +845,7 @@ window.MAP_DATA = {
       hover: "Zbrojenia, inwestycje w sieci i tanie AI pozwalają przemysłowi UE zmienić profil zamiast zniknąć — mimo drogiego prądu i chińskiego dumpingu.",
       metrics: [
         "Impuls fiskalny: Niemcy 500 mld EUR na 12 lat + obronność >1% PKB poza hamulcem długu; UE SAFE 150 mld EUR (źródła w węźle „Wojsko i infrastruktura UE”)",
-        "Sygnały to kierunek produkcji przemysłowej — te same serie co w deindustrializacji, czytane odwrotnie (wzrost r/r zamiast spadku)"
+        "Sygnały: udział przemysłu w wartości dodanej strefy euro (zmiana strukturalna, 5 lat, Eurostat namq_10_a10) oraz produkcja r/r (koniunktura) — te same serie co w deindustrializacji, czytane odwrotnie"
       ],
       details: "Scenariusz przeciwny do deindustrializacji: przemysł UE nie znika, tylko zmienia profil. Część energochłonnej produkcji odchodzi, ale popyt zbrojeniowy, modernizacja sieci i tanie modele AI podtrzymują przemysł obronny, maszynowy i automatykę. Oba scenariusze UE wykluczają się — o tym, który się spełnia, mówi kierunek produkcji przemysłowej.",
       counterargument: "Przemysł może przetrwać, a Europa nie stać się bogatsza: sygnały mierzą produkcję, nie dobrobyt, a sprzęt wojskowy to w dużej części konsumpcja bezpieczeństwa finansowana długiem. Część pieniędzy może też wyciec na import spoza UE, a bez taniego prądu odbicie obejmie tylko wąskie nisze.",
@@ -848,18 +862,24 @@ window.MAP_DATA = {
       horizon: "~2030",
       family: "ue",
       signals: {
-        "lit": 3,
-        "of": 3,
+        "lit": 4,
+        "of": 4,
         "date": "2026-12-13",
         "items": [
           {
-            "name": "Produkcja Niemiec spada (trend)",
+            "name": "Udział przemysłu w gospodarce maleje",
+            "value": "przetwórstwo 15,56% wartości dodanej strefy euro, -0,84 pkt w 5 lat (do 2026-Q3)",
+            "threshold": "spadek o ≥ 0,5 pkt w 5 lat (pełny) / jakikolwiek spadek (częściowy)",
+            "state": 1
+          },
+          {
+            "name": "Produkcja Niemiec spada (r/r, koniunktura)",
             "value": "-2,6% r/r (2026-10)",
             "threshold": "< 0% r/r",
             "state": 1
           },
           {
-            "name": "Produkcja strefy euro spada (trend)",
+            "name": "Produkcja strefy euro spada (r/r, koniunktura)",
             "value": "-0,9% r/r (2026-09)",
             "threshold": "< 0% r/r",
             "state": 1
@@ -879,13 +899,15 @@ window.MAP_DATA = {
       ],
       hover: "Europa w kleszczach drogiego prądu, chińskiej nadwyżki eksportowej i licencji REE traci bazę przemysłową — chyba że zbrojenia odwrócą trend.",
       metrics: [
-        "Raport Draghiego (IX 2024): bez obniżki cen prądu i skali inwestycji UE grozi trwała utrata konkurencyjności (oś regionalna — może zajść równolegle ze scenariuszami USA)"
+        "Raport Draghiego (IX 2024): bez obniżki cen prądu i skali inwestycji UE grozi trwała utrata konkurencyjności (oś regionalna — może zajść równolegle ze scenariuszami USA)",
+        "Eurostat namq_10_a10 (pomiar 2026-12-14): udział przetwórstwa w wartości dodanej strefy euro 15,6% (średnia 4 kw. do III kw. 2026) wobec 16,4% pięć lat wcześniej — to sygnał strukturalny; spadek produkcji r/r to koniunktura. Udział liczony w cenach bieżących, więc zależy też od cen (np. tańsza energia obniża wartość produkcji chemii)"
       ],
       details: "Uderzenie dwóch młotów (prąd 2–2,5× droższy niż w USA + subsydiowany eksport z deflacyjnych Chin + licencje REE) wypycha przemysł ciężki i podwykonawstwo poza UE, zamieniając Europę w rynek zbytu.",
       counterargument: "Historyczny zwrot fiskalny (niemiecki fundusz 500 mld EUR, cel NATO 5%, pożyczki SAFE 150 mld EUR) oraz wbudowanie taniego open-weight w europejskie nisze (ASML, automatyka, Airbus) bezpośrednio hamują ten scenariusz.",
       sources: [
         { label: "European Commission – Draghi Report (2024)", url: "https://commission.europa.eu/" },
-        { label: "Bruegel – European Competitiveness", url: "https://www.bruegel.org/" }
+        { label: "Bruegel – European Competitiveness", url: "https://www.bruegel.org/" },
+        { label: "Eurostat – wartość dodana wg sekcji (namq_10_a10)", url: "https://ec.europa.eu/eurostat/databrowser/view/namq_10_a10/default/table" }
       ]
     }
   ],
