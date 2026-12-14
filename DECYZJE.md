@@ -2,6 +2,11 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Soczewki K3 i K8: policzona skala zbrojeń i erozji podatków
+- **K3 (zbrojenia → Adaptacja UE):** przemysł obronny UE ~148 mld EUR obrotu i ~500 tys. miejsc pracy (EPRS, 2024) = ~1,7% zatrudnienia w przetwórstwie (~30 mln, Eurostat). Wydatki obronne 343 → ~454 mld EUR (2024 → 2026, EDA); ~1/3 to inwestycje, czyli ~35 mld EUR/rok dodatkowego popytu na sprzęt, część z importu. Luka strukturalna (−0,84 pkt udziału przetwórstwa w strefie euro) to ~120 mld EUR/rok. **Wniosek:** zbrojenia pokryją najwyżej ~1/4–1/3 luki → strzałka `zbrojenia → adaptacja` obniżona z `umiarkowana` do `hipoteza`; hamulec `zbrojenia ┤ deindustrializacja` zostaje `umiarkowana` (podtrzymuje część przemysłu). Porównanie łączy dane UE-27 i strefy euro — rząd wielkości, nie dokładna liczba.
+- **K8 (erozja podatków od płac):** PIT + składki = ~82% wpływów (CBO, FY 2026: 2 751 + 1 826 z 5 596 mld USD; poprawione z „~85%”). Goldman Sachs: 6–7% pracowników wypchniętych w ~10 lat adopcji, większość wraca do pracy; Yale Budget Lab (IV 2026): brak śladu AI w strukturze zatrudnienia. Szacunek ubytku do 2031: rząd 50–100 mld USD/rok, kilka procent deficytu. **Wniosek:** strzałki zostają `hipoteza`, opis mówi wprost, że efekt jest realny raczej po 2031 r.
+- **Uwaga:** cbo.gov blokuje automatyczne sprawdzanie linków (403) — link do raportu CBO trzeba kliknąć ręcznie.
+
 ## 2026-12-14 — Soczewki K1 i K4: sygnał strukturalny UE i sygnał długu USA
 - **K1:** oba scenariusze UE dostały sygnał strukturalny — udział przetwórstwa w wartości dodanej strefy euro (Eurostat `namq_10_a10`, ceny bieżące), średnia 4 kw. vs 4 kw. sprzed 5 lat: **15,6% vs 16,4% (−0,84 pkt)**. Progi symetryczne: deindustrializacja pełny przy spadku ≥ 0,5 pkt; adaptacja pełny przy braku spadku, częściowy przy spadku < 0,5 pkt. Sygnały produkcji r/r przemianowane na „(r/r, koniunktura)”. Wynik: deindustrializacja 4/4, adaptacja 0/4.
 - **K4:** „AI stabilizuje dług” dostało sygnał samego długu — FRED `FYGFGDQ188S` (dług w rękach publicznych / PKB): **97,4% w II kw. 2026, +2,8 pkt r/r** → zgaszony; wynik 0,5/4. W metrykach: sygnał produktywności nie mówi, ile wzrostu pochodzi z AI.

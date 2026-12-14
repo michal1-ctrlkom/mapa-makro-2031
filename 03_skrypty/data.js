@@ -393,13 +393,17 @@ window.MAP_DATA = {
         "Niemcy (III 2025): wydatki obronne >1% PKB wyłączone z hamulca długu + 500 mld EUR funduszu infrastrukturalnego na 12 lat",
         "Szczyt NATO w Hadze (VI 2025): cel 5% PKB do 2035 r. (3,5% rdzeń wojskowy + 1,5% infrastruktura i bezpieczeństwo)",
         "UE SAFE (V 2025): 150 mld EUR unijnych pożyczek na wspólne zakupy zbrojeniowe (EDTIB)",
+        "Skala (szacunek z EDA, EPRS i Eurostatu, 2026-12-14): przemysł obronny UE to ~148 mld EUR obrotu i ~500 tys. miejsc pracy (2024), czyli ok. 1,7% zatrudnienia w przetwórstwie (~30 mln). Wydatki obronne UE rosną z 343 mld EUR (2024) do ~454 mld (2026 — prognoza EDA); ok. 1/3 to inwestycje, więc dodatkowy popyt na sprzęt to ~35 mld EUR/rok, część z importu. Spadek udziału przetwórstwa w strefie euro o 0,84 pkt w 5 lat to ~120 mld EUR wartości dodanej rocznie — zbrojenia mogą pokryć najwyżej ok. 1/4–1/3 tej luki",
         "Dwa różne strumienie (ocena, nie pomiar): infrastruktura (fundusz 500 mld EUR, 1,5 pkt celu NATO) to inwestycja, która zostaje na dekady; sprzęt wojskowy (3,5 pkt) to konsumpcja bezpieczeństwa — składka ubezpieczeniowa, nie źródło przyszłych dochodów"
       ],
       details: "Szok bezpieczeństwa przełamał wieloletni paraliż fiskalny Europy. Pieniądze płyną dwoma strumieniami: w sprzęt wojskowy (popyt dla fabryk, ale produkt nie zarabia — jego wartością jest odstraszanie, czyli wojna, do której nie dochodzi) oraz w sieci, kolej i infrastrukturę krytyczną (inwestycja podnosząca przyszłą produktywność). Oba podtrzymują przemysł UE, ale tylko drugi czyni Europę trwale bogatszą.",
       counterargument: "Wydatki są w dużej części pożyczone: jeśli nie podniosą produktywności, zostanie dług, a część wycieknie na import sprzętu spoza UE. Fragmentacja długu strefy euro (spready Francji i Włoch) i wąskie gardła surowcowe (REE) mogą też spowolnić absorpcję.",
       sources: [
         { label: "Bruegel – European Fiscal & Defense Analysis", url: "https://www.bruegel.org/" },
-        { label: "European Commission – SAFE Instrument", url: "https://commission.europa.eu/" }
+        { label: "European Commission – SAFE Instrument", url: "https://commission.europa.eu/" },
+        { label: "EDA – wydatki obronne UE: 418 mld EUR w 2025, 454 mld w 2026 (VII 2026)", url: "https://eda.europa.eu/news-and-events/news/2026/07/16/eu-defence-spending---418-billion-in-2025--projected-to--454-billion-in-2026" },
+        { label: "EPRS – European defence industry (II 2026)", url: "https://eprs.europarl.europa.eu/contents/publications/EPRS/2026/02/EPRS_ATA(2026)782647.html" },
+        { label: "Eurostat – przedsiębiorstwa w przetwórstwie (zatrudnienie)", url: "https://ec.europa.eu/eurostat/statistics-explained/index.php/Businesses_in_the_manufacturing_sector" }
       ]
     },
 
@@ -426,14 +430,17 @@ window.MAP_DATA = {
       label: "Kurczenie bazy podatku od płac",
       domain: "dlug",
       role: "mechanism",
-      hover: "Ok. 85% wpływów federalnych USA to PIT i składki od płac, a CIT ~10%, więc zastępowanie płac zyskami kapitałowymi obniża efektywne opodatkowanie dochodu.",
+      hover: "Ok. 82% wpływów federalnych USA to PIT i składki od płac, więc zastępowanie płac zyskami kapitałowymi obniża efektywne opodatkowanie dochodu — ale do 2031 r. skala jest raczej mała.",
       metrics: [
-        "CBO: PIT (~50%) i składki od płac (~35%) to ok. 85% wpływów federalnych, CIT ok. 10% (szacunek z ostatnich lat; PIT obejmuje też dywidendy i zyski kapitałowe)"
+        "CBO (II 2026, prognoza FY 2026): PIT 2 751 mld USD (~49%) i składki od płac 1 826 mld USD (~33%) z 5 596 mld wpływów — razem ~82% (PIT obejmuje też dywidendy i zyski kapitałowe)",
+        "Skala do 2031 (szacunek, 2026-12-14): Goldman Sachs zakłada wypchnięcie 6–7% pracowników w ~10 lat szerokiej adopcji AI (zakres 3–14%), z czego większość wraca do pracy (+0,5 pkt bezrobocia ponad trend); Yale Budget Lab (IV 2026) nie widzi jeszcze śladu AI w strukturze zatrudnienia. Nawet gdyby do 2031 r. ok. 3% płac zamieniło się w zyski, ubytek wpływów to rząd 50–100 mld USD/rok — kilka procent deficytu (~2 bln USD). Efekt realny raczej po 2031 r."
       ],
       details: "Nawet wysoki skok produktywności firm nie spłaca automatycznie długu USA, jeśli zyski trafiają głównie do marż kapitałowych przy redukcji etatów biurowych i wzroście presji populistycznej na transfery socjalne. Zyski nadal są opodatkowane (CIT oraz PIT od dywidend i zysków kapitałowych), ale niżej i później: odpadają składki od płac, zyski kapitałowe są odraczane, a część akcjonariuszy jest za granicą.",
       counterargument: "Reforma opodatkowania zysków kapitałowych, wyższe wpływy z podatków od zysków giełdowych lub tworzenie nowych dobrze płatnych zawodów mogą częściowo zrekompensować ubytek PIT.",
       sources: [
-        { label: "Congressional Budget Office (CBO)", url: "https://www.cbo.gov/" }
+        { label: "CBO – The Budget and Economic Outlook: 2026 to 2036", url: "https://www.cbo.gov/publication/61882" },
+        { label: "Goldman Sachs – How will AI affect the US labor market?", url: "https://www.goldmansachs.com/insights/articles/how-will-ai-affect-the-us-labor-market" },
+        { label: "Yale Budget Lab – AI a rynek pracy (tracker)", url: "https://budgetlab.yale.edu/research/what-we-do-and-dont-know-about-how-ai-affecting-labor-market" }
       ]
     },
     {
@@ -845,6 +852,7 @@ window.MAP_DATA = {
       hover: "Zbrojenia, inwestycje w sieci i tanie AI pozwalają przemysłowi UE zmienić profil zamiast zniknąć — mimo drogiego prądu i chińskiego dumpingu.",
       metrics: [
         "Impuls fiskalny: Niemcy 500 mld EUR na 12 lat + obronność >1% PKB poza hamulcem długu; UE SAFE 150 mld EUR (źródła w węźle „Wojsko i infrastruktura UE”)",
+        "Skala (szacunek): zbrojeniówka to ~1,7% zatrudnienia w przemyśle UE, a dodatkowy popyt na sprzęt (~35 mld EUR/rok) pokryje najwyżej ok. 1/4–1/3 strukturalnej luki — scenariusz wymaga też tańszej energii albo szerszego odbicia (szczegóły w węźle „Wojsko i infrastruktura UE”)",
         "Sygnały: udział przemysłu w wartości dodanej strefy euro (zmiana strukturalna, 5 lat, Eurostat namq_10_a10) oraz produkcja r/r (koniunktura) — te same serie co w deindustrializacji, czytane odwrotnie"
       ],
       details: "Scenariusz przeciwny do deindustrializacji: przemysł UE nie znika, tylko zmienia profil. Część energochłonnej produkcji odchodzi, ale popyt zbrojeniowy, modernizacja sieci i tanie modele AI podtrzymują przemysł obronny, maszynowy i automatykę. Oba scenariusze UE wykluczają się — o tym, który się spełnia, mówi kierunek produkcji przemysłowej.",
@@ -1037,7 +1045,7 @@ window.MAP_DATA = {
       source: "zbrojenia_ue",
       target: "adaptacja_ue",
       kind: "drives",
-      strength: "umiarkowana",
+      strength: "hipoteza",
       label: "popyt zbrojeniowy",
       logic: "Przyjmując, że fundusz 500 mld EUR, cel NATO 5% i pożyczki SAFE trafią do europejskich fabryk → przemysł obronny i sieciowy rośnie."
     },
@@ -1195,7 +1203,7 @@ window.MAP_DATA = {
       kind: "blocks",
       strength: "hipoteza",
       label: "słabsze wpływy",
-      logic: "Zastępowanie białych kołnierzyków przez AI kurczy wpływy z PIT i składek od płac (~85% wpływów federalnych) i rodzi żądania transferów."
+      logic: "Zastępowanie białych kołnierzyków przez AI kurczy wpływy z PIT i składek od płac (~82% wpływów federalnych) i rodzi żądania transferów; do 2031 r. efekt raczej mały."
     },
     {
       source: "szok_chipow",
