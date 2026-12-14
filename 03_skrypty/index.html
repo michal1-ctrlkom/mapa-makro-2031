@@ -108,10 +108,12 @@
     .prob-sw.s2 { background: #b4b2a8; }
     .prob-sw.s3 { background: #68665e; }
     .prob-legend, #btn-details { white-space: nowrap; }
+    .sig-lbl { margin-right: 4px; }
     .sig-dots { margin-right: 5px; color: var(--ink); vertical-align: -1px; flex: none; }
     .card-dot-on { fill: var(--ink); }
     .card-dot-off { fill: #fcfbf7; stroke: var(--ink); stroke-width: 0.9; }
     .card-dots-n { font-size: 9.5px; font-weight: 600; fill: var(--ink); text-anchor: end; }
+    .card-dots-lbl { font-size: 9px; fill: var(--half); text-anchor: end; letter-spacing: 0.02em; }
     .card-dots-bg { fill: #fcfbf7; }
     ul.metrics li .sig-glyph svg { vertical-align: -1px; }
     ul.metrics li .sig-near { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: #8a3b12; margin-left: 5px; }
@@ -517,9 +519,9 @@
     /* "Jak czytać" — first-visit help for people who see the map for the first time */
     #help-overlay { position: fixed; inset: 0; background: rgba(22, 22, 21, 0.26); z-index: 70; display: none; align-items: flex-start; justify-content: center; padding: 28px 12px; overflow-y: auto; }
     #help-overlay.open { display: flex; }
-    #help-panel { width: min(600px, 100%); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 18px 22px 16px; display: flex; flex-direction: column; gap: 10px; user-select: text; }
+    #help-panel { width: min(480px, 100%); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 18px 22px 16px; display: flex; flex-direction: column; gap: 10px; user-select: text; }
     #help-panel h2 { font-size: 16px; font-weight: 600; line-height: 1.25; }
-    #help-panel ul { margin: 0 0 0 16px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.5; }
+    #help-panel ul { margin: 0 0 0 16px; display: flex; flex-direction: column; gap: 5px; font-size: 13px; line-height: 1.5; }
     #help-panel .help-note { font-size: 11.5px; line-height: 1.5; color: var(--half); border-top: 1px solid var(--border); padding-top: 8px; }
     #help-panel .help-go { align-self: flex-start; }
     .hdr-left { display: flex; align-items: center; gap: 8px; }
@@ -620,7 +622,7 @@
     </div>
     <div class="hdr-actions">
       <button class="btn" id="btn-details" style="display:none;">Szczegóły efektu</button>
-      <span class="prob-legend" id="sig-legend" title="Kropki przy scenariuszu to jego sygnały: objawy, które powinno być widać w danych (FRED / Eurostat / Kalshi), gdyby scenariusz nadchodził. Pełna kropka = objaw widać dziś, pusta = nie widać; obok liczba, np. 3/5. To nie jest prawdopodobieństwo. Kliknij scenariusz, żeby zobaczyć szczegóły i jak często każdy objaw świecił się w przeszłości."><svg class="sig-dots" width="19" height="8" aria-hidden="true"><circle cx="4" cy="4" r="3.2" fill="currentColor"/><circle cx="14" cy="4" r="3.2" fill="none" stroke="currentColor" stroke-width="1"/></svg><span id="sig-legend-txt">objaw jest / brak</span></span>
+      <span class="prob-legend" id="sig-legend" title="Kwadraciki przy scenariuszu to jego sygnały: objawy, które powinno być widać w danych (FRED / Eurostat / Kalshi), gdyby scenariusz nadchodził. Pełny = objaw widać dziś, pusty = nie widać; obok liczba, np. 3/5. To nie jest prawdopodobieństwo. Kliknij scenariusz, żeby zobaczyć szczegóły i jak często każdy objaw świecił się w przeszłości."><span class="sig-lbl">sygnały</span><svg class="sig-dots" width="18" height="8" aria-hidden="true"><rect x="0.5" y="0.5" width="7" height="7" fill="currentColor"/><rect x="10.5" y="0.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1"/></svg><span id="sig-legend-txt">objaw jest / brak</span></span>
     </div>
   </header>
 
@@ -671,12 +673,11 @@
         <button class="btn" id="help-close" title="Zamknij (Esc)">✕</button>
       </div>
       <ul>
-        <li><b>Od lewej do prawej:</b> dzisiejsze fakty (lewa kolumna) przez mechanizmy i pytania warunkowe prowadzą do scenariuszy na około 2031 r. (prawa kolumna).</li>
-        <li><b>Strzałki:</b> zwykła strzałka pcha, zakończenie w kształcie litery T hamuje. Cienka, włoskowata linia to hipoteza; grubsza — mechanizm potwierdzony danymi lub historią.</li>
-        <li><b>Romb ◇ to pytanie warunkowe</b> (np. „Czy firmy zarobią na AI?”). Jego odpowiedzi się wykluczają — każda prowadzi inną drogą.</li>
-        <li><b>Scenariusze:</b> cztery scenariusze USA wykluczają się nawzajem, dwa scenariusze UE też; obie grupy mogą zajść równolegle. Kropki przy scenariuszu to jego <b>sygnały</b>: objawy, które powinno być widać w danych, gdyby scenariusz nadchodził (np. „bezrobocie rośnie”). Pełna kropka = objaw widać dziś, pusta = nie widać; obok liczba, np. 3/5. Po kliknięciu widać, jak często każdy objaw świecił się w przeszłości: im rzadziej, tym więcej znaczy. <b>To nie jest prawdopodobieństwo.</b></li>
-        <li><b>Klikaj:</b> scenariusz podświetla drogi, które do niego prowadzą; węzeł otwiera liczby, kontrargument i klikalne źródła. Klawisz Esc albo klik w tło wraca do całości.</li>
-        <li><b>Przyciski u góry:</b> „Prognozy” to pytania TAK/NIE z datą i źródłem rozstrzygnięcia (możesz dodać własne liczby); „Dla AI” pobiera całą mapę jako plik do rozmowy z własną AI.</li>
+        <li><b>Lewo → prawo:</b> fakty dziś → mechanizmy → scenariusze na ok. 2031 r.</li>
+        <li><b>Strzałka</b> pcha, <b>końcówka T</b> hamuje; cienka linia = hipoteza.</li>
+        <li><b>◇</b> to pytanie z kilkoma odpowiedziami; każda prowadzi gdzie indziej.</li>
+        <li><b>sygnały <svg class="sig-dots" width="28" height="8" aria-hidden="true"><rect x="0.5" y="0.5" width="7" height="7" fill="currentColor"/><rect x="10.5" y="0.5" width="7" height="7" fill="currentColor"/><rect x="20.5" y="0.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1"/></svg>2/3</b> przy scenariuszu: ile jego objawów widać dziś w danych. To nie szansa.</li>
+        <li><b>Kliknij</b> scenariusz lub węzeł: liczby, kontrargument, źródła. Esc wraca.</li>
       </ul>
       <p class="help-note" id="help-note"></p>
       <button class="btn help-go" id="help-go">Rozumiem, pokaż mapę</button>
@@ -1331,8 +1332,9 @@
         .join("g")
         .attr("class", "outcome-card");
       // Dots instead of a shaded tile: a dark tile reads like a probability, dots read like a count
-      // Two states only (decided 2026-12-14): filled = symptom visible today, hollow = not visible. Drawn as SVG circles so every dot has the same size.
-      const DOT_SVG = (on) => `<svg width="9" height="9" aria-hidden="true"><circle cx="4.5" cy="4.5" r="3.4" ${on ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1"'}/></svg>`;
+      // Two states only (decided 2026-12-14): filled = symptom visible today, hollow = not visible.
+      // Squares, not circles: circles are the map's node dots, and signals are not nodes. SVG so every mark has the same size.
+      const DOT_SVG = (on) => `<svg width="9" height="9" aria-hidden="true"><rect x="1" y="1" width="7" height="7" ${on ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1"'}/></svg>`;
 
       cardSel.each(function (d) {
         const gEl = d3.select(this);
@@ -1355,13 +1357,15 @@
           .attr("x2", cx + CARD_W - 10).attr("y2", cy + 25);
         const sg = d.signals;
         if (sg && sg.items && sg.items.length) {
-          const right = cx + CARD_W - 10, STEP = 9, NUM_W = 22, n = sg.items.length;
-          const w = n * STEP + NUM_W + 6;
+          const right = cx + CARD_W - 10, STEP = 8.5, SQ = 6, NUM_W = 20, LBL_W = 38, n = sg.items.length;
+          const sqLeft = right - NUM_W - n * STEP;
+          const w = n * STEP + NUM_W + LBL_W;
           gEl.append("rect").attr("class", "card-dots-bg").attr("x", right - w).attr("y", cy + 19).attr("width", w).attr("height", 12);
+          gEl.append("text").attr("class", "card-dots-lbl").attr("x", sqLeft - 3).attr("y", cy + 28.2).text("sygnały");
           gEl.append("text").attr("class", "card-dots-n").attr("x", right).attr("y", cy + 28.3).text(`${fmtLit(sg.lit)}/${sg.of}`);
           sg.items.forEach((it, i) => {
-            gEl.append("circle").attr("class", it.state === 1 ? "card-dot-on" : "card-dot-off")
-              .attr("cx", right - NUM_W - (n - 1 - i) * STEP - 3).attr("cy", cy + 25).attr("r", 3);
+            gEl.append("rect").attr("class", it.state === 1 ? "card-dot-on" : "card-dot-off")
+              .attr("x", sqLeft + i * STEP + 0.5).attr("y", cy + 22).attr("width", SQ).attr("height", SQ);
           });
         }
         const lineH = 14.5;
@@ -2002,8 +2006,7 @@
       const helpOverlay = document.getElementById("help-overlay");
       const HELP_KEY = "mapa-makro-2031:help-seen";
       document.getElementById("help-note").textContent =
-        `Mapa to zestaw hipotez ze źródłami, nie prognoza ani porada inwestycyjna. Stan danych: ${(data.meta && data.meta.updated) || "?"}. ` +
-        "Robi ją jedna osoba z pomocą AI (Claude); każdy węzeł ma kontrargument, żeby łatwiej było ją podważyć.";
+        `Hipotezy ze źródłami, nie porada inwestycyjna. Dane: ${(data.meta && data.meta.updated) || "?"}. Autor + AI (Claude).`;
       const isHelpOpen = () => helpOverlay.classList.contains("open");
       function openHelp() {
         helpOverlay.classList.add("open");

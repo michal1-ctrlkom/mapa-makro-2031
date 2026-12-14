@@ -2,6 +2,10 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Sygnały jako podpisane kwadraciki; krótsze okno startowe
+- **Uwaga użytkownika:** kółka sygnałów wyglądały jak kropki węzłów mapy (sugerowały związek, którego nie ma); okno „Jak czytać” to ściana tekstu.
+- **Decyzja:** sygnały to kwadraciki z podpisem „sygnały ■■□■□ 3/5” (kółka zostają tylko dla węzłów). Okno startowe: 5 linijek po jednym zdaniu + jedna linijka zastrzeżenia; szczegóły są w panelu po kliknięciu.
+
 ## 2026-12-14 — Sygnały: tylko dwa stany kropek
 - **Uwaga użytkownika:** oznaczenia niejasne — nie wiadomo, co znaczy pełna, pół i pusta kropka; do tego czcionka rysowała ● i ○ w różnych rozmiarach.
 - **Decyzja:** sygnał jest zapalony albo nie (pełna / pusta kropka rysowana jako jednakowe kółko SVG), obok liczba „3/5”. Dawny stan częściowy (0,5) to teraz tylko uwaga „blisko progu” w panelu i w pliku „Dla AI”; nie liczy się do wyniku ani do historii. Skutek dziś: twarda recesja 2/4 → 1/4, AI stabilizuje dług 0,5/4 → 0/4.
