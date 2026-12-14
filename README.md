@@ -25,7 +25,17 @@ Interaktywna mapa przyczynowo-skutkowa makroekonomii i geopolityki (2026–2031)
 ## Przekazanie projektu (dla osoby przejmującej)
 1. **Zacznij od przeczytania:** `MAPA.md` (bieżący status i kolejka), `DECYZJE.md` (historia decyzji, najnowsze na górze) oraz `raport_spojnosci_2026-12-13.md` (plan poprawek w etapach 0–5: korekty faktów/źródeł, rozdzielenie `signals` i `family`, przepięcia do `gate_fed`, dziennik prognoz `DZIENNIK_PROGNOZ.md`).
 2. **Jedyne źródło prawdy grafu:** `03_skrypty/data.js` (zero ręcznych współrzędnych `x/y`; układ liczy Dagre w `03_skrypty/index.html`).
-3. **Prototyp cotygodniowego pomiaru (lokalnie, poza gitem):** `02_robocze/pomiar_tygodnia/2026-12-13/` zawiera skrypty Pythona (`fred_wskazniki.py`, `scenariusze_sygnaly.py`, `wiki_pomiar.py`, `gdelt_pomiar.py`) i surowe JSON-y — gotowy punkt wyjścia do spięcia w jeden cykliczny skrypt w `03_skrypty/` (GDELT ma ostre limity API, stabilnie działają FRED + Kalshi + Eurostat + Wikipedia).
+3. **Sygnały scenariuszy:** liczy je `03_skrypty/sygnaly.py` i zapisuje `03_skrypty/signals.js` (nie edytować ręcznie). Instrukcja niżej. Stary jednorazowy prototyp pomiaru (z GDELT i Wikipedią do podświetleń medialnych) leży w `02_robocze/pomiar_tygodnia/2026-12-13/`.
+
+## Aktualizacja sygnałów (ręcznie, kiedy chcesz — np. raz w tygodniu)
+
+1. Dwuklik `03_skrypty\aktualizuj_sygnaly.bat` (albo `python 03_skrypty/sygnaly.py`, potem `node 03_skrypty/validate.js`). Trwa ok. 1–2 minuty: pobiera FRED, Eurostat i Kalshi do `02_robocze/sygnaly/<data>/` (poza gitem), liczy sygnały na dziś i na historii od 2000 r., wypisuje, co się zmieniło od poprzedniego pomiaru.
+2. Opublikuj: `git add 03_skrypty/signals.js`, commit, push na `main` (albo powiedz Claude'owi „zaktualizuj sygnały”).
+3. Strona sama pokazuje datę pomiaru przy legendzie; po 45 dniach oznacza sygnały jako nieaktualne, a walidator przypomina o odświeżeniu.
+
+**Jak to wytłumaczyć komuś:** sygnał to objaw, który powinno być widać w danych, gdyby scenariusz nadchodził (np. „bezrobocie rośnie”). Kropki ●◐○ mówią, ile objawów widać dziś. Przy każdym objawie strona podaje, jak często świecił się w przeszłości (od 2000 r.): objaw, który świeci się w 60% miesięcy, mówi mało; taki, który świeci się w 5%, mówi dużo. To nie jest prawdopodobieństwo.
+
+**Ograniczenia:** progi ustaliliśmy z góry, nie dopasowane do historii; historia liczona na danych po rewizjach (nieco zbyt ładna); spread HY w FRED sięga tylko 3 lata wstecz, a rynek Kalshi nie ma historii — te sygnały są oznaczone. Sygnały z etykietą „koniunktura” zmienia jedno półrocze; „trend” jest bliżej sensu scenariusza na 2031 r.
 
 ## Foldery
 

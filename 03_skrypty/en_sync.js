@@ -35,10 +35,7 @@ function extract(d) {
     ["label", "hover", "details", "counterargument", "horizon"].forEach((f) => add(`${p}.${f}`, n[f]));
     (n.metrics || []).forEach((v, i) => add(`${p}.m${i}`, v));
     (n.consequences || []).forEach((v, i) => add(`${p}.c${i}`, v));
-    if (n.signals) {
-      add(`${p}.sig.market`, n.signals.market);
-      (n.signals.items || []).forEach((it, i) => { add(`${p}.s${i}.name`, it.name); add(`${p}.s${i}.value`, it.value); add(`${p}.s${i}.thr`, it.threshold); });
-    }
+    // signals: not here — signals.js (sygnaly.py) carries its own English text
     (n.sources || []).forEach((s, i) => add(`${p}.src${i}`, s.label));
   }
   for (const e of d.edges) {

@@ -842,37 +842,6 @@ window.MAP_DATA = {
       role: "outcome",
       horizon: "~2031",
       family: "usa_ai",
-      signals: {
-        "lit": 0.5,
-        "of": 4,
-        "date": "2026-12-13",
-        "items": [
-          {
-            "name": "Skok produktywności",
-            "value": "produktywność r/r 2,4%",
-            "threshold": "> 2,5% (pełny) / > 2% (częściowy)",
-            "state": 0.5
-          },
-          {
-            "name": "Szybki wzrost bez inflacji",
-            "value": "PKB r/r 2,3%; CPI bazowa 2,9%",
-            "threshold": "PKB r/r > 3% i bazowa < 2,5% (pełny) / sam PKB r/r > 3% (częściowy)",
-            "state": 0
-          },
-          {
-            "name": "Rentowności spadają",
-            "value": "10 lat 4,93% (-0,02 pkt w 3 mies.)",
-            "threshold": "spadek o ≥0,25 pkt w 3 mies.",
-            "state": 0
-          },
-          {
-            "name": "Dług/PKB przestaje rosnąć",
-            "value": "dług federalny w rękach publicznych 97,4% PKB, +2,8 pkt r/r (2026-04)",
-            "threshold": "zmiana r/r ≤ 0 (pełny) / < +1 pkt (częściowy)",
-            "state": 0
-          }
-        ]
-      },
       consequences: [
         "Skok produktywności i PKB",
         "Wyhamowanie wzrostu długu/PKB",
@@ -898,43 +867,6 @@ window.MAP_DATA = {
       role: "outcome",
       horizon: "~2031",
       family: "usa_ai",
-      signals: {
-        "lit": 3,
-        "of": 5,
-        "date": "2026-12-13",
-        "items": [
-          {
-            "name": "Wzrost umiarkowany",
-            "value": "PKB r/r 2,3%",
-            "threshold": "PKB r/r 1–2,5%",
-            "state": 1
-          },
-          {
-            "name": "Bezrobocie stabilne",
-            "value": "4,0% (-0,3 pkt w 6 mies.)",
-            "threshold": "zmiana w 6 mies. w granicach ±0,3 pkt",
-            "state": 1
-          },
-          {
-            "name": "Spokojny rynek kredytu",
-            "value": "spread HY 3,76% (+1,06 pkt w 3 mies.)",
-            "threshold": "HY < 4,5% i zmiana w 3 mies. < +0,5 pkt",
-            "state": 0
-          },
-          {
-            "name": "Produktywność w normie",
-            "value": "produktywność r/r 2,4%",
-            "threshold": "1–2,5% r/r",
-            "state": 1
-          },
-          {
-            "name": "Inflacja umiarkowana",
-            "value": "CPI 3,7% (bazowa 2,9%)",
-            "threshold": "CPI 2–3,5%",
-            "state": 0
-          }
-        ]
-      },
       consequences: [
         "Umiarkowany wzrost 1–2%/rok",
         "Niskie stopy zwrotu z CapEx",
@@ -959,38 +891,6 @@ window.MAP_DATA = {
       role: "outcome",
       horizon: "~2029",
       family: "usa_ai",
-      signals: {
-        "lit": 2.0,
-        "of": 4,
-        "date": "2026-12-13",
-        "items": [
-          {
-            "name": "Fed podnosi stopy i rynek czeka na kolejną podwyżkę",
-            "value": "stopa +0,50 pkt w 12 mies.; Kalshi: podwyżka w styczniu 77%",
-            "threshold": "podwyżki w 12 mies. i >50% szans na kolejną",
-            "state": 1
-          },
-          {
-            "name": "Stres na rynku kredytu",
-            "value": "spread HY 3,76% (+1,06 pkt w 3 mies.)",
-            "threshold": "HY > 5% (pełny) / wzrost o ≥1 pkt w 3 mies. (częściowy)",
-            "state": 0.5
-          },
-          {
-            "name": "Rynek pracy słabnie",
-            "value": "reguła Sahm -0,03; bezrobocie 4,0% (-0,3 pkt w 6 mies.); etaty śr. 3 mies. 47 tys.",
-            "threshold": "Sahm ≥ 0,5 (pełny) / bezrobocie +0,3 pkt w 6 mies. (częściowy)",
-            "state": 0
-          },
-          {
-            "name": "Warunki finansowe się zacieśniają",
-            "value": "NFCI -0,42 (+0,12 w 3 mies.; < 0 = luźne)",
-            "threshold": "NFCI > 0 (pełny) / wzrost > 0,1 w 3 mies. (częściowy)",
-            "state": 0.5
-          }
-        ],
-        "market": "Kalshi: recesja USA w 2027 — 28% (rynek prognoz, osobno od sygnałów)"
-      },
       consequences: [
         "Głęboka korekta S&P 500 i SPV",
         "Obrona dolara kosztem bezrobocia",
@@ -1013,43 +913,6 @@ window.MAP_DATA = {
       role: "outcome",
       horizon: "~2031",
       family: "usa_ai",
-      signals: {
-        "lit": 0.5,
-        "of": 5,
-        "date": "2026-12-13",
-        "items": [
-          {
-            "name": "Bilans Fed rośnie (QE)",
-            "value": "+0,04% w 3 mies.",
-            "threshold": "> +2% w 3 mies.",
-            "state": 0
-          },
-          {
-            "name": "Rynek oczekuje inflacji",
-            "value": "breakeven 10 lat 2,09% (-0,27 pkt w 3 mies.)",
-            "threshold": "> 2,6% lub +0,3 pkt w 3 mies.",
-            "state": 0
-          },
-          {
-            "name": "Dolar słabnie",
-            "value": "indeks dolara +5,5% w 3 mies.",
-            "threshold": "< −3% w 3 mies.",
-            "state": 0
-          },
-          {
-            "name": "Rynek oczekuje obniżek stóp",
-            "value": "Kalshi: obniżka w styczniu 1%",
-            "threshold": "> 50%",
-            "state": 0
-          },
-          {
-            "name": "Szok płynności (faza I)",
-            "value": "VIX 26,2; spread HY 3,76%",
-            "threshold": "VIX > 30 i HY > 5% (pełny) / VIX > 25 (częściowy)",
-            "state": 0.5
-          }
-        ]
-      },
       consequences: [
         "Faza I: squeeze USD → Faza II: QE",
         "Utrwalona inflacja i drogie życie",
@@ -1076,37 +939,6 @@ window.MAP_DATA = {
       role: "outcome",
       horizon: "~2030",
       family: "ue",
-      signals: {
-        "lit": 0,
-        "of": 4,
-        "date": "2026-12-13",
-        "items": [
-          {
-            "name": "Udział przemysłu w gospodarce trzyma się",
-            "value": "przetwórstwo 15,56% wartości dodanej strefy euro, -0,84 pkt w 5 lat (do 2026-Q3)",
-            "threshold": "zmiana 5 lat ≥ 0 (pełny) / > −0,5 pkt (częściowy)",
-            "state": 0
-          },
-          {
-            "name": "Produkcja Niemiec rośnie (r/r, koniunktura)",
-            "value": "-2,6% r/r (2026-10)",
-            "threshold": "> 0% r/r",
-            "state": 0
-          },
-          {
-            "name": "Produkcja strefy euro rośnie (r/r, koniunktura)",
-            "value": "-0,9% r/r (2026-09)",
-            "threshold": "> 0% r/r",
-            "state": 0
-          },
-          {
-            "name": "Chemia energochłonna odbija",
-            "value": "indeks 78,0 (2021 = 100), -0,8% r/r (2026-09)",
-            "threshold": "> 0% r/r",
-            "state": 0
-          }
-        ]
-      },
       consequences: [
         "Rośnie przemysł obronny i sieciowy",
         "Chemia energochłonna dalej się kurczy",
@@ -1132,37 +964,6 @@ window.MAP_DATA = {
       role: "outcome",
       horizon: "~2030",
       family: "ue",
-      signals: {
-        "lit": 4,
-        "of": 4,
-        "date": "2026-12-13",
-        "items": [
-          {
-            "name": "Udział przemysłu w gospodarce maleje",
-            "value": "przetwórstwo 15,56% wartości dodanej strefy euro, -0,84 pkt w 5 lat (do 2026-Q3)",
-            "threshold": "spadek o ≥ 0,5 pkt w 5 lat (pełny) / jakikolwiek spadek (częściowy)",
-            "state": 1
-          },
-          {
-            "name": "Produkcja Niemiec spada (r/r, koniunktura)",
-            "value": "-2,6% r/r (2026-10)",
-            "threshold": "< 0% r/r",
-            "state": 1
-          },
-          {
-            "name": "Produkcja strefy euro spada (r/r, koniunktura)",
-            "value": "-0,9% r/r (2026-09)",
-            "threshold": "< 0% r/r",
-            "state": 1
-          },
-          {
-            "name": "Chemia energochłonna poniżej 2021",
-            "value": "indeks 78,0 (2021 = 100), -0,8% r/r (2026-09)",
-            "threshold": "< 85",
-            "state": 1
-          }
-        ]
-      },
       consequences: [
         "Spadek przemysłu ciężkiego w UE",
         "Zależność od AI USA i towarów Chin",

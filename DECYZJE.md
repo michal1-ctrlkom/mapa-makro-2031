@@ -2,6 +2,13 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Sygnały: jeden skrypt w repo, historia od 2000 r., kropki zamiast ciemnego kafelka
+- **Problem (pytanie użytkownika „skąd są sygnały i jak to wytłumaczyć”):** sygnały policzono raz (13 XII) skryptem spoza gita i wklejono ręcznie do `data.js`; progów nie sprawdzono na historii, więc „3 z 5” nic nie mówiło; ciemny kafelek wyglądał jak prawdopodobieństwo.
+- **Decyzja (wariant B, bez automatu — użytkownik woli ręczną aktualizację raz na jakiś czas):** `03_skrypty/sygnaly.py` pobiera FRED / Eurostat / Kalshi, liczy sygnały na dziś i co miesiąc od 2000 r., zapisuje `signals.js` (PL + EN, z linkiem do serii). `data.js` nie ma już pola `signals`. Dwuklik `aktualizuj_sygnaly.bat`.
+- **Na stronie:** kropki ●◐○ na kafelku zamiast cieniowania; w panelu przy każdym sygnale „świecił się w X% miesięcy od 2000 r.”, etykieta trend / koniunktura, link „dane ↗”; zdanie dla scenariusza: jak często świeciło się tyle samo lub więcej. Data pomiaru w legendzie; po 45 dniach ostrzeżenie (strona i walidator).
+- **Pierwsze wyniki historii:** „udział przemysłu UE maleje” świecił się w 77% miesięcy (spadek to norma, nie nowość); 3 z 5 sygnałów płaskiej dekady to stan z 26% miesięcy; 4 z 4 deindustrializacji UE — 13% (rzadkie).
+- **Odrzucone:** automat w GitHub Actions (użytkownik nie chce); model prawdopodobieństwa (fałszywa precyzja). **Nadal otwarte:** ważenie — czy sygnały „trend” mają liczyć się mocniej niż „koniunktura”.
+
 ## 2026-12-14 — Wersja do pokazania innym
 - **Prośba użytkownika:** wersja, którą można bezpiecznie wysłać komuś linkiem; najważniejsze zmiany, merge od razu, sprawdzić czytelność.
 - **Zmiany:** okno „Jak czytać tę mapę” (sześć punktów + zastrzeżenie „hipotezy, nie porada inwestycyjna”) otwiera się samo przy pierwszej wizycie, później pod `?`; na telefonie `?` siedzi w drugim rzędzie nagłówka. Węzeł „Presja polityczna na Fed”: Senat z większością Demokratów od 2027 r. jako trzeci hamulec (z notatki 03). Zabezpieczenie: `<main>` nie daje się przewinąć w bok (inaczej fokus na ukrytym panelu przesuwał mapę i odsłaniał pusty panel).
