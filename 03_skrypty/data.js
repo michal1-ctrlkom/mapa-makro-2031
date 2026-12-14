@@ -42,7 +42,7 @@ window.MAP_DATA = {
   },
   families: {
     usa_ai: { label: "USA: AI i dług", short: "USA", note: "Cztery scenariusze tej rodziny wykluczają się — spełni się najwyżej jeden." },
-    ue: { label: "Unia Europejska", short: "UE", note: "Dwa scenariusze tej rodziny wykluczają się; oś regionalna może zajść równolegle ze scenariuszami USA." }
+    ue: { label: "Unia Europejska", short: "UE", note: "Dwa scenariusze tej rodziny wykluczają się; oś regionalna może zajść równolegle ze scenariuszami USA, a łączy je kanał eksportu do USA (cła, popyt, kurs dolara)." }
   },
   forecasts: {
     created: "2026-12-13",
@@ -354,6 +354,30 @@ window.MAP_DATA = {
       ]
     },
     {
+      id: "cla_usa_ue",
+      label: "Cła USA na towary z UE",
+      domain: "geopolityka",
+      role: "fact",
+      hover: "Od 2025 r. towary z UE wjeżdżają do USA z cłem (stal i aluminium do 50%), a 25 XI 2026 USA zaproponowały nowe 15–20% — na rynek, który odbiera 21% eksportu UE.",
+      metrics: [
+        "Eurostat: eksport towarów UE do USA w 2025 r. 554,9 mld EUR = 21,0% całego eksportu UE (największy rynek); to ok. 3% PKB UE (szacunek)",
+        "Stan prawny (XII 2026): Sąd Najwyższy USA 20 II 2026 uchylił cła nałożone na podstawie IEEPA; zastąpiono je cłami tymczasowymi — ogólna stawka dla UE w różnych źródłach podawana różnie (do sprawdzenia w Federal Register). Stal, aluminium, miedź: do 50% (sekcja 232); auta: 15% wg porozumienia z Turnberry (VII 2025)",
+        "25 XI 2026: USTR zaproponował 15% ponad zwykłe cło (do 20%, jeśli rozmowy zawiodą) z sekcji 301; uwagi do 5 I 2027, przesłuchania od 25 I 2027 — jeszcze nie obowiązuje",
+        "Skala (szacunki 2025, różne założenia): Kiel — ok. −0,1% realnej produkcji UE w krótkim okresie przy cle 15%; Bruegel — ok. −0,3% PKB UE bez porozumienia; uderzenie skupione w branżach: farmacja strefy euro do −4,8% wartości dodanej przy 15% (OeNB/SUERF), eksport stali do USA −34% po cłach 50% (Eurofer)"
+      ],
+      details: "Cła to kanał, którym polityka USA bezpośrednio sięga do europejskich fabryk. Płaci je importer w USA, ale część kosztu przechodzi na marże eksporterów z UE i na amerykańskich konsumentów. Najbardziej narażone są Niemcy (auta, maszyny), Irlandia i Belgia (farmacja) oraz stal. Po wyroku Sądu Najwyższego stawki zmieniają się co kilka miesięcy, więc sama niepewność też hamuje inwestycje.",
+      counterargument: "Dla całej gospodarki UE efekt jest mały (dziesiąte części procenta PKB), firmy omijają cła, produkując w USA, a porozumienie z Turnberry ogranicza stawki do 15% — o ile USA go dotrzymają.",
+      sources: [
+        { label: "Eurostat – główni partnerzy handlowi UE w 2025 r.", url: "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260326-4" },
+        { label: "Euronews – USA proponują nowe cła na 14 partnerów, w tym UE (25 XI 2026)", url: "https://www.euronews.com/2026/11/25/us-proposes-new-tariffs-on-14-major-trading-partners-the-eu-included" },
+        { label: "Euronews – stal 50% i porozumienie UE–USA (1 XII 2026)", url: "https://www.euronews.com/2026/12/01/eu-us-trade-deal-under-pressure-as-steel-tariffs-hit-50-whats-at-stake-for-european-indust" },
+        { label: "DLA Piper – Sąd Najwyższy: IEEPA nie daje prawa do ceł (II 2026)", url: "https://www.dlapiper.com/en-bh/insights/publications/2026/02/us-supreme-court-holds-ieepa-does-not-authorize-tariffs" },
+        { label: "Bruegel – wpływ ceł Trumpa na Europę", url: "https://www.bruegel.org/analysis/economic-impact-trumps-tariffs-europe-initial-assessment" },
+        { label: "OeNB/SUERF – cła USA a branże strefy euro", url: "https://www.suerf.org/publications/suerf-policy-notes-and-briefs/the-impact-of-us-tariffs-on-ea-20-industries-results-from-a-global-input-output-model/" },
+        { label: "Kiel Institute – cła i wojny handlowe", url: "https://www.ifw-kiel.de/topics/tariffs-and-trade-wars" }
+      ]
+    },
+    {
       id: "monopol_tsmc",
       label: "Monopol TSMC na Tajwanie",
       domain: "geopolityka",
@@ -528,6 +552,28 @@ window.MAP_DATA = {
       counterargument: "Paradoks Jevonsa: tańsze tokeny zwiększają łączny wolumen zapytań agentowych w chmurach, ratując wykorzystanie serwerów.",
       sources: [
         { label: "OpenRouter – LLM Market Data", url: "https://openrouter.ai/" }
+      ]
+    },
+    {
+      id: "eksport_ue_usa",
+      label: "Słabszy eksport UE do USA",
+      domain: "rynek",
+      role: "mechanism",
+      hover: "Cła, recesja w USA i słabszy dolar zmniejszają sprzedaż na największy rynek eksportowy UE — to most między scenariuszami USA a przemysłem Europy.",
+      metrics: [
+        "Pomiar 2026-12-14 (Eurostat ext_st_eu27_2020sitc, eksport towarów UE do USA): ostatnie 4 kwartały (IV kw. 2025 – III kw. 2026) 500 mld EUR, czyli −6,6% wobec 2024 r. (536 mld); III kw. 2026 136,5 mld (+4,3% r/r). Porównanie z 2024, bo I kw. 2025 (172 mld) zawyżyły zakupy na zapas przed cłami",
+        "Kurs (FRED, pomiar 2026-12-14): euro 1,084 USD (4 XII 2026) wobec 1,166 rok wcześniej i 1,024 w I 2025; szeroki indeks dolara −7% w 2025 r., +3% w 2026 r. — w 2026 r. mocniejszy dolar pomaga eksporterom z UE",
+        "Precedens (FRED IMPGS): w recesji 2008–09 import USA (towary i usługi, nominalnie) spadł o 30,6% od III kw. 2008 do II kw. 2009; przetwórstwo strefy euro było w XI 2009 ok. 17% poniżej szczytu (Komisja Europejska)"
+      ],
+      details: "Węzeł łączy dwie rodziny scenariuszy trzema kanałami. Polityka: cła USA podnoszą cenę towarów z UE. Popyt: krach CapEx i recesja w USA tną amerykański import — w 2009 r. o prawie jedną trzecią. Kurs: presja na obniżki stóp osłabia dolara, przez co towary z UE drożeją w USA; jastrzębi Fed działa odwrotnie. Najbardziej narażone są Niemcy (auta, maszyny), Irlandia (farmacja) i Włochy. Miara to wartość eksportu w euro, więc zależy też od cen i kursu, a nie tylko od wolumenu.",
+      counterargument: "Mocne euro obniża też koszt importu energii i surowców liczonych w dolarach, co częściowo równoważy stratę eksportu; firmy mogą przekierować sprzedaż na inne rynki albo produkować w USA. Dla całej gospodarki skala jest mała — uderzenie skupia się w kilku branżach i regionach.",
+      sources: [
+        { label: "Eurostat – handel UE wg grup SITC (ext_st_eu27_2020sitc)", url: "https://ec.europa.eu/eurostat/databrowser/view/ext_st_eu27_2020sitc/default/table" },
+        { label: "Eurostat – eksport do USA −30% r/r w I kw. 2026", url: "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260528-1" },
+        { label: "FRED – kurs USD/EUR (DEXUSEU)", url: "https://fred.stlouisfed.org/series/DEXUSEU" },
+        { label: "FRED – szeroki indeks dolara (DTWEXBGS)", url: "https://fred.stlouisfed.org/series/DTWEXBGS" },
+        { label: "FRED – import USA (IMPGS)", url: "https://fred.stlouisfed.org/series/IMPGS" },
+        { label: "Komisja Europejska – kluczowe wskaźniki, X 2009", url: "https://ec.europa.eu/economy_finance/db_indicators/key_indicators/documents/key_indicators_2009_10_15.pdf" }
       ]
     },
     {
@@ -875,7 +921,7 @@ window.MAP_DATA = {
         "Skala (szacunek): zbrojeniówka to ~1,7% zatrudnienia w przemyśle UE, a dodatkowy popyt na sprzęt (~35 mld EUR/rok) pokryje najwyżej ok. 1/4–1/3 strukturalnej luki — scenariusz wymaga też tańszej energii albo szerszego odbicia (szczegóły w węźle „Wojsko i infrastruktura UE”)",
         "Sygnały: udział przemysłu w wartości dodanej strefy euro (zmiana strukturalna, 5 lat, Eurostat namq_10_a10) oraz produkcja r/r (koniunktura) — te same serie co w deindustrializacji, czytane odwrotnie"
       ],
-      details: "Scenariusz przeciwny do deindustrializacji: przemysł UE nie znika, tylko zmienia profil. Część energochłonnej produkcji odchodzi, ale popyt zbrojeniowy, modernizacja sieci i tanie modele AI podtrzymują przemysł obronny, maszynowy i automatykę. Oba scenariusze UE wykluczają się — o tym, który się spełnia, mówi kierunek produkcji przemysłowej.",
+      details: "Scenariusz przeciwny do deindustrializacji: przemysł UE nie znika, tylko zmienia profil. Część energochłonnej produkcji odchodzi, ale popyt zbrojeniowy, modernizacja sieci i tanie modele AI podtrzymują przemysł obronny, maszynowy i automatykę. Słabszy eksport do USA utrudnia tę zmianę, a mocny dolar (jastrzębi Fed) ją ułatwia. Oba scenariusze UE wykluczają się — o tym, który się spełnia, mówi kierunek produkcji przemysłowej.",
       counterargument: "Przemysł może przetrwać, a Europa nie stać się bogatsza: sygnały mierzą produkcję, nie dobrobyt, a sprzęt wojskowy to w dużej części konsumpcja bezpieczeństwa finansowana długiem. Część pieniędzy może też wyciec na import spoza UE, a bez taniego prądu odbicie obejmie tylko wąskie nisze.",
       sources: [
         { label: "European Commission – SAFE Instrument", url: "https://commission.europa.eu/" },
@@ -925,12 +971,12 @@ window.MAP_DATA = {
         "Zależność od AI USA i towarów Chin",
         "Rosnące napięcia polityczne w UE"
       ],
-      hover: "Europa w kleszczach drogiego prądu, chińskiej nadwyżki eksportowej i licencji REE traci bazę przemysłową — chyba że zbrojenia odwrócą trend.",
+      hover: "Europa w kleszczach drogiego prądu, chińskiej nadwyżki eksportowej, licencji REE i słabszego eksportu do USA traci bazę przemysłową — chyba że zbrojenia odwrócą trend.",
       metrics: [
         "Raport Draghiego (IX 2024): bez obniżki cen prądu i skali inwestycji UE grozi trwała utrata konkurencyjności (oś regionalna — może zajść równolegle ze scenariuszami USA)",
         "Eurostat namq_10_a10 (pomiar 2026-12-14): udział przetwórstwa w wartości dodanej strefy euro 15,6% (średnia 4 kw. do III kw. 2026) wobec 16,4% pięć lat wcześniej — to sygnał strukturalny; spadek produkcji r/r to koniunktura. Udział liczony w cenach bieżących, więc zależy też od cen (np. tańsza energia obniża wartość produkcji chemii)"
       ],
-      details: "Uderzenie dwóch młotów (prąd 2–2,5× droższy niż w USA + subsydiowany eksport z deflacyjnych Chin + licencje REE) wypycha przemysł ciężki i podwykonawstwo poza UE, zamieniając Europę w rynek zbytu.",
+      details: "Uderzenie dwóch młotów (prąd 2–2,5× droższy niż w USA + subsydiowany eksport z deflacyjnych Chin + licencje REE) wypycha przemysł ciężki i podwykonawstwo poza UE, zamieniając Europę w rynek zbytu. Trzeci nacisk idzie z USA: cła, recesja albo słabszy dolar zmniejszają eksport na największy rynek UE — tędy scenariusze USA sięgają do europejskiego przemysłu.",
       counterargument: "Historyczny zwrot fiskalny (niemiecki fundusz 500 mld EUR, cel NATO 5%, pożyczki SAFE 150 mld EUR) oraz wbudowanie taniego open-weight w europejskie nisze (ASML, automatyka, Airbus) bezpośrednio hamują ten scenariusz.",
       sources: [
         { label: "European Commission – Draghi Report (2024)", url: "https://commission.europa.eu/" },
@@ -1134,7 +1180,39 @@ window.MAP_DATA = {
       logic: "Chińskie licencje na metale ziem rzadkich i magnesy (91–94% rynku) podbijają koszty i hamują europejski przemysł."
     },
 
-    /* ================= BRANCH (z 4 bramek warunkowych) ================= */
+    {
+      source: "cla_usa_ue",
+      target: "eksport_ue_usa",
+      kind: "drives",
+      strength: "silna",
+      label: "bariera celna",
+      logic: "Przyjmując, że USA utrzymają lub podniosą cła na towary z UE → eksport do USA spada, najmocniej w stali, autach i farmacji."
+    },
+    {
+      source: "krach_capex",
+      target: "eksport_ue_usa",
+      kind: "drives",
+      strength: "umiarkowana",
+      label: "mniej importu USA",
+      logic: "Przyjmując, że krach CapEx wywoła w USA recesję → Amerykanie kupują mniej towarów z UE (w 2009 r. import USA spadł o ok. 30%)."
+    },
+    {
+      source: "presja_na_fed",
+      target: "eksport_ue_usa",
+      kind: "drives",
+      strength: "hipoteza",
+      label: "słabszy dolar",
+      logic: "Przyjmując, że presja Białego Domu wymusi niższe stopy → dolar słabnie, a towary z UE drożeją w USA."
+    },
+    {
+      source: "eksport_ue_usa",
+      target: "deindustrializacja_ue",
+      kind: "drives",
+      strength: "umiarkowana",
+      label: "utrata rynku USA",
+      logic: "Przyjmując, że eksport na największy rynek UE trwale słabnie → fabryki tną produkcję albo przenoszą ją do USA."
+    },
+    /* ================= BRANCH (z 3 bramek warunkowych) ================= */
     {
       source: "gate_roi",
       target: "skok_produktywnosci",
@@ -1282,7 +1360,23 @@ window.MAP_DATA = {
       logic: "Wyłączenie obronności z niemieckiego hamulca długu, fundusz infrastrukturalny 500 mld EUR, cel NATO 5% i pożyczki SAFE 150 mld EUR tworzą popyt podtrzymujący część przemysłu ciężkiego UE."
     },
 
-    /* ================= FEEDBACK (5 petli ↺+ / ↺-) ================= */
+    {
+      source: "lepka_inflacja",
+      target: "eksport_ue_usa",
+      kind: "blocks",
+      strength: "umiarkowana",
+      label: "mocny dolar",
+      logic: "Przyjmując, że jastrzębi Fed utrzyma wysokie stopy → dolar zostaje mocny, a tańsze euro pomaga eksporterom z UE."
+    },
+    {
+      source: "eksport_ue_usa",
+      target: "adaptacja_ue",
+      kind: "blocks",
+      strength: "umiarkowana",
+      label: "mniejszy rynek zbytu",
+      logic: "Przyjmując, że rynek USA się kurczy → przemysłowi UE trudniej sfinansować zmianę profilu."
+    },
+    /* ================= FEEDBACK (3 petle ↺+ / ↺-) ================= */
     {
       source: "dodruk_usd",
       target: "pulapka_dlugu",

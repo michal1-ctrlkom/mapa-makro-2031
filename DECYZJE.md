@@ -2,6 +2,14 @@
 
 Najnowsze na górze.
 
+## 2026-12-14 — Kanał USA → przemysł UE (cła, popyt, kurs dolara)
+- **Powód:** pomysł linii między kartą USA a kartą UE. Ręczna para „najbardziej prawdopodobna” zawsze wskazywałaby deindustrializację (4/4 sygnały vs 0/4) i nie miała oparcia w grafie, który prawie nie łączył obu rodzin (soczewka „kogo brakuje”). Wybrana dłuższa droga: brakujący kanał w grafie zamiast linii dla balansu.
+- **Zmiana:** fakt `cla_usa_ue` (→ eksport, silna) i mechanizm `eksport_ue_usa`. Do mechanizmu wchodzą: krach CapEx („mniej importu USA”, umiarkowana; precedens: import USA −30,6% w 2008–09, FRED IMPGS), presja na Fed („słabszy dolar”, hipoteza), lepka inflacja ┤ („mocny dolar”, umiarkowana). Z mechanizmu wychodzą: → deindustrializacja UE (umiarkowana) i ┤ adaptacja UE (umiarkowana).
+- **Fakty sprawdzone:** eksport UE do USA 554,9 mld EUR = 21% eksportu (Eurostat, 2025); 4 kw. do III kw. 2026: 500 mld EUR, −6,6% wobec 2024 (Eurostat `ext_st_eu27_2020sitc`, pomiar własny); euro 1,084 USD (4 XII 2026), rok wcześniej 1,166 (FRED); wyrok SN USA o IEEPA 20 II 2026; propozycja USTR 15–20% z 25 XI 2026 (przesłuchania od 25 I 2027). Ogólna stawka cła obowiązująca dziś dla UE: źródła się różnią — zostawione jako „do sprawdzenia”.
+- **Skala:** dla całej gospodarki UE mała (szacunki 0,1–0,3% PKB), skupiona w stali, autach i farmacji — dlatego bez nowych sygnałów w kartach UE (produkcja już łapie efekt; eksport jest kanałem, nie wynikiem).
+- **Skutek w widoku:** stożek przyczyn deindustrializacji rośnie z 6 do 18 węzłów (po kliknięciu podświetla się też łańcuch boomu AI i presja na Fed). Wspólne przyczyny z dodrukiem: 3 → 13, z recesją: 3 → 12. Linii między kartami nie rysujemy — to osobna decyzja.
+- **Audyt przy okazji:** poprawione nieaktualne komentarze w `data.js` (3 bramki, 3 pętle). Walidator 7/7; ostrzeżenia gęstości: deindustrializacja 6 wejść, adaptacja 5.
+
 ## 2026-12-14 — Mapa działa na telefonie
 - **Zmiana (tylko `index.html`):** poniżej 720 px zwarty nagłówek w 2 wierszach; panel szczegółów jako arkusz od dołu (zamiast panelu z boku); start na całej mapie (minimalne powiększenie 12% zamiast 40–45%), dalej przesuwanie i szczypanie palcami (d3.zoom, `touch-action: none`); dymki wyłączone na ekranach dotykowych (szczegóły po stuknięciu); wysokość `100dvh`.
 - **Poprawka błędu:** zmiana rozmiaru okna resetowała widok — na telefonie pasek adresu chowa się przy przewijaniu, więc mapa skakała do „Całość”. Teraz widok dopasowuje się tylko przy zmianie szerokości.

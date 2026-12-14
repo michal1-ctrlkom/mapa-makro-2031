@@ -4,6 +4,7 @@
 > **Jedyne źródło danych grafu:** `03_skrypty/data.js`
 
 ## Gdzie jesteśmy teraz
+- **Kanał USA → przemysł UE (2026-12-14, gałąź `mapa/kanal-usa-ue`):** nowy fakt „Cła USA na towary z UE” i mechanizm „Słabszy eksport UE do USA” (cła, recesja w USA, kurs dolara) → **30 węzłów, 51 relacji**; scenariusze USA i UE łączą się teraz przez graf, nie ręczną parę.
 - **Wersja 2.2 (po audycie B1–B6, na `main`, opublikowana 2026-12-14):** 12 faktów, 7 mechanizmów, 3 bramki (`gate_roi`, `gate_tajwan`, `gate_fed`), 6 scenariuszy (4 USA + 2 UE, bez osi Tempo) i 3 pętle zwrotne → **28 węzłów, 45 relacji** (po K2: presja polityczna na Fed) w `03_skrypty/data.js`; każda strzałka ma siłę (silna / umiarkowana / hipoteza); `validate.js` 7/7 OK.
 - **Raport spójności (2026-12-13):** [`raport_spojnosci_2026-12-13.md`](raport_spojnosci_2026-12-13.md) — weryfikacja faktów, logiki i warstwy pomiaru oraz plan napraw w 6 etapach (lista zadań w sekcji 6 raportu).
 - **Etap 0 i 1 zrobione i opublikowane (merge do `main`, 2026-12-13):** poprawione fakty i źródła, `prob` zastąpione polem `signals` (sygnały dziś, nie prawdopodobieństwo) i polem `family` (USA wyklucza się / UE / Tempo), sygnały przeliczone na nowych definicjach.
